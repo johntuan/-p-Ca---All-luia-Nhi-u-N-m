@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chiếu Đáp Ca &amp; Tung Hô Tin Mừng – Phụng Vụ Việt Nam (Nhiều Năm)</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1e1b30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chiếu Đáp Ca">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root {
+    --font-serif: "Times New Roman", serif;
+    --font-sans: "Tahoma", sans-serif;
+    --font-display: "Times New Roman", serif;
+    --bg-app: #141221;
+    --card-bg: #1e1b30;
+    --card-border: #3a3456;
+    --gold: #f2cf78;
+    --gold-dark: #c2922a;
+    --text-main: #fdfbf5;
+    --text-muted: #c8c1dc;
+  }
+  body.font-sans-mode {
+    --font-display: "Tahoma", sans-serif;
+  }
+  button, input, select, textarea {
+    font-family: var(--font-sans);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    font-family: var(--font-sans);
+    background: var(--bg-app);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  /* ==================== HOME SCREEN ==================== */
+  #homeView {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at 20% 0%, #2b1d45 0%, #141221 60%, #0e0c18 100%);
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 28px;
+    border-bottom: 1px solid rgba(242, 207, 120, 0.25);
+    background: rgba(12, 10, 22, 0.6);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-cross {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #d8aa48, #8c6212);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: bold; color: #1b1204;
+    box-shadow: 0 2px 10px rgba(216, 170, 72, 0.35);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    color: var(--gold);
+    letter-spacing: 0.4px;
+  }
+  .brand p { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  .btn-pill {
+    background: rgba(255,255,255,0.08);
+    color: var(--text-main);
+    border: 1px solid rgba(242,207,120,0.35);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-pill:hover { background: rgba(242,207,120,0.18); border-color: var(--gold); }
+  .btn-pill.active { background: var(--gold); color: #1c1304; border-color: var(--gold); }
+
+  .main-wrap {
+    flex: 1;
+    max-width: 1060px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 22px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .date-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px 16px;
+  }
+  .date-nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .date-input-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #12101f;
+    border: 1px solid rgba(242,207,120,0.4);
+    border-radius: 10px;
+    padding: 7px 12px;
+  }
+  .date-input-wrap { position: relative; }
+  .date-input-wrap label { font-size: 14px; color: var(--gold); font-weight: 600; cursor: pointer; user-select: none; }
+  .date-input-wrap input[type="text"],
+  .date-input-wrap select {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+  }
+  .date-input-wrap input[type="text"] {
+    width: 108px;
+    text-align: center;
+    letter-spacing: 0.4px;
+    cursor: text;
+    border-bottom: 1px dashed rgba(242, 207, 120, 0.35);
+    padding: 1px 2px;
+  }
+  .date-input-wrap input[type="text"]:focus {
+    border-bottom-color: var(--gold);
+  }
+  .date-input-wrap select option { background: #1e1b30; color: #fff; }
+  .cal-toggle-btn {
+    background: rgba(242, 207, 120, 0.16);
+    border: 1px solid rgba(242, 207, 120, 0.45);
+    color: var(--gold);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .cal-toggle-btn:hover { background: var(--gold); color: #1c1202; }
+
+  /* Vietnamese Calendar Popup (dd/mm/yyyy) */
+  .cal-popup {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 3000;
+    width: 308px;
+    max-width: 92vw;
+    background: #1d1930;
+    border: 1.5px solid var(--gold-dark);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  }
+  .cal-popup.open { display: block; }
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .cal-nav-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(242,207,120,0.35);
+    color: var(--gold);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cal-nav-btn:hover { background: rgba(242,207,120,0.22); }
+  .cal-selects {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+  }
+  .cal-selects select {
+    background: #12101f;
+    border: 1px solid rgba(242,207,120,0.35);
+    border-radius: 7px;
+    padding: 4px 6px;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .cal-dows {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .cal-dows .sun-hdr { color: #f08a8a; }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-cell {
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cal-cell:hover { background: rgba(242,207,120,0.25); border-color: var(--gold); }
+  .cal-cell.cal-empty { background: transparent; cursor: default; pointer-events: none; }
+  .cal-cell.cal-sun { color: #f29a9a; background: rgba(242,100,100,0.08); }
+  .cal-cell.cal-today { border-color: var(--gold); }
+  .cal-cell.cal-selected { background: var(--gold); color: #1c1202; font-weight: 700; }
+  .cal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .cal-hint { font-size: 11.5px; color: var(--text-muted); }
+  .cal-today-btn {
+    background: rgba(242,207,120,0.18);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cal-today-btn:hover { background: var(--gold); color: #1c1202; }
+
+  .hero-card {
+    background: var(--card-bg);
+    border: 2px solid rgba(242, 207, 120, 0.45);
+    border-radius: 18px;
+    padding: 24px 28px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  }
+  .hero-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .hero-date {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+  .hero-sub { font-size: 16px; color: var(--text-muted); margin-top: 6px; }
+  .color-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .dot {
+    width: 13px; height: 13px; border-radius: 50%; display: inline-block;
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+  .badge-purple { background: #3f1d5e; color: #f0dfff; }
+  .badge-purple .dot { background: #a864e6; }
+  .badge-white  { background: #fdf5de; color: #5c3d08; border-color: #c2922a; }
+  .badge-white  .dot { background: #f5c84c; border-color: #966a10; }
+  .badge-red    { background: #741521; color: #ffe5e8; }
+  .badge-red    .dot { background: #e83b4d; }
+  .badge-green  { background: #144d33; color: #d8f8e5; }
+  .badge-green  .dot { background: #36c278; }
+
+  .feast-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .mass-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .mass-opt-btn {
+    flex: 1 1 220px;
+    text-align: left;
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mass-opt-btn:hover { border-color: var(--gold); }
+  .mass-opt-btn.selected { background: rgba(242, 207, 120, 0.16); border-color: var(--gold); }
+  .mass-opt-btn .m-title { font-weight: 700; font-size: 16px; color: var(--gold); }
+  .mass-opt-btn .m-sub { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 720px) { .preview-grid { grid-template-columns: 1fr; } }
+  .preview-box {
+    background: rgba(10, 8, 20, 0.55);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 15px 18px;
+  }
+  .preview-box .p-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--gold);
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .preview-box .p-text {
+    font-family: var(--font-display);
+    font-size: 19px;
+    line-height: 1.45;
+    color: #fffdf8;
+  }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-present {
+    flex: 1 1 320px;
+    background: linear-gradient(135deg, #f5d27a 0%, #d49e2a 100%);
+    color: #1c1202;
+    border: none;
+    border-radius: 14px;
+    padding: 19px 28px;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(212, 158, 42, 0.4);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-present:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(245, 210, 122, 0.5); }
+  .btn-present:active { transform: translateY(0); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 14px;
+    padding: 17px 22px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(242,207,120,0.14); }
+
+  .sunday-box {
+    background: rgba(242, 207, 120, 0.1);
+    border: 1px dashed var(--gold);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .sunday-box h3 { color: var(--gold); font-size: 22px; margin-bottom: 8px; }
+  .sunday-box p { color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+
+  .guide-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .guide-strip { grid-template-columns: repeat(2, 1fr); } }
+  .guide-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .kbd {
+    background: #100e1c;
+    border: 1px solid var(--gold-dark);
+    border-bottom-width: 3px;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .guide-item span { font-size: 14px; color: var(--text-muted); line-height: 1.3; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 13px;
+    color: #938baa;
+    margin-top: auto;
+    padding: 8px 16px 18px;
+  }
+
+  /* ==================== PRESENTATION OVERLAY ==================== */
+  #presentView {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    flex-direction: column;
+    user-select: none;
+    overflow: hidden;
+  }
+  #presentView.active { display: flex; }
+
+  /* Liturgical Themes */
+  .theme-purple {
+    background: radial-gradient(circle at 50% 45%, #4a236b 0%, #2b1244 65%, #190929 100%);
+    --p-date: #f4d686;
+    --p-sub: #dfd0f4;
+    --p-label: #f4d686;
+    --p-rule: rgba(232, 198, 106, 0.72);
+    --p-body: #ffffff;
+    --p-all: #fae08e;
+    --p-count: #dfd0f4;
+    --p-shadow: 0 3px 14px rgba(0,0,0,0.45);
+  }
+  .theme-green {
+    background: radial-gradient(circle at 50% 45%, #1c5c3e 0%, #103a27 65%, #092217 100%);
+    --p-date: #f4d882;
+    --p-sub: #c8e8d2;
+    --p-label: #f4d882;
+    --p-rule: rgba(226, 196, 114, 0.72);
+    --p-body: #ffffff;
+    --p-all: #fae08e;
+    --p-count: #c8e8d2;
+    --p-shadow: 0 3px 14px rgba(0,0,0,0.45);
+  }
+  .theme-red {
+    background: radial-gradient(circle at 50% 45%, #7e1622 0%, #4e0c14 65%, #2e060b 100%);
+    --p-date: #f8dc8a;
+    --p-sub: #f8d8dc;
+    --p-label: #f8dc8a;
+    --p-rule: rgba(235, 200, 116, 0.75);
+    --p-body: #ffffff;
+    --p-all: #fae08e;
+    --p-count: #f8d8dc;
+    --p-shadow: 0 3px 14px rgba(0,0,0,0.45);
+  }
+  .theme-white {
+    background: radial-gradient(circle at 50% 45%, #fffdf6 0%, #f7eed6 70%, #eadcb8 100%);
+    --p-date: #8e600e;
+    --p-sub: #6c5432;
+    --p-label: #8e600e;
+    --p-rule: rgba(176, 130, 38, 0.65);
+    --p-body: #1f140a;
+    --p-all: #9c6a10;
+    --p-count: #6c5432;
+    --p-shadow: none;
+  }
+  .theme-white-dark {
+    background: radial-gradient(circle at 50% 45%, #2a2419 0%, #17130d 68%, #0d0a07 100%);
+    --p-date: #f8dc8a;
+    --p-sub: #e6dac0;
+    --p-label: #f8dc8a;
+    --p-rule: rgba(235, 200, 116, 0.72);
+    --p-body: #ffffff;
+    --p-all: #fae08e;
+    --p-count: #e6dac0;
+    --p-shadow: 0 3px 14px rgba(0,0,0,0.5);
+  }
+
+  /* Compact header so 85%+ of screen height belongs to the lyrics */
+  .p-header {
+    padding: 1.8vh 3.2vw 0.8vh;
+    flex-shrink: 0;
+  }
+  .p-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2vw;
+  }
+  .p-date {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 3vh, 40px);
+    font-weight: 700;
+    color: var(--p-date);
+  }
+  .p-kind {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 2.7vh, 36px);
+    font-weight: 700;
+    color: var(--p-label);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .p-feast {
+    font-family: var(--font-display);
+    font-size: clamp(17px, 2.5vh, 32px);
+    color: var(--p-sub);
+    margin-top: 0.3vh;
+  }
+  .p-divider {
+    height: 2px;
+    background: var(--p-rule);
+    margin-top: 1vh;
+    border-radius: 2px;
+  }
+
+  /* Full-bleed stage using maximum screen space */
+  .p-stage {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 1.2vh 2.6vw 2.2vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .p-content-box {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-display);
+    font-variant-ligatures: none;
+    overflow: hidden;
+  }
+  .p-dc-text {
+    width: 100%;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--p-body);
+    line-height: 1.16;
+    text-shadow: var(--p-shadow);
+  }
+  .p-dc-vigil {
+    width: 100%;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--p-body);
+    line-height: 1.26;
+    text-align: left;
+    text-shadow: var(--p-shadow);
+  }
+  .p-dc-count {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 3vh, 38px);
+    font-weight: 600;
+    color: var(--p-count);
+    margin-top: 0.8vh;
+    flex-shrink: 0;
+  }
+  .p-all-hdr, .p-all-ftr {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--p-all);
+    line-height: 1.08;
+    text-shadow: var(--p-shadow);
+  }
+  .p-all-verse {
+    width: 100%;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--p-body);
+    line-height: 1.14;
+    text-shadow: var(--p-shadow);
+  }
+  .p-lent-verse {
+    width: 100%;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--p-body);
+    line-height: 1.16;
+    text-shadow: var(--p-shadow);
+  }
+
+  /* Floating bottom controls: take ZERO vertical space away from lyrics! */
+  .p-controls {
+    position: fixed;
+    bottom: 1.2vh;
+    left: 2.2vw;
+    right: 2.2vw;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(10, 8, 20, 0.72);
+    backdrop-filter: blur(6px);
+    transition: opacity 0.35s ease;
+  }
+  .theme-white .p-controls {
+    background: rgba(250, 242, 222, 0.88);
+    border: 1px solid rgba(176, 130, 38, 0.35);
+  }
+  #presentView.idle-cursor { cursor: none; }
+  #presentView.idle-cursor .p-controls { opacity: 0; }
+  .p-controls:hover { opacity: 1 !important; cursor: default; }
+
+  .p-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .theme-white .p-btn {
+    background: rgba(92, 61, 8, 0.1);
+    color: #4f3406;
+    border-color: rgba(142, 96, 14, 0.38);
+  }
+  .p-btn:hover { background: rgba(242, 207, 120, 0.32); }
+  .p-btn.p-btn-active {
+    background: var(--gold);
+    color: #1c1202;
+    border-color: var(--gold);
+  }
+  .p-mid-btns, .p-right-btns { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+
+  /* Black Screen Overlay */
+  #blackout {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10005;
+    background: #000000;
+    cursor: none;
+  }
+  #blackout.active { display: block; }
+
+  /* Modal (Edit / Custom Mass) */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: rgba(0, 0, 0, 0.72);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #1f1c33;
+    border: 1px solid var(--gold-dark);
+    border-radius: 16px;
+    max-width: 640px;
+    width: 100%;
+    padding: 22px 24px;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .modal-card h2 {
+    font-family: var(--font-serif);
+    color: var(--gold);
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+  .field { margin-bottom: 13px; }
+  .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    background: #12101f;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 9px;
+    padding: 10px 12px;
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 15px;
+  }
+  .field textarea { min-height: 76px; resize: vertical; line-height: 1.4; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== HOME SCREEN ==================== -->
+<div id="homeView">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-cross">✝</div>
+      <div>
+        <h1>CHIẾU ĐÁP CA &amp; TUNG HÔ TIN MỪNG</h1>
+        <p>Lịch Phụng Vụ Công Giáo Việt Nam · Dùng nhiều năm ngoại tuyến (2026 – 2050+)</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-pill active" id="btnPwaInstall" onclick="installPwaApp()" style="display:none;" title="Cài đặt thành ứng dụng chạy ngoại tuyến trên máy tính / điện thoại">
+        📲 Cài ra màn hình
+      </button>
+      <button class="btn-pill" id="btnFontMode" onclick="toggleFontMode()" title="Đổi kiểu chữ chiếu (Times New Roman / Tahoma)">
+        🔤 Chữ chiếu: Times New Roman
+      </button>
+      <button class="btn-pill" id="btnThemeMode" onclick="toggleDarkMode()" title="Đổi nền sáng/tối cho máy chiếu">
+        ☀️ Nền lễ trắng: Sáng
+      </button>
+      <button class="btn-pill" onclick="openEditor()">✏️ Sửa chữ / Lễ riêng</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="date-nav">
+      <div class="date-nav-group">
+        <button class="btn-pill" onclick="shiftDay(-1)">◀ Hôm qua</button>
+        <button class="btn-pill active" id="btnToday" onclick="goToday()">📍 Hôm nay</button>
+        <button class="btn-pill" onclick="shiftDay(1)">Ngày mai ▶</button>
+      </div>
+      <div class="date-nav-group">
+        <div class="date-input-wrap" id="datePickerWrap">
+          <label for="dateInputVN" onclick="toggleCalPopup(true)">📅 Chọn ngày:</label>
+          <input type="text" id="dateInputVN" inputmode="numeric" maxlength="10" placeholder="dd/mm/yyyy" autocomplete="off" title="Nhập ngày theo định dạng dd/mm/yyyy rồi nhấn Enter, hoặc bấm nút mở lịch">
+          <button type="button" class="cal-toggle-btn" id="btnToggleCal" onclick="toggleCalPopup()" title="Mở lịch chọn ngày">▾</button>
+          <div class="cal-popup" id="calPopup" aria-hidden="true">
+            <div class="cal-head">
+              <button type="button" class="cal-nav-btn" onclick="shiftCalMonth(-1)" title="Tháng trước">◀</button>
+              <div class="cal-selects">
+                <select id="calMonthSel" onchange="onCalSelectChange()"></select>
+                <select id="calYearSel" onchange="onCalSelectChange()"></select>
+              </div>
+              <button type="button" class="cal-nav-btn" onclick="shiftCalMonth(1)" title="Tháng sau">▶</button>
+            </div>
+            <div class="cal-dows">
+              <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="sun-hdr">CN</span>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-foot">
+              <span class="cal-hint">Định dạng: dd/mm/yyyy</span>
+              <button type="button" class="cal-today-btn" onclick="pickCalToday()">Hôm nay</button>
+            </div>
+          </div>
+        </div>
+        <div class="date-input-wrap">
+          <label for="quickJump">⭐ Lễ lớn:</label>
+          <select id="quickJump" onchange="handleQuickJump(this.value)">
+            <option value="">-- Chọn nhanh --</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero-card" id="heroCard">
+      <div class="hero-header">
+        <div>
+          <div class="hero-date" id="heroDate">--</div>
+          <div class="hero-sub" id="heroSub">--</div>
+        </div>
+        <div class="color-badge" id="heroBadge"><span class="dot"></span><span id="heroColorText">--</span></div>
+      </div>
+
+      <div class="feast-title" id="heroFeast">--</div>
+
+      <div id="sundayNotice" class="sunday-box" style="display:none;">
+        <h3>Hôm nay là Chúa Nhật</h3>
+        <p>Bộ chiếu này dành cho các lễ ngày thường (Thứ Hai – Thứ Bảy), Lễ Trọng, Lễ Kính và Tết Nguyên Đán.<br>
+        Bạn có thể bấm <b>Ngày mai ▶</b>, chọn ngày khác, hoặc bấm <b>✏️ Sửa chữ / Lễ riêng</b> để chiếu bài tự soạn.</p>
+      </div>
+
+      <div id="massOptionsWrap" class="mass-options" style="display:none;"></div>
+
+      <div id="previewGrid" class="preview-grid">
+        <div class="preview-box">
+          <div class="p-label"><span>ĐÁP CA</span><span id="prevCount"></span></div>
+          <div class="p-text" id="prevDc">--</div>
+        </div>
+        <div class="preview-box">
+          <div class="p-label"><span>TUNG HÔ TIN MỪNG</span><span id="prevAllTag"></span></div>
+          <div class="p-text" id="prevTh">--</div>
+        </div>
+      </div>
+
+      <div class="cta-row" id="ctaRow">
+        <button class="btn-present" onclick="startPresentation(0)">
+          ▶ BẮT ĐẦU CHIẾU (ĐÁP CA → TUNG HÔ)
+        </button>
+        <button class="btn-secondary" onclick="startPresentation(1)">
+          Chiếu thẳng Tung hô →
+        </button>
+      </div>
+    </section>
+
+    <section class="guide-strip">
+      <div class="guide-item"><span class="kbd">→ / Space</span><span>Qua trang (Đáp ca → Tung hô)</span></div>
+      <div class="guide-item"><span class="kbd">←</span><span>Quay lại Đáp ca</span></div>
+      <div class="guide-item"><span class="kbd">B</span><span>Tắt đen / Mở lại màn hình</span></div>
+      <div class="guide-item"><span class="kbd">Esc</span><span>Thoát về màn hình chính</span></div>
+    </section>
+  </main>
+
+  <div class="footer-note">
+    Chạy 100% ngoại tuyến không cần mạng · Cỡ chữ tự động phóng tối đa theo màn hình chiếu · Tự động tính Phục Sinh, Năm I / Năm II &amp; Tết Âm Lịch VN
+  </div>
+</div>
+
+<!-- ==================== PRESENTATION VIEW ==================== -->
+<div id="presentView" class="theme-green">
+  <div class="p-header">
+    <div class="p-header-top">
+      <div class="p-date" id="pDate">--</div>
+      <div class="p-kind" id="pKind">ĐÁP CA</div>
+    </div>
+    <div class="p-feast" id="pFeast">--</div>
+    <div class="p-divider"></div>
+  </div>
+
+  <div class="p-stage" id="pStage">
+    <div class="p-content-box" id="pContentBox"></div>
+    <div class="p-dc-count" id="pCount"></div>
+  </div>
+
+  <div class="p-controls" id="pControls">
+    <button class="p-btn" onclick="exitPresentation()">🏠 Màn hình chính (Esc)</button>
+    <div class="p-mid-btns">
+      <button class="p-btn" id="pBtnDc" onclick="showSlide(0)">◀ Đáp ca</button>
+      <button class="p-btn" id="pBtnTh" onclick="showSlide(1)">Tung hô Tin Mừng ▶</button>
+      <button class="p-btn" onclick="toggleBlackout()">⬛ Màn hình đen (B)</button>
+    </div>
+    <div class="p-right-btns">
+      <button class="p-btn" onclick="adjustScale(-0.08)" title="Thu nhỏ bớt chữ (phím -)">A−</button>
+      <button class="p-btn" id="pScaleLabel" onclick="resetScale()" title="Cỡ chữ tối đa tự động (phím 0)">100%</button>
+      <button class="p-btn" onclick="adjustScale(0.08)" title="Tăng thêm cỡ chữ (phím +)">A+</button>
+      <button class="p-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình (F)</button>
+    </div>
+  </div>
+</div>
+
+<div id="blackout" onclick="toggleBlackout()" title="Bấm bất kỳ đâu hoặc nhấn B để mở lại màn hình"></div>
+
+<!-- ==================== EDIT / CUSTOM MASS MODAL ==================== -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal-card">
+    <h2>✏️ Sửa chữ hoặc Soạn Lễ Riêng (Bổn Mạng / Cưới / An Táng)</h2>
+    <div class="field">
+      <label>Tên ngày lễ / Mùa phụng vụ:</label>
+      <input type="text" id="edTitle">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Màu áo lễ (màu nền chiếu):</label>
+        <select id="edColor">
+          <option value="green">Xanh lá (Thường Niên)</option>
+          <option value="white">Trắng – Vàng (Lễ Trọng / Kính / Tết)</option>
+          <option value="red">Đỏ (Tử Đạo / Tông Đồ / Thánh Linh)</option>
+          <option value="purple">Tím (Mùa Vọng / Mùa Chay / Cầu Hồn)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Kiểu Tung hô Tin Mừng:</label>
+        <select id="edAllMode">
+          <option value="normal">Có Alleluia (Alleluia, alleluia...)</option>
+          <option value="none">Không Alleluia (Mùa Chay)</option>
+          <option value="triple">Alleluia 3 lần (Vọng Phục Sinh)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Câu Đáp ca:</label>
+      <textarea id="edDc"></textarea>
+    </div>
+    <div class="field">
+      <label>Số lần hát (ví dụ: (3 lần)):</label>
+      <input type="text" id="edCount">
+    </div>
+    <div class="field">
+      <label>Câu Tung hô Tin Mừng (chỉ nhập câu ở giữa):</label>
+      <textarea id="edVerse"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-pill" onclick="resetCustomForDay()">↺ Khôi phục gốc</button>
+      <button class="btn-pill" onclick="closeEditor()">Đóng</button>
+      <button class="btn-pill active" onclick="saveAndPresentCustom(false)">💾 Lưu cho ngày này</button>
+      <button class="btn-pill active" onclick="saveAndPresentCustom(true)">▶ Lưu &amp; Chiếu ngay</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 1. EMBEDDED LITURGICAL DATABASE ====================
+const DB = {"adv":{"1_2":{"d":"Sự công chính và nền hòa bình viên mãn sẽ triển nở trong triều đại Người.","n":"(4 lần)","v":"Lạy Chúa, xin tỏ lòng từ bi Chúa cho chúng tôi, và ban ơn cứu rỗi cho chúng tôi."},"1_3":{"d":"Trong nhà Chúa tôi sẽ định cư, cho tới thời gian rất ư lâu dài.","n":"(4 lần)","v":"Chúa là Đấng xét xử, là Đấng ban luật và là Vua chúng ta : chính Người sẽ cứu độ chúng ta."},"1_5":{"d":"Chúa là sự sáng và là Đấng cứu độ tôi.","n":"(3 lần)","v":"Hỡi các tầng trời, hãy đổ sương mai; hỡi ngàn mây, hãy mưa Đấng công chính, đất hãy mở ra và trổ sinh Đấng cứu chuộc."},"1_6":{"d":"Phúc cho tất cả những ai mong đợi Chúa.","n":"(3 lần)","v":"Hãy tìm kiếm Chúa khi còn gặp được Người. Hãy kêu xin Người, lúc Người còn gần các ngươi."},"2_1":{"d":"Này đây Chúa chúng ta sẽ đến và cứu độ chúng ta.","n":"(3 lần)","v":"Hãy dọn đường Chúa, hãy sửa đường Chúa cho ngay thẳng, và mọi người sẽ thấy ơn cứu độ của Thiên Chúa."},"2_3":{"d":"Linh hồn tôi ơi, hãy chúc tụng Chúa.","n":"(3 lần)","v":"Đây Chúa chúng ta sẽ đến trong quyền lực, và sẽ làm cho mắt các tôi tớ Ngài được sáng."},"2_4":{"d":"Chúa nhân ái và từ bi, chậm bất bình và giàu ân sủng.","n":"(3 lần)","v":"Lạy Chúa, xin hãy đến viếng thăm chúng tôi trong bình an, để tâm hồn chúng tôi được hoàn toàn vui mừng trước nhan Chúa."},"2_5":{"d":"Lạy Chúa, ai theo Chúa sẽ được ánh sáng ban sự sống.","n":"(3 lần)","v":"Này đây Đức Vua là Thiên Chúa địa cầu sẽ đến. Chính Người sẽ cất ách tù đầy của chúng ta."},"2_6":{"d":"Lạy Chúa là Thiên Chúa, xin cho chúng tôi được phục hồi. Xin tỏ thiên nhan hiền từ Chúa ra, hầu cho chúng tôi được ơn cứu sống.","n":"(3 lần)","v":"Ngày của Thiên Chúa gần đến; này đây, Người sẽ đến cứu chúng ta."},"3_1":{"d":"Lạy Chúa, xin chỉ cho tôi đường đi của Chúa.","n":"(3 lần)","v":"Chúa đến, hãy ra đón Người, chính Người là Hoàng Tử bình an."},"3_2":{"d":"Kìa người đau khổ cầu cứu và Chúa đã nghe.","n":"(4 lần)","v":"Này đây Chúa đến để cứu dân Người, hạnh phúc thay những ai sẵn sàng đón rước Chúa."},"3_3":{"d":"Hỡi các tầng trời, hãy đổ sương mai; hỡi ngàn mây, hãy mưa Đấng công chính.","n":"(3 lần)","v":"Chúa đến, hãy ra đón Người, chính Người là hoàng tử bình an."},"1_4":{"d":"Chúc tụng Đấng nhân danh Chúa mà đến.","n":"(3 lần)","v":"Hỡi người giảng Tin Mừng, hãy mạnh dạn cất lớn tiếng : này Chúa là Thiên Chúa sẽ đến trong sức mạnh."},"1_1":{"d":"Ta vui mừng tiến bước vào nhà Chúa.","n":"(3 lần)","v":"Lạy Chúa là Thiên Chúa chúng tôi, xin đến cứu độ chúng tôi; xin tỏ thiên nhan Chúa ra, hầu cho chúng tôi được ơn cứu sống."},"2_2":{"d":"Này Thiên Chúa chúng ta đến trong uy quyền.","n":"(3 lần)","v":"Ngày của Thiên Chúa đã gần đến; này đây Người sẽ đến cứu chúng ta."},"3_4":{"d":"Lạy Chúa, tôi ca tụng Chúa vì đã giải thoát tôi.","n":"(3 lần)","v":"Hãy dọn đường Chúa, hãy sửa đường Chúa cho ngay thẳng, và mọi người sẽ thấy ơn cứu độ của Thiên Chúa."},"3_5":{"d":"Chư dân, hãy ca tụng Ngài. Thân lạy Chúa, hết thảy chư dân hãy ca tụng Ngài.","n":"(3 lần)","v":"Chúa đến, hãy ra đón Người, chính Người là Hoàng Tử bình an."},"3_6":{"d":"Lạy Chúa là Thiên Chúa, xin cho chúng tôi được phục hồi. Xin tỏ thiên nhan hiền từ Chúa ra, hầu cho chúng tôi được ơn cứu sống.","n":"(3 lần)","v":"Hãy dọn đường Chúa, hãy sửa đường Chúa cho ngay thẳng, và mọi người sẽ thấy ơn cứu độ của Thiên Chúa."}},"adv_dec":{"17":{"d":"Sự công chính và nền hòa bình viên mãn, sẽ triển nở trong triều đại Người tới muôn đời.","n":"(4 lần)","v":"Lạy Đấng thượng trí của Đấng tối cao, Người an bài mọi sự cách mạnh mẽ và dịu dàng. Xin hãy đến dạy dỗ chúng tôi con đường khôn ngoan."},"18":{"d":"Sự công chính và nền hòa bình viên mãn, sẽ triển nở trong triều đại Người tới muôn đời.","n":"(3 lần)","v":"Lạy Đấng thủ lãnh nhà Israel, Ngài đã ban lề luật cho Môisen trên núi Sinai. Xin hãy đến mà ra tay cứu chuộc chúng tôi."},"19":{"d":"Miệng tôi đầy lời ca ngợi Chúa, và suốt ngày tôi ca hát vinh quang Ngài.","n":"(3 lần)","v":"Lạy gốc Giê-sê, Ngài đang đứng như biểu hiệu của chư dân. Xin hãy đến cứu thoát chúng tôi và xin đừng trì hoãn nữa."},"21":{"d":"Người hiền đức, hãy hân hoan trong Chúa, hãy ca mừng Chúa bài ca mới.","n":"(3 lần)","v":"Lạy Vầng Đông, là ánh sáng muôn đời và là mặt trời công chính. Xin hãy đến chiếu soi những kẻ ngồi trong tối tăm và trong bóng sự chết."},"22":{"d":"Lòng tôi nhảy mừng trong Chúa, Đấng cứu độ tôi.","n":"(4 lần)","v":"Lạy Vua muôn dân và là đá gốc tòa nhà Hội Thánh. Xin hãy đến cứu độ con người mà Chúa đã tạo dựng bằng bùn đất."},"23":{"d":"Hãy nhìn xem và hãy ngẩng đầu lên, vì ơn cứu chuộc các ngươi đã gần đến.","n":"(3 lần)","v":"Lạy Đức Emmanuel, là Vua và là Đấng ban lề luật. Lạy Chúa là Thiên Chúa chúng tôi, xin hãy đến cứu độ chúng tôi."},"24":{"d":"Lạy Chúa, tôi sẽ ca ngợi tình thương của Chúa tới muôn đời.","n":"(3 lần)","v":"Lạy Đức Thượng Trí của Đấng Tối Cao, Ngài an bài mọi sự cách mạnh mẽ và dịu dàng. Xin hãy đến dạy dỗ chúng tôi con đường khôn ngoan."},"20":{"d":"Chúa tiến vào, Người là Vua hiển vinh.","n":"(3 lần)","v":"Lạy Chìa Khóa nhà Đavít, Đấng mở cửa nước trời: xin hãy đến giải thoát kẻ bị giam cầm đang ngồi trong tối tăm."}},"xmas":{"VIGIL":{"d":"Lạy Chúa, tôi sẽ ca ngợi tình thương Chúa tới muôn đời.","n":"(3 lần)","v":"Ngày mai tội lỗi trần gian sẽ được xóa bỏ, và Đấng Cứu Thế sẽ ngự trị trên chúng ta.","t":"Thánh lễ Vọng Giáng Sinh","c":"white"},"NIGHT":{"d":"Hôm nay Đấng Cứu Thế đã giáng sinh cho chúng ta, Người là Đức Kitô, Chúa chúng ta.","n":"(4 lần)","v":"Ta báo cho anh em một tin mừng : Hôm nay Đấng Cứu Thế, là Chúa Kitô, đã giáng sinh cho chúng ta.","t":"Chúa Giáng Sinh – Lễ Đêm","c":"white"},"DAWN":{"d":"Hôm nay sự sáng chiếu giãi trên chúng ta, và Chúa đã giáng sinh cho chúng ta.","n":"(2 lần)","v":"Vinh danh Thiên Chúa trên các tầng trời, và bình an dưới thế cho người thiện tâm.","t":"Chúa Giáng Sinh – Lễ Rạng Đông","c":"white"},"DAY":{"d":"Khắp nơi bờ cõi địa cầu đã nhìn thấy ơn cứu độ của Thiên Chúa chúng ta.","n":"(4 lần)","v":"Ngày thánh đã dọi ánh sáng trên chúng ta. Hỡi các dân, hãy tới thờ lạy Chúa, vì hôm nay ánh sáng chan hoà đã toả xuống trên địa cầu.","t":"Chúa Giáng Sinh – Lễ Ban Ngày","c":"white"},"DEC_29":{"d":"Trời xanh hãy vui mừng và địa cầu hãy hân hoan.","n":"(3 lần)","v":"Ngôi Lời đã hóa thành nhục thể và cư ngụ giữa chúng ta. Những ai tiếp nhận Người thì Người ban cho họ quyền làm con Thiên Chúa."},"DEC_30":{"d":"Trời xanh hãy vui mừng và địa cầu hãy hân hoan.","n":"(3 lần)","v":"Thuở xưa, nhiều lần nhiều cách, Thiên Chúa đã dùng các tiên tri mà phán dạy cha ông; nhưng đến thời sau hết, tức là trong những ngày này, Người đã phán dạy chúng ta nơi Người Con."},"DEC_31":{"d":"Trời xanh hãy vui mừng, và địa cầu hãy hân hoan.","n":"(3 lần)","v":"Ngày tràn ngập Ơn Thánh đã chiếu sáng cho chúng ta, hỡi các dân, hãy đến thờ lạy Thiên Chúa, vì hôm nay ánh sáng vĩ đại đã chiếu xuống mặt đất."},"JAN_02":{"d":"Mọi dân trên khắp cùng bờ cõi trái đất, đã nhìn thấy ơn cứu độ của Thiên Chúa chúng ta.","n":"(3 lần)","v":"Ngôi Lời đã làm người và ở giữa chúng ta. Những ai tiếp rước Người, thì Người ban cho họ quyền làm con Thiên Chúa."},"AFTER_1":{"d":"Cha sẽ cho con được chư dân làm phần sản nghiệp.","n":"(2 lần)","v":"Dân ngồi trong tối tăm, đã thấy ánh sáng huy hoàng, ánh sáng đã xuất hiện cho người ngồi trong bóng sự chết."},"AFTER_2":{"d":"Lạy Chúa, muôn dân khắp mặt đất sẽ thờ lạy Chúa.","n":"(3 lần)","v":"Chúa Giêsu rao giảng Tin Mừng nước trời, và chữa lành mọi bệnh hoạn tật nguyền trong dân."},"AFTER_3":{"d":"Lạy Chúa, muôn dân khắp mặt đất sẽ thờ lạy Chúa.","n":"(3 lần)","v":"Thiên Chúa đã sai tôi đi rao giảng Tin Mừng cho hạng nghèo khó, báo tin cho tù nhân được phóng thích."},"AFTER_4":{"d":"Lạy Chúa, muôn dân khắp mặt đất sẽ thờ lạy Chúa.","n":"(3 lần)","v":"Một tiên tri cao cả đã xuất hiện giữa chúng ta và Thiên Chúa đã viếng thăm dân Người."},"AFTER_5":{"d":"Toàn thể địa cầu hãy reo mừng Thiên Chúa.","n":"(4 lần)","v":"Lạy Chúa Kitô, Đấng được rao giảng cho lương dân, vinh danh Chúa. Lạy Chúa Kitô, Đấng được tin kính ở thế gian, vinh danh Chúa."},"AFTER_6":{"d":"Giêrusalem hỡi, hãy khen ngợi Chúa.","n":"(3 lần)","v":"Thuở xưa, nhiều lần nhiều cách, Thiên Chúa đã dùng các tiên tri mà phán dạy cha ông; nhưng đến thời sau hết, tức là những ngày này, Người đã phán dạy chúng ta nơi Người Con."},"JAN_03":{"d":"Khắp nơi bờ cõi địa cầu đã nhìn thấy ơn cứu độ của Thiên Chúa chúng ta.","n":"(3 lần)","v":"Ngôi Lời đã hóa thành nhục thể và cư ngụ giữa chúng ta. Những ai tiếp nhận Người thì Người ban cho họ quyền làm con Thiên Chúa."},"JAN_04":{"d":"Khắp nơi bờ cõi địa cầu đã nhìn thấy ơn cứu độ của Thiên Chúa chúng ta.","n":"(3 lần)","v":"Thuở xưa, nhiều lần nhiều cách, Thiên Chúa đã dùng các tiên tri mà phán dạy cha ông; nhưng đến thời sau hết, tức là trong những ngày này, Người đã phán dạy chúng ta nơi Người Con."},"JAN_05":{"d":"Toàn thể địa cầu hãy reo mừng Thiên Chúa.","n":"(3 lần)","v":"Ngày thánh đã dọi ánh sáng trên chúng ta. Hỡi các dân, hãy tới thờ lạy Chúa, vì hôm nay ánh sáng chan hòa đã tỏa xuống trên địa cầu."},"JAN_06":{"d":"Lạy Chúa, muôn dân khắp mặt đất sẽ thờ lạy Chúa.","n":"(3 lần)","v":"Chúng tôi đã thấy ngôi sao của Người ở phương Đông, và chúng tôi đến để thờ lạy Người."},"JAN_07":{"d":"Lạy Chúa, muôn dân khắp mặt đất sẽ thờ lạy Chúa.","n":"(3 lần)","v":"Chúa Giêsu rao giảng Tin Mừng nước trời, và chữa lành mọi bệnh hoạn tật nguyền trong dân."},"BAPTISM":{"d":"Chúa sẽ chúc lành cho dân Người trong bình an.","n":"(3 lần)","v":"Trời mở ra, và có tiếng Chúa Cha phán rằng: “Này là Con Ta yêu dấu, các ngươi hãy nghe lời Người”.","t":"Chúa Giêsu Chịu Phép Rửa","c":"white"},"HOLY_FAMILY":{"d":"Phúc đức thay những ai tôn sợ Thiên Chúa và ăn ở theo đường lối của Người.","n":"(3 lần)","v":"Nguyện xin bình an của Đức Kitô ngự trị trong lòng anh em, nguyện xin lời Đức Kitô cư ngụ dồi dào trong anh em.","t":"Lễ Thánh Gia Thất","c":"white"}},"lent":{"ASH":{"d":"Lạy Chúa, nguyện thương tôi theo lòng nhân hậu Chúa.","n":"(4 lần)","v":"Ôi lạy Chúa, xin tạo cho tôi quả tim trong sạch. Xin ban lại cho tôi niềm vui ơn cứu độ.","t":"Thứ Tư Lễ Tro","c":"purple","na":1},"ASH_4":{"d":"Phúc thay người đặt niềm tin cậy vào Chúa.","n":"(3 lần)","v":"Đây là lúc thuận tiện, đây là ngày cứu độ.","na":1},"ASH_5":{"d":"Lạy Chúa, xin đừng chê tấm lòng tan nát, khiêm cung.","n":"(3 lần)","v":"Chúa phán : “Ta không muốn kẻ gian ác phải chết, nhưng muốn nó ăn năn sám hối và được sống”.","na":1},"ASH_6":{"d":"Lạy Chúa, xin dạy bảo tôi đường lối Chúa, để tôi sống theo chân lý của Ngài.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra.","na":1},"1_1":{"d":"Lạy Chúa, Lời Chúa là Thần Trí và là Sự Sống.","n":"(4 lần)","v":"Ôi lạy Chúa, xin tạo cho tôi quả tim trong sạch, xin ban lại cho tôi niềm vui ơn cứu độ.","na":1},"1_2":{"d":"Chúa cứu người hiền đức khỏi mọi nỗi âu lo.","n":"(4 lần)","v":"Chúa phán : “Hãy hối cải, vì nước trời đã gần đến”.","na":1},"1_3":{"d":"Lạy Chúa, xin đừng chê tấm lòng tan nát khiêm cung.","n":"(3 lần)","v":"Chúa phán : “Ta là ánh sáng thế gian, ai theo Ta, sẽ được ánh sáng ban sự sống.”","na":1},"1_4":{"d":"Lạy Chúa, khi tôi kêu cầu, Chúa đã nhậm lời tôi.","n":"(3 lần)","v":"Chúa phán : “Ta là sự sống lại và là sự sống, ai tin Ta sẽ không chết đời đời.”","na":1},"1_5":{"d":"Nếu Chúa tôi nhớ hoài sự lỗi, lạy Chúa nào ai chịu nổi được ư ?","n":"(4 lần)","v":"Chúa phán : “Ta là sự sống lại và là sự sống, ai tin Ta sẽ không chết đời đời”.","na":1},"1_6":{"d":"Phúc cho những ai tiến thân trong luật pháp của Chúa.","n":"(3 lần)","v":"Các ngươi hãy tìm điều lành, chớ đừng tìm điều dữ, để các ngươi được sống, và Chúa sẽ ở cùng các ngươi.","na":1},"2_2":{"d":"Ai đi đường ngay thẳng, Ta chỉ cho thấy ơn Thiên Chúa cứu độ.","n":"(3 lần)","v":"Lạy Chúa, lời của Chúa là thần khí và là sự sống, Chúa có những lời ban sự sống đời đời.","na":1},"2_3":{"d":"Lạy Chúa, xin cứu sống tôi theo lượng từ bi của Chúa.","n":"(3 lần)","v":"Chúa phán : “Vậy từ đây các ngươi hãy thật lòng quay về với Ta, vì Ta nhân hậu và từ bi”.","na":1},"2_4":{"d":"Phúc thay người đặt niềm tin cậy vào Chúa.","n":"(3 lần)","v":"Chúa phán : “Ta không muốn kẻ gian ác phải chết, nhưng muốn nó ăn năn sám hối và được sống”.","na":1},"2_5":{"d":"Các ngươi hãy nhớ lại những điều kỳ diệu Chúa đã làm.","n":"(3 lần)","v":"Hôm nay các ngươi đừng cứng lòng, hãy nghe lời Chúa phán.","na":1},"2_6":{"d":"Chúa là Đấng từ bi và hay thương xót.","n":"(4 lần)","v":"Đây là lúc thuận tiện, đây là ngày cứu độ.","na":1},"3_1":{"d":"Hồn tôi khát Chúa Trời, Chúa Trời hằng sống, ngày nào tôi được tìm về ra mắt Chúa Trời.","n":"(4 lần)","v":"Tôi trông cậy Chúa, tôi mong đợi lời hứa của Chúa, vì nơi Chúa sẵn có lòng từ bi và chan chứa ơn cứu độ.","na":1},"3_2":{"d":"Lạy Chúa, xin hãy nhớ lòng thương xót của Ngài.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra.","na":1},"3_3":{"d":"Giêrusalem hỡi ! hãy ngợi khen Chúa.","n":"(3 lần)","v":"Chúa phán : “Ta không muốn kẻ gian ác phải chết, nhưng muốn nó ăn năn sám hối và được sống”.","na":1},"3_4":{"d":"Ước chi hôm nay các bạn nghe tiếng Người, các bạn đừng cứng lòng.","n":"(3 lần)","v":"Đây là lúc thuận tiện, đây là ngày cứu độ.","na":1},"3_5":{"d":"Ta là Chúa, là Thiên Chúa của ngươi, hãy nghe Ta răn bảo.","n":"(4 lần)","v":"Phúc cho những ai thành tâm thiện chí giữ lấy lời Chúa, và nhẫn nại sinh hoa kết quả.","na":1},"3_6":{"d":"Ta muốn tình yêu, chớ không muốn hy lễ.","n":"(3 lần)","v":"Chúa phán : “Ta là sự sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống”.","na":1},"4_1":{"d":"Lạy Chúa, tôi ca tụng Chúa vì đã giải thoát tôi.","n":"(3 lần)","v":"Tôi muốn ra đi trở về với Cha tôi và thưa Người rằng : “Thưa Cha, con đã lỗi phạm đến trời và đến Cha”.","na":1},"4_2":{"d":"Chúa thiên binh hằng ở cùng ta, và ta được Chúa Giacóp hằng bảo vệ.","n":"(3 lần)","v":"Ôi lạy Chúa, xin tạo cho tôi quả tim trong sạch, xin ban lại cho tôi niềm vui ơn cứu độ.","na":1},"4_3":{"d":"Chúa là Đấng nhân ái và từ bi.","n":"(3 lần)","v":"Đây là lúc thuận tiện, đây là ngày cứu độ.","na":1},"4_4":{"d":"Lạy Chúa, xin nhớ chúng tôi khi gia ân huệ cho dân Ngài.","n":"(3 lần)","v":"Chúa phán : “Ta không muốn kẻ gian ác phải chết, nhưng muốn nó ăn năn sám hối và được sống”.","na":1},"4_5":{"d":"Chúa gần gũi những kẻ đoạn trường.","n":"(3 lần)","v":"Hôm nay, các ngươi đừng cứng lòng, nhưng hãy nghe tiếng Chúa phán.","na":1},"4_6":{"d":"Lạy Chúa là Thiên Chúa tôi, tôi đến nương nhờ Ngài.","n":"(3 lần)","v":"Chúa phán : “Ta là sự sống lại và là sự sống, ai tin Ta, sẽ không chết đời đời”.","na":1},"5_1":{"d":"Dù bước đi trong thung lũng tối, tôi không lo mắc nạn, vì Chúa ở cùng tôi.","n":"(4 lần)","v":"Đây là lúc thuận tiện, đây là ngày cứu độ.","na":1},"5_2":{"d":"Lạy Chúa, xin nhậm lời tôi cầu nguyện, và cho tiếng tôi kêu lên tới Chúa.","n":"(3 lần)","v":"Hôm nay các ngươi đừng cứng lòng, nhưng hãy nghe tiếng Chúa phán.","na":1},"5_3":{"d":"Chúa đáng ca ngợi và tôn vinh muôn đời.","n":"(5 lần)","v":"Chúa phán : “Ta là sự sống lại và là sự sống, ai tin Ta sẽ không chết đời đời”.","na":1},"5_4":{"d":"Tới muôn đời Chúa vẫn nhớ lời minh ước.","n":"(3 lần)","v":"Các ngươi hãy tìm điều lành chớ đừng tìm điều dữ, để các ngươi được sống, và Chúa sẽ ở cùng các ngươi.","na":1},"5_6":{"d":"Chúa sẽ gìn giữ chúng ta như mục tử chăn dắt đoàn chiên mình.","n":"(3 lần)","v":"Chúa phán : “Ta không muốn kẻ gian ác phải chết, nhưng muốn nó ăn năn sám hối và được sống”.","na":1},"HW_1":{"d":"Chúa là sự sáng và là Đấng cứu độ tôi.","n":"(4 lần)","v":"Kính chào vua chúng tôi, chỉ có nhà vua là người thương hại đến những lỗi lầm của chúng tôi.","na":1},"HW_2":{"d":"Miệng tôi sẽ loan truyền sự Chúa công minh.","n":"(4 lần)","v":"Kính lạy vua chúng tôi, Đấng vâng lời Chúa Cha, Ngài đã bị dẫn đi để chịu đóng đinh vào thập giá, như con chiên hiền lành bị dẫn đi giết.","na":1},"HW_3":{"d":"Lạy Chúa, xin nhậm lời tôi theo lượng cả đức từ bi, đây là lúc biểu lộ tình thương.","n":"(3 lần)","v":"Kính lạy vua chúng tôi, chỉ có Ngài là Đấng thương hại đến những lỗi lầm của chúng tôi.","na":1},"HW_4":{"d":"Chén chúc tụng là sự thông hiệp Máu Chúa Kitô.","n":"(3 lần)","v":"Chúa phán : “Thầy ban cho các con một giới răn mới, là các con hãy yêu thương nhau, như Thầy đã yêu thương các con”.","t":"Thứ Năm Tuần Thánh – Lễ Tiệc Ly","c":"white","na":1},"HW_5":{"d":"Lạy Cha, con phó linh hồn con trong tay Cha.","n":"(4 lần)","v":"Chúa Kitô vì chúng ta đã vâng lời cho đến chết, và chết trên thập giá. Vì thế, Thiên Chúa đã tôn vinh Người, và ban cho Người một danh hiệu vượt trên mọi danh hiệu.","t":"Thứ Sáu Tuần Thánh – Tưởng Niệm Cuộc Thương Khó","c":"red","na":1},"VIGIL":{"d":"Bài 1 (Tv 32): Địa cầu đầy ân sủng Chúa.\nBài 2 (Tv 15): Lạy Chúa, xin bảo toàn con, vì con tìm nương tựa Chúa.\nBài 3 (Xh 15): Tôi sẽ ca tụng Chúa, vì Người uy linh cao cả.\nBài 4 (Tv 29): Lạy Chúa, con ca tụng Chúa vì đã giải thoát con.\nBài 5 (Is 12): Các ngươi sẽ hân hoan múc nước nơi suối Đấng Cứu Độ.\nBài 6 (Tv 18): Lạy Chúa, Chúa có lời ban sự sống đời đời.\nBài 7 (Tv 41): Như nai rừng khát mong nguồn nước, hồn con khát Chúa, Chúa Trời ôi!","n":"","v":"Hãy cảm tạ Chúa, vì Chúa hảo tâm, vì đức từ bi của Người muôn thuở.","t":"Đêm Vọng Phục Sinh","c":"white","ta":1},"2_1":{"d":"Lạy Chúa, xin đừng nhớ đến tội lỗi xưa của chúng tôi.","n":"(3 lần)","v":"Lạy Chúa, lời Chúa là thần khí và là sự sống; Chúa có những lời ban sự sống đời đời.","na":1},"5_5":{"d":"Trong cơn quẫn bách, tôi kêu cầu Chúa, và Người đã nghe tiếng tôi.","n":"(3 lần)","v":"Lạy Chúa, lời Chúa là thần khí và là sự sống; Chúa có những lời ban sự sống đời đời.","na":1}},"easter":{"OCT_1":{"d":"Xin bảo toàn tôi, lạy Chúa, vì tôi tìm nương tựa Chúa.","n":"(4 lần)","v":"Đây là ngày Chúa đã thực hiện, chúng ta hãy mừng rỡ hân hoan về ngày đó."},"OCT_2":{"d":"Địa cầu đầy ân sủng Chúa.","n":"(3 lần)","v":"Đây là ngày Chúa đã thực hiện, chúng ta hãy mừng rỡ hân hoan về ngày đó."},"OCT_3":{"d":"Địa cầu đầy ân sủng Chúa.","n":"(4 lần)","v":"Đây là ngày Chúa đã thực hiện, chúng ta hãy mừng rỡ hân hoan về ngày đó."},"OCT_4":{"d":"Lạy Chúa, lạy Chúa chúng tôi, lạ lùng thay danh Chúa khắp nơi hoàn cầu.","n":"(3 lần)","v":"Đây là ngày Chúa đã thực hiện, chúng ta hãy mừng rỡ hân hoan về ngày đó."},"OCT_5":{"d":"Phiến đá mà những người thợ xây loại bỏ, đã biến nên tảng đá góc tường.","n":"(3 lần)","v":"Đây là ngày Chúa đã thực hiện, chúng ta hãy mừng rỡ hân hoan về ngày đó."},"OCT_6":{"d":"Tôi cảm tạ Chúa vì Chúa đã nhậm lời tôi.","n":"(3 lần)","v":"Đây là ngày Chúa đã thực hiện, chúng ta hãy mừng rỡ hân hoan về ngày đó."},"2_2":{"d":"Chúa làm vua, Ngài đã mặc thiên oai.","n":"(3 lần)","v":"Chúa phán : “Thầy sẽ không bỏ các con mồ côi. Thầy sẽ đến với các con và lòng các con sẽ vui mừng”"},"2_3":{"d":"Kìa người đau khổ cầu cứu và Chúa đã nghe.","n":"(4 lần)","v":"Thánh Thần Chúa sẽ dạy các con mọi điều, và sẽ nhắc nhở cho các con tất cả những gì Thầy đã nói với các con."},"2_4":{"d":"Kìa người đau khổ cầu cứu và Chúa đã nghe.","n":"(3 lần)","v":"Chúa phán : “Thầy sẽ sai Thần Chân Lý đến, Người sẽ dạy các con biết cả sự thật.”"},"2_5":{"d":"Có một điều tôi xin Chúa, một điều tôi kiếm tìm, đó là tôi được cư ngụ trong nhà Chúa suốt đời tôi.","n":"(3 lần)","v":"Nếu anh em sống lại làm một với Đức Kitô, thì anh em tìm kiếm những sự cao siêu trên trời, nơi Đức Kitô đang ngự bên hữu Thiên Chúa."},"2_6":{"d":"Lạy Chúa, xin tỏ lòng từ bi xuống cho chúng tôi, như chúng tôi đã tin cậy Chúa.","n":"(3 lần)","v":"Thầy bởi Cha mà ra, và đã đến trong thế gian, bây giờ Thầy bỏ thế gian mà về cùng Cha."},"3_1":{"d":"Phúc cho ai theo đường lối tinh toàn.","n":"(3 lần)","v":"Thầy bởi Cha mà ra, và đã đến trong thế gian, bây giờ Thầy bỏ thế gian mà về cùng Cha."},"3_2":{"d":"Lạy Chúa, tôi phó thác tâm hồn trong tay Chúa.","n":"(3 lần)","v":"Chúa phán : “Thầy sẽ sai Thần Chân Lý đến cùng các con. Người sẽ dạy các con biết tất cả sự thật”."},"3_3":{"d":"Toàn thể đất nước, hãy reo mừng Thiên Chúa.","n":"(3 lần)","v":"Chúa phán : “Con chiên Ta thì nghe tiếng Ta, Ta biết chúng và chúng theo Ta”."},"3_4":{"d":"Toàn thể đất nước, hãy reo mừng Thiên Chúa.","n":"(3 lần)","v":"Chúa phán : “Thầy sẽ không bỏ các con mồ côi. Thầy sẽ đến với các con và lòng các con sẽ vui mừng.”"},"3_5":{"d":"Hãy đi rao giảng Tin Mừng khắp thế gian.","n":"(2 lần)","v":"Thầy sẽ xin Chúa Cha, và Người sẽ ban cho các con một Đấng Phù Trợ khác, để ở cùng các con luôn mãi."},"3_6":{"d":"Tôi lấy gì dâng lại cho Chúa, để đền đáp những điều Ngài đã ban tặng cho tôi.","n":"(3 lần)","v":"Các con hãy đi giảng dạy muôn dân. Thầy sẽ ở cùng các con mọi ngày cho đến tận thế."},"4_1":{"d":"Hồn tôi khát Chúa Trời, Chúa Trời hằng sống.","n":"(4 lần)","v":"Chúng tôi biết rằng Đức Kitô đã thực sự sống lại từ cõi chết. Lạy vua chiến thắng, xin thương xót chúng tôi."},"4_2":{"d":"Hỡi muôn dân, hãy ngợi khen Chúa.","n":"(3 lần)","v":"Chúa Kitô, Đấng tác tạo mọi loài, đã sống lại và đã xót thương nhân loại."},"4_3":{"d":"Chư dân, hãy ca tụng Ngài. Thân lạy Chúa, hết thảy chư dân hãy ca tụng Ngài.","n":"(3 lần)","v":"Chúa Kitô đã sống lại và chiếu soi chúng ta, là những kẻ Người đã cứu chuộc bằng máu của Người."},"4_4":{"d":"Lạy Chúa, tôi sẽ ca ngợi tình thương của Chúa tới muôn đời.","n":"(3 lần)","v":"Các con hãy đi giảng dạy muôn dân. Thầy ở cùng các con mọi ngày cho đến tận thế."},"4_5":{"d":"Con là thái tử của Cha, hôm nay Cha đã sinh thành ra Con.","n":"(3 lần)","v":"Chúa Kitô đã sống lại ra khỏi mồ, Người đã chịu treo trên thập giá vì chúng ta."},"4_6":{"d":"Khắp nơi bờ cõi địa cầu đã nhìn thấy ơn cứu độ của Thiên Chúa chúng ta.","n":"(3 lần)","v":"Nếu anh em sống làm một với Đức Kitô, thì anh em hãy tìm kiếm những sự cao siêu trên trời, nơi Đức Kitô đang ngự bên hữu Thiên Chúa."},"5_1":{"d":"Lạy Chúa, không phải cho chúng tôi, nhưng xin cho danh Ngài rạng sáng.","n":"(3 lần)","v":"Nếu anh em sống lại làm một với Đức Kitô, thì anh em hãy tìm kiếm những sự cao siêu trên trời nơi Đức Kitô đang ngự bên hữu Thiên Chúa."},"5_2":{"d":"Lạy Chúa, các bạn hữu nhận biết vinh quang nước Chúa.","n":"(3 lần)","v":"Thầy bởi Cha mà ra, và đã đến trong thế gian. Bây giờ Thầy lại bỏ thế gian mà về cùng Cha."},"5_3":{"d":"Tôi vui mừng khi người ta nói với tôi : “Chúng ta sẽ tiến vào nhà Chúa”.","n":"(3 lần)","v":"Thầy bởi Cha mà ra, và đã đến trong thế gian. Bây giờ Thầy lại bỏ thế gian mà về cùng Cha."},"5_4":{"d":"Hãy tường thuật phép lạ Chúa giữa chư dân.","n":"(3 lần)","v":"Chúa phán : “Thầy sẽ sai Thần Chân Lý đến, Người sẽ dạy các con biết tất cả sự thật”."},"5_5":{"d":"Lạy Chúa, tôi sẽ ngợi khen Chúa giữa chư dân.","n":"(2 lần)","v":"Các con hãy đi giảng dạy muôn dân. Thầy sẽ ở cùng các con mọi ngày cho đến tận thế."},"5_6":{"d":"Toàn thể địa cầu, hãy reo mừng Chúa.","n":"(3 lần)","v":"Thầy sẽ xin Chúa Cha và Người sẽ ban cho các con một Đấng Phù Trợ khác, để ở cùng các con luôn mãi."},"6_2":{"d":"Lạy Chúa, tay hữu Chúa khiến tôi được sống an lành.","n":"(3 lần)","v":"Thánh Thần sẽ dạy các con mọi điều, và sẽ nhắc nhở cho các con tất cả những gì Thầy đã nói với các con."},"6_3":{"d":"Trời đất đầy vinh quang Chúa.","n":"(4 lần)","v":"Chúa phán : “Thầy sẽ sai Thần Chân Lý đến, Người sẽ dạy cho các con biết tất cả sự thật”."},"6_4":{"d":"Chúa đã công bố ơn cứu độ của Người trước mặt chư dân.","n":"(3 lần)","v":"Thầy bởi Cha mà ra và đã đến trong thế gian. Bây giờ Thầy lại bỏ thế gian mà về cùng Cha."},"6_5":{"d":"Thiên Chúa là vua khắp cõi trần gian.","n":"(3 lần)","v":"Nếu anh em sống lại làm một với Đức Kitô, thì anh em tìm kiếm những sự cao siêu trên trời, nơi Đức Kitô đang ngự bên hữu Thiên Chúa."},"6_6":{"d":"Thiên Chúa là vua khắp cõi trần gian.","n":"(3 lần)","v":"Chúa phán : “Các con hãy đi giảng dạy muôn dân. Thầy sẽ ở với các con mọi ngày cho đến tận thế”."},"7_1":{"d":"Chư quốc trần ai, hãy ca khen Thiên Chúa.","n":"(3 lần)","v":"Chúa phán : “Các con hãy đi giảng dạy muôn dân. Thầy sẽ ở với các con mọi ngày cho đến tận thế”."},"7_2":{"d":"Chư quốc trần ai, hãy ca khen Thiên Chúa.","n":"(3 lần)","v":"Thầy sẽ xin cùng Cha và Người sẽ ban cho các con một Đấng Phù Trợ khác, để Ngài ở với các con luôn mãi."},"7_3":{"d":"Chư quốc trần ai, hãy ca khen Thiên Chúa.","n":"(3 lần)","v":"Các con hãy đi giảng dạy muôn dân. Thầy sẽ ở cùng các con mọi ngày cho đến tận thế."},"7_4":{"d":"Xin bảo toàn tôi, lạy Chúa, vì tôi tìm nương tựa Chúa.","n":"(4 lần)","v":"Chúa phán : “Thầy sẽ không bỏ các con mồ côi. Thầy sẽ đến với các con và lòng các con sẽ vui mừng.”"},"7_6":{"d":"Lạy Chúa, người chính trực sẽ nhìn thấy tôn nhan Chúa.","n":"(2 lần)","v":"Thầy sẽ dạy các con mọi điều, và sẽ nhắc nhở cho các con tất cả những gì Thầy đã nói với các con."},"2_1":{"d":"Phúc thay mọi kẻ tìm nương tựa Chúa.","n":"(3 lần)","v":"Nếu anh em đã sống lại làm một với Đức Kitô, thì anh em hãy tìm kiếm những sự cao siêu trên trời, nơi Đức Kitô đang ngự bên hữu Thiên Chúa."},"6_1":{"d":"Chúa yêu thương dân Người.","n":"(3 lần)","v":"Chúa phán: “Thần Chân Lý sẽ làm chứng về Thầy, và các con cũng sẽ làm chứng về Thầy”."},"7_5":{"d":"Chúa đã đặt ngai vàng Người trên cõi trời.","n":"(3 lần)","v":"Chúa Thánh Thần sẽ dạy các con mọi điều, và sẽ nhắc nhở cho các con tất cả những gì Thầy đã nói với các con."}},"ot1":{"1_1":{"d":"Chúa hiển trị, Chúa là Đấng Tối Cao trên toàn cõi đất.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"1_2":{"d":"Chúa ban cho con cái Chúa quyền hành trên công cuộc tay Ngài sáng tạo.","n":"(3 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa và xin hướng dẫn tôi trong chân lý của Ngài."},"1_3":{"d":"Tới muôn đời Chúa vẫn nhớ lời minh ước.","n":"(4 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa và đừng cứng lòng."},"1_4":{"d":"Ước chi hôm nay các ngươi nghe tiếng Ta : các ngươi đừng cứng lòng.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"1_5":{"d":"Chúng tôi sẽ không quên những kỳ công của Chúa.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"1_6":{"d":"Lạy Chúa, lời Chúa là Thần Khí và là Sự Sống.","n":"(4 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"2_1":{"d":"Con là thượng tế tới muôn đời theo phẩm hàm Menkisêđê.","n":"(4 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"2_2":{"d":"Cho tới muôn đời Chúa vẫn nhớ lời minh ước.","n":"(3 lần)","v":"Chúa phán : Ta là sự sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống."},"2_3":{"d":"Con là Thượng tế tới muôn đời theo phẩm hàm Menkisêđê.","n":"(4 lần)","v":"Lạy Chúa, Lời Chúa là Thần Khí và là sự sống; Chúa có những lời ban sự sống đời đời."},"2_4":{"d":"Lạy Chúa, này tôi xin đến để thực thi ý Chúa.","n":"(4 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"2_5":{"d":"Lòng nhân hậu và trung thành gặp gỡ nhau.","n":"(3 lần)","v":"Chúa phán : “Con chiên Ta thì nghe tiếng Ta, Ta biết chúng và chúng theo Ta”."},"2_6":{"d":"Thiên Chúa ngự lên giữa tiếng tưng bừng, Chúa ngự lên trong tiếng kèn vang.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"3_2":{"d":"Lạy Chúa, này tôi xin đến để thực thi ý Chúa.","n":"(4 lần)","v":"Chúa phán : “Thầy gọi các con là bạn hữu vì tất cả những gì, Thầy đã nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết.”"},"3_3":{"d":"Con là Thượng Tế tới muôn đời theo phẩm hàm Mel-ki-sê-đê.","n":"(4 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa hằng lắng tai nghe, Chúa có lời ban sự sống đời đời."},"3_4":{"d":"Lạy Chúa, đó là dòng dõi người tìm kiếm Chúa.","n":"(3 lần)","v":"Lạy Chúa xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"3_5":{"d":"Người hiền được Chúa ban ơn cứu độ.","n":"(4 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"3_6":{"d":"Chúc tụng Chúa là Thiên Chúa của Israel, vì Chúa đã viếng thăm và cứu chuộc dân Ngài.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"4_1":{"d":"Lòng chư vị hãy can trường mạnh bạo, hết thảy chư vị là người cậy trông ở Chúa.","n":"(5 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"4_3":{"d":"Lòng yêu thương của Chúa vẫn còn tồn tại, từ thuở này tới thuở kia cho những ai kính sợ Người.","n":"(3 lần)","v":"Chúa phán : “Ta là ánh sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống”."},"4_4":{"d":"Ôi Thiên Chúa, chúng tôi tưởng nhớ lại lòng thương xót của Chúa, ngay trong nơi đền thánh của Ngài.","n":"(4 lần)","v":"Lạy Chúa, lời của Chúa là thần trí và là sự sống, Chúa có những lời ban sự sống đời đời."},"4_5":{"d":"Chúa là sự sáng, và là Đấng Cứu Độ tôi.","n":"(4 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"5_2":{"d":"Lạy Chúa, lạy Chúa chúng tôi, lạ lùng thay danh Chúa khắp nơi hoàn cầu.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"7_2":{"d":"Bạn hãy phó thác đường lối mình cho Chúa, và để chính Người hành động.","n":"(4 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa và đừng cứng lòng."},"7_3":{"d":"Lạy Chúa, đại bình an cho những ai yêu luật pháp Chúa.","n":"(6 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"7_4":{"d":"Phúc thay người đặt niềm tin cậy vào Chúa.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán và thánh thiện trong mọi việc Chúa làm."},"7_5":{"d":"Lạy Chúa, xin hướng dẫn tôi trong đường lối chỉ thị của Chúa.","n":"(6 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"7_6":{"d":"Lòng yêu thương của Chúa vẫn còn tồn tại từ thuở này tới thuở kia cho những ai kính sợ Người.","n":"(3 lần)","v":"Chúa phán : “Thầy gọi các con là bạn hữu, vì tất cả những gì Thầy nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết”."},"8_1":{"d":"Chư vị hiền nhân, hãy vui mừng hân hoan trong Chúa.","n":"(4 lần)","v":"Lạy Chúa, xin hãy phán vì tôi tớ Chúa đang nghe, Chúa có lời ban sự sống đời đời."},"8_2":{"d":"Ai đi đường ngay thẳng, Ta chỉ cho thấy ơn Thiên Chúa cứu độ.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"8_3":{"d":"Lạy Chúa, xin hãy tỏ cho chúng tôi ánh sáng lòng từ bi của Chúa.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Người."},"8_4":{"d":"Do lời Chúa mà trời xanh được tạo thành.","n":"(4 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"8_5":{"d":"Chúa yêu thương dân Người.","n":"(3 lần)","v":"Lời Thiên Chúa là lời hằng sống, linh nghiệm, phơi bày tư tưởng và ý muốn của tâm hồn."},"8_6":{"d":"Giới răn Chúa chính trực, làm hoan lạc tâm can.","n":"(4 lần)","v":"Do ý định của Thiên Chúa, Người đã sinh chúng ta bằng lời sự thật, để chúng ta nên như của đầu mùa các tạo vật."},"9_2":{"d":"Lòng người công chính vững vàng trông cậy vào Chúa.","n":"(3 lần)","v":"Lời Chúa tồn tại muôn đời, đó là lời Tin mừng đã rao giảng cho anh em."},"9_3":{"d":"Lạy Chúa, tôi vương linh hồn lên tới Chúa.","n":"(4 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"9_4":{"d":"Phúc thay những bạn nào tôn sợ Thiên Chúa.","n":"(3 lần)","v":"Chúa phán : “Con chiên Ta thì nghe tiếng Ta. Ta biết chúng và chúng theo Ta”."},"9_6":{"d":"Lạy Chúa cao cả muôn đời.","n":"(4 lần)","v":"Chúa phán : “Thầy gọi các con là bạn hữu, vì tất cả những gì Thầy đã nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết”."},"10_1":{"d":"Các bạn hãy nếm thử và hãy nhìn coi cho biết Chúa thiện hảo nhường bao.","n":"(4 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"10_2":{"d":"Lạy Chúa, xin tỏ cho tôi tớ Chúa thấy long nhan hiền hậu của Chúa.","n":"(6 lần)","v":"Chúa phán : “Ta là sự sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống”."},"10_3":{"d":"Thiên Chúa, Chúa chúng ta là Đấng thánh.","n":"(4 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"10_4":{"d":"Đất nước chúng ta sẽ được vinh quang.","n":"(3 lần)","v":"Chúa phán : “Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy; và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy.”"},"10_5":{"d":"Lạy Chúa, tôi sẽ hiến dâng lời ca ngợi làm sinh lễ.","n":"(3 lần)","v":"Ngôi lời đã làm người và ở giữa chúng ta, những ai tiếp đón Người, thì Người ban cho họ quyền làm con Thiên Chúa."},"10_6":{"d":"Chúa là Đấng thương xót và nhân ái.","n":"(4 lần)","v":"Chúc tụng đức vua, đấng nhân danh Chúa mà đến, bình an trên trời và vinh quang trên các tầng trời."},"11_1":{"d":"Chúa đã công bố ơn cứu độ của Người.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"11_2":{"d":"Linh hồn tôi ơi ! Hãy ngợi khen Chúa.","n":"(4 lần)","v":"Lạy Chúa, xin bảo vệ tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý Ngài."},"11_3":{"d":"Phúc đức thay người tôn sợ Chúa.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"11_4":{"d":"Lạy Chúa, công cuộc tay Chúa làm ra đều chân thật và công chính.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"11_5":{"d":"Thiên Chúa cứu người hiền đức khỏi mọi nỗi lo âu.","n":"(3 lần)","v":"Chúa phán : “Ta là sự sáng thế gian, ai theo Ta, sẽ được ánh sáng ban sự sống”."},"11_6":{"d":"Các bạn hãy nếm thử và hãy nhìn coi, cho biết Chúa thiện hảo nhường bao.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"12_1":{"d":"Phúc thay dân tộc mà Chúa chọn làm cơ nghiệp riêng mình.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"12_2":{"d":"Lạy Chúa, ai sẽ được ở trong đền tạm Chúa.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm điều lạ lùng của Chúa."},"12_3":{"d":"Tới muôn đời Chúa vẫn nhớ lời minh ước.","n":"(4 lần)","v":"Chúa phán : “Nếu ai yêu mến Thầy thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và Chúng Ta sẽ đến và ở trong người ấy”."},"12_5":{"d":"Đó là phúc lộc dành để cho người biết tôn sợ Đức Thiên Chúa.","n":"(3 lần)","v":"Chúa phán : “Ta là sự sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống”."},"12_6":{"d":"Chúa đã nhớ lại lòng từ bi của Chúa.","n":"(4 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"13_1":{"d":"Chúa là Đấng từ bi và hay thương xót.","n":"(4 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"13_3":{"d":"Kìa người đau khổ cầu cứu và Chúa đã nghe.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa và đừng cứng lòng."},"13_4":{"d":"Tôi sẽ tiến đi trước thiên nhan Chúa trong miền đất của nhân sinh.","n":"(4 lần)","v":"Chúa phán : “Ta là sự sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống”."},"13_5":{"d":"Hãy ca tụng Chúa bởi Người nhân hậu.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa và đừng cứng lòng."},"14_1":{"d":"Lạy Chúa, tôi tin cậy ở nơi Chúa.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"14_2":{"d":"Phần tôi, nhờ công chính, sẽ được thấy thiên nhan.","n":"(4 lần)","v":"Chúa phán : “Con chiên Ta thì nghe tiếng Ta, Ta biết chúng và chúng biết Ta” ."},"14_3":{"d":"Lạy Chúa, xin đổ lòng từ bi xuống trên chúng tôi, theo như chúng tôi tin cậy ở nơi Ngài.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"14_4":{"d":"Các ngươi hãy nhớ lại những điều kỳ diệu Chúa đã làm.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"14_5":{"d":"Người hiền được Chúa ban ơn cứu độ.","n":"(4 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy vào Chúa."},"14_6":{"d":"Bạn khiêm cung, các bạn tìm kiếm Chúa, lòng các bạn hãy hồi sinh.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"15_1":{"d":"Ơn phù trợ chúng tôi ở nơi danh Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, vì Chúa có lời ban sự sống đời đời."},"15_2":{"d":"Các bạn khiêm cung, các bạn tìm kiếm Chúa, lòng các bạn hãy hồi sinh.","n":"(4 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"15_3":{"d":"Chúa là Đấng từ bi và hay thương xót.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"15_4":{"d":"Tới muôn đời Chúa vẫn nhớ lời minh ước.","n":"(4 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"15_5":{"d":"Tôi sẽ lãnh chén cứu độ và tôi sẽ kêu cầu danh Chúa.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"15_6":{"d":"Bởi đức từ bi Người muôn thuở.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"16_1":{"d":"Chúng ta hãy ca tụng Chúa, vì Người uy linh cao cả.","n":"(3 lần)","v":"Chúa phán : “Con chiên Ta thì nghe tiếng Ta, Ta biết chúng và chúng theo Ta”."},"16_2":{"d":"Chúng ta hãy ca tụng Chúa, vì Người uy linh cao cả.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"16_3":{"d":"Chúa đã ban cho họ được bánh bởi trời.","n":"(4 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong Người ấy."},"16_5":{"d":"Lạy Chúa, Chúa có lời ban sự sống đời đời.","n":"(4 lần)","v":"Do ý định của Thiên Chúa, Người đã sinh chúng ta bằng lời sự thật, để chúng ta nên như của đầu mùa các tạo vật."},"16_6":{"d":"Hãy hiến dâng Thiên Chúa lời khen ngợi.","n":"(3 lần)","v":"Anh em hãy khiêm cung nhận lãnh lời gieo trong lòng, lời đó có thể cứu thoát linh hồn anh em."},"17_1":{"d":"Hãy ca tụng Chúa bởi Người nhân hậu.","n":"(3 lần)","v":"Lạy Chúa, lời của Chúa là chân lý, xin hãy thánh hóa chúng tôi trong sự thật."},"17_2":{"d":"Chúa là Đấng từ bi và hay thương xót.","n":"(4 lần)","v":"Lời Thiên Chúa là lời hằng sống, linh nghiệm, phân rẽ tư tưởng và là ý muốn của tâm hồn."},"17_3":{"d":"Thiên Chúa, Chúa chúng ta, là Đấng thánh.","n":"(4 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"17_4":{"d":"Ôi Chúa thiên binh, khả ái thay cung điện của Ngài.","n":"(4 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"17_5":{"d":"Hãy reo mừng Thiên Chúa là Đấng phù trợ chúng ta.","n":"(3 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa và xin hướng dẫn tôi trong chân lý của Ngài."},"17_6":{"d":"Chư dân hãy ca tụng Ngài, thân lạy Chúa, hết thảy chư dân hãy ca tụng Ngài.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"18_1":{"d":"Hãy reo mừng Thiên Chúa là Đấng phù trợ chúng ta.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"18_2":{"d":"Lạy Chúa nguyện thương tôi theo lòng nhân hậu Chúa, vì tôi đã phạm tội.","n":"(4 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa và xin hướng dẫn tôi trong chân lý của Ngài."},"18_3":{"d":"Lạy Chúa, xin nhớ đến chúng tôi.","n":"(4 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"18_4":{"d":"Hôm nay, nếu các ngươi nghe tiếng Người, các ngươi đừng cứng lòng nữa.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"18_6":{"d":"Lạy Chúa là dũng lực tôi, tôi yêu mến Chúa.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Ngài."},"19_1":{"d":"Giêrusalem, hãy ngợi khen Chúa.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và Chúng ta sẽ đến và ở trong người ấy."},"19_3":{"d":"Chúc tụng Chúa là Đấng đã làm cho linh hồn chúng tôi được sống.","n":"(3 lần)","v":"Anh em hãy khiêm nhu nhận lãnh lời gieo trong lòng, lời đó có thể cứu thoát linh hồn anh em."},"19_4":{"d":"Alleluia.","n":"(3 lần)","v":"Lạy Chúa, mọi giới răn Chúa được lập ra cho tới muôn ngàn đời."},"19_5":{"d":"Vì đức từ bi của Người muôn thuở.","n":"(3 lần)","v":"Ai giữ lời Chúa Kitô, thì quả thật, tình yêu của Thiên Chúa đã tuyệt hảo nơi người ấy."},"19_6":{"d":"Lạy Chúa, Chúa là phần gia nghiệp của tôi.","n":"(3 lần)","v":"Lạy Chúa, xin mở rộng tầm con mắt tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"20_1":{"d":"Lạy Chúa, xin nhớ chúng tôi khi gia ân huệ cho dân Chúa.","n":"(4 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân cứ luật pháp Chúa và để tôi hết lòng vâng theo luật đó."},"20_2":{"d":"Chúa phán bảo về sự bình an cho dân tộc Người.","n":"(3 lần)","v":"Lạy Chúa, xin nghiêng lòng tôi theo lời Chúa răn bảo, và xin rộng tay ban luật pháp của Chúa cho tôi."},"20_3":{"d":"Lạy Chúa, do quyền năng Chúa mà vua vui mừng.","n":"(3 lần)","v":"Xin Chúa tỏ cho tôi tớ Chúa thấy long nhan hiền hậu, và dạy bảo tôi những thánh chỉ của Chúa."},"20_4":{"d":"Lạy Chúa, này tôi xin đến để thực thi ý Chúa.","n":"(4 lần)","v":"Giêrusalem, hãy ngợi khen Chúa, Đấng đã sai lời Người xuống cõi trần ai."},"20_5":{"d":"Linh hồn tôi ơi, hãy ngợi khen Chúa.","n":"(4 lần)","v":"Lạy Cha là Chúa trời đất, con xưng tụng Cha, vì Cha đã mạc khải những mầu nhiệm nước trời cho những kẻ bé mọn."},"20_6":{"d":"Đó là ơn phúc lộc dành để cho người biết tôn sợ Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời của Con Chúa."},"21_1":{"d":"Chúa yêu thương dân Người.","n":"(3 lần)","v":"Thiên Chúa ở trong Đức Kitô đã giải hòa thế gian với Người, và đã đặt lời giải hòa trên môi miệng chúng tôi."},"21_3":{"d":"Lạy Chúa, Ngài thăm dò và biết rõ tôi.","n":"(3 lần)","v":"Anh em hãy tích trữ lời ban sự sống, anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"21_4":{"d":"Xin cho chúng tôi sớm được no phỉ ân tình của Chúa, để chúng tôi mừng rỡ hân hoan.","n":"(3 lần)","v":"Nguyện cho lời Chúa Kitô cư ngụ dồi dào trong anh em, anh em hãy nhờ Đức Kitô mà tạ ơn Thiên Chúa Cha."},"21_5":{"d":"Người hiền đức, hãy mừng vui trong Chúa.","n":"(4 lần)","v":"Anh em hãy đón nhận lời Chúa, không phải như lời của loài người, mà là như lời của Thiên Chúa, và đích thực là thế."},"21_6":{"d":"Chúa ngự đến cai quản chư dân trong đường chính trực.","n":"(3 lần)","v":"Thiên Chúa đã dùng Tin mừng mà kêu gọi chúng ta, để chúng ta được chiếm lấy vinh quang của Đức Giêsu Kitô, Chúa chúng ta."},"22_1":{"d":"Chúa ngự tới cai quản địa cầu.","n":"(4 lần)","v":"Lạy Chúa, mọi giới răn Chúa được lập ra cho tới muôn đời."},"22_2":{"d":"Tôi tin rằng tôi sẽ được nhìn xem những ơn lành của Chúa trong cõi nhân sinh.","n":"(3 lần)","v":"Ai giữ lời Chúa Kitô, thì quả thật tình yêu của Thiên Chúa đã tuyệt hảo nơi người ấy."},"22_3":{"d":"Tôi tin cậy vào lượng từ bi Chúa tới muôn đời.","n":"(2 lần)","v":"Đấng cứu độ chúng ta là Đức Giêsu Kitô, đã dùng Tin mừng tiêu diệt sự chết, và chiếu soi sự sống."},"22_4":{"d":"Chúa đã công bố ơn cứu độ của Người.","n":"(3 lần)","v":"Thiên Chúa đã dùng Tin mừng mà kêu gọi chúng ta, để chúng ta được chiếm lấy vinh quang của Đức Giêsu Kitô, Chúa chúng ta."},"22_5":{"d":"Hãy vào trước thiên nhan với lòng hân hoan phấn khởi.","n":"(3 lần)","v":"Nguyện cho lời Chúa Kitô cư ngụ dồi dào trong anh em. Anh em hãy nhờ Đức Kitô mà tạ ơn Thiên Chúa."},"22_6":{"d":"Kìa ! Thiên Chúa phù trợ tôi.","n":"(2 lần)","v":"Lạy Chúa, mọi giới răn Chúa được lập cho tới muôn ngàn đời."},"23_1":{"d":"Vinh dự và an toàn của tôi ở nơi Thiên Chúa.","n":"(2 lần)","v":"Anh em hãy tích trữ lời ban sự sống, anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"23_2":{"d":"Chúa hảo tâm với hết mọi loài.","n":"(3 lần)","v":"Anh em hãy tích trữ lời ban sự sống, anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"23_4":{"d":"Phàm vật chất có hơi thở, hãy ngợi khen Thiên Chúa.","n":"(3 lần)","v":"Thiên Chúa ở trong Đức Kitô đã giải hòa thế gian với Người, và đã đặt lời giải hòa trên môi miệng chúng tôi."},"23_5":{"d":"Lạy Chúa, Chúa là phần gia nghiệp của tôi.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy ."},"23_6":{"d":"Nguyện danh Chúa được chúc tụng đến muôn đời.","n":"(3 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời của Con Chúa."},"24_1":{"d":"Chúc tụng Chúa, bởi Ngài đã nghe tiếng tôi van nài.","n":"(3 lần)","v":"Do ý định của Thiên Chúa, Người đã sinh chúng ta bằng lời sự thật, để chúng ta nên như của đầu mùa các tạo vật."},"24_3":{"d":"Vĩ đại thay công cuộc của Chúa.","n":"(3 lần)","v":"Giêrusalem, hãy ngợi khen Chúa, Đấng đã sai lời người xuống cõi trần ai."},"24_4":{"d":"Vĩ đại thay công cuộc của chúa.","n":"(3 lần)","v":"Xin tỏ cho tôi tớ Chúa thấy long nhan hiền hậu, và dạy bảo tôi những thánh chỉ của Chúa."},"24_5":{"d":"Phúc cho những ai có tinh thần nghèo khó, vì nước trời là của họ.","n":"(4 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"24_6":{"d":"Hãy vào trước thiên nhan với lòng hân hoan phấn khởi.","n":"(4 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"25_1":{"d":"Chúa đã đối xử đại lượng với chúng con.","n":"(4 lần)","v":"Anh em hãy khiêm nhu nhận lãnh lời gieo trong lòng, lời đó có thể cứu thoát linh hồn anh em."},"25_3":{"d":"Lạy Chúa, Chúa cao cả muôn đời.","n":"(5 lần)","v":"Ai giữ lời Chúa Kitô, thì quả thật tình yêu của Thiên Chúa đã tuyệt hảo nơi người ấy."},"25_4":{"d":"Thiên Chúa vui thích ở giữa dân Người.","n":"(3 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"25_5":{"d":"Hãy cậy trông Đức Chúa Trời, vì tôi còn ca tụng Chúa, Đấng cứu thể diện và là Thiên Chúa của tôi.","n":"(4 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"25_6":{"d":"Chúa sẽ gìn giữ chúng ta như mục tử chăn dắt đoàn chiên.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"26_1":{"d":"Chúa sẽ tái lập Sion, và xuất hiện trong vinh quang sáng lạn.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"26_2":{"d":"Thiên Chúa ở cùng chúng tôi.","n":"(3 lần)","v":"Lạy Chúa, giới răn Chúa làm hoan lạc tâm can, mệnh lệnh Chúa sáng soi con mắt."},"26_4":{"d":"Giới răn Chúa chánh trực, làm hoan lạc tâm can.","n":"(4 lần)","v":"Lời Chúa tồn tại muôn đời, đó là lời Tin mừng đã rao giảng cho anh em."},"26_5":{"d":"Lạy Chúa, xin giải thoát chúng tôi vì danh Chúa.","n":"(4 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở nơi Chúa."},"26_6":{"d":"Chúa nghe những người cơ khổ.","n":"(2 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân cứ luật pháp của Chúa và để tôi hết lòng vâng theo luật đó."},"27_1":{"d":"Lạy Chúa là Thiên Chúa của tôi, từ vực sâu thẳm, Chúa đã cứu sống mạng tôi.","n":"(5 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"27_2":{"d":"Nếu Chúa tôi nhớ hoài sự lỗi, lạy Chúa, nào ai chịu nổi được ư ?","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"27_3":{"d":"Lạy Chúa, Chúa chậm bất bình và rất mực khoan dung.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi lời do miệng Thiên Chúa phán ra."},"27_4":{"d":"Phúc thay người đặt niềm tin cậy vào Chúa.","n":"(3 lần)","v":"Chúa sai tôi đi rao giảng Tin Mừng cho người nghèo khó, loan truyền sự giải thoát cho kẻ bị giam cầm."},"27_5":{"d":"Chúa công minh thống trị địa cầu.","n":"(3 lần)","v":"Chúc tụng đức vua, Đấng nhân danh Chúa mà đến, bình an trên trời, và vinh quang trên các tầng trời."},"27_6":{"d":"Người hiền đức, hãy mừng vui trong Chúa.","n":"(3 lần)","v":"Ngôi Lời đã làm người và ở giữa chúng ta. Những ai tiếp rước Người, thì Người ban cho họ quyền làm con Thiên Chúa."},"28_1":{"d":"Chúa đã công bố ơn cứu độ của Người.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"28_2":{"d":"Trời xanh tường thuật vinh quang Thiên Chúa.","n":"(2 lần)","v":"Lạy Chúa, lời Chúa là thần khí và là sự sống, Chúa có những lời ban sự sống đời đời."},"28_3":{"d":"Lạy Chúa, Chúa sẽ trả công mỗi người theo như việc họ làm.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"28_4":{"d":"Bởi vì Chúa rộng lượng từ bi, và Chúa rất giàu ơn cứu độ.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"28_5":{"d":"Chúa là chỗ dung thân, Chúa đùm bọc tôi trong niềm vui ơn cứu độ.","n":"(3 lần)","v":"Lời Thiên Chúa là lời hằng sống, linh nghiệm, phân rẽ tư tưởng và ý muốn của tâm hồn."},"28_6":{"d":"Tới muôn đời Chúa vẫn nhớ lời minh ước.","n":"(3 lần)","v":"Do ý định của Thiên Chúa, Người đã sinh chúng ta bằng lời sự thật, để chúng ta nên như của đầu mùa các tạo vật."},"29_2":{"d":"Lạy Chúa, này tôi xin đến để thực thi ý Chúa.","n":"(4 lần)","v":"Chúa phán : “Lời Cha là chân lý, xin hãy thánh hóa chúng trong sự thật”."},"29_3":{"d":"Ơn phù trợ chúng tôi ở nơi danh Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin mở rộng tầm con mắt của tôi, để quan chiêm những điều kỳ diệu trong luật Chúa."},"29_4":{"d":"Phúc thay người đặt niềm tin cậy vào Chúa.","n":"(3 lần)","v":"Chúc tụng đức vua, Đấng nhân danh Chúa mà đến, bình an trên trời và vinh quang trên các tầng trời."},"29_5":{"d":"Lạy chúa, xin dạy bảo tôi những thánh chỉ của Ngài.","n":"(6 lần)","v":"Chúa phán : “Thầy gọi các con là bạn hữu, vì tất cả những gì Thầy nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết”."},"29_6":{"d":"Lạy Chúa, này là dòng dõi của những kẻ tìm Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin mở rộng tầm con mắt của tôi, để quan chiêm những điều kỳ diệu trong luật Chúa."},"30_1":{"d":"Thiên Chúa chúng tôi là Thiên Chúa cứu độ.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, các bạn đừng cứng lòng."},"30_2":{"d":"Chúa đã đối xử đại lượng với chúng tôi.","n":"(4 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"30_3":{"d":"Lạy Chúa, tôi đã tin cậy vào đức từ bi của Chúa.","n":"(2 lần)","v":"Xin tỏ cho tôi tớ Chúa thấy long nhan hiền hậu, và dạy bảo tôi những thánh chỉ của Chúa."},"30_5":{"d":"Giêrusalem, hãy ngợi khen Chúa.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"30_6":{"d":"Chúa sẽ không loại trừ dân tộc của Chúa.","n":"(3 lần)","v":"Giêrusalem, hãy ngợi khen Chúa, Đấng đã sai lời Người xuống cõi trần ai."},"31_3":{"d":"Phúc đức cho người biết xót thương và cho mượn.","n":"(3 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời của con Chúa."},"31_4":{"d":"Tôi tin rằng: tôi sẽ được nhìn xem những ơn lành của Chúa trong cõi nhân sinh.","n":"(3 lần)","v":"Thiên Chúa ở trong Đức Kitô đã giải hòa thế gian, để chúng ta nghe lời của Con Chúa."},"31_5":{"d":"Chúa đã công bố ơn cứu độ của Người trước mặt chư dân.","n":"(3 lần)","v":"Anh em hãy tích trữ lời ban sự sống. Anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"31_6":{"d":"Lạy Chúa, tôi sẽ chúc tụng danh Chúa tới muôn đời.","n":"(3 lần)","v":"Xin Chúa Cha của Đức Giêsu Kitô, Chúa chúng ta; cho mắt tâm hồn chúng ta được sáng suốt, để chúng ta biết thế nào là trông cậy vào ơn Người kêu gọi chúng ta."},"32_1":{"d":"Lạy Chúa, xin hướng dẫn tôi trong đường lối đời đời.","n":"(4 lần)","v":"Lạy Cha là Chúa trời đất, con xưng tụng Cha, vì Cha đã mạc khải những mầu nhiệm nước trời cho những người bé mọn."},"32_3":{"d":"Lạy Chúa, xin Chúa đứng lên, xét xử địa cầu.","n":"(2 lần)","v":"Anh em hãy đón nhận lời Chúa, không phải như lời của loài người, mà là như lời của Thiên Chúa, và đích thực là thế."},"32_4":{"d":"Cho tới muôn đời, lời của Chúa không hề thay đổi.","n":"(6 lần)","v":"Thiên Chúa đã dùng Tin Mừng mà kêu gọi chúng ta, để chúng ta được chiếm lấy vinh quang của Đức Giêsu Kitô, Chúa chúng ta."},"32_5":{"d":"Trời xanh tường thuật vinh quang Thiên Chúa.","n":"(2 lần)","v":"Ai giữ lời Chúa Kitô, thì quả thật, tình yêu của Thiên Chúa đã tuyệt hảo nơi người ấy."},"32_6":{"d":"Hãy nhớ lại những điều kỳ diệu Chúa đã làm.","n":"(3 lần)","v":"Đấng cứu chuộc chúng ta là Đức Giêsu Kitô đã dùng Tin Mừng mà tiêu diệt sự chết, và chiếu soi sự sống."},"33_1":{"d":"Lạy Chúa, xin làm cho tôi được sống, và tôi sẽ tuân giữ thánh chỉ của Chúa.","n":"(6 lần)","v":"Các con hãy tỉnh thức và cầu nguyện luôn, để có thể xứng đáng đứng vững trước mặt Con Người."},"33_2":{"d":"Chúa sẽ nâng đỡ tôi.","n":"(3 lần)","v":"Các con hãy đứng dậy và ngẩng đầu lên, vì giờ cứu rỗi các con đã gần đến."},"33_3":{"d":"Lạy Chúa, khi thức giấc, tôi no thỏa nhìn chân dung Chúa.","n":"(3 lần)","v":"Lạy Chúa, mọi giới răn Chúa được lập ra cho tới muôn đời."},"33_4":{"d":"Ai đi đường ngay thẳng, Ta chỉ cho thấy ơn Thiên Chúa cứu độ.","n":"(3 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời con Chúa."},"33_5":{"d":"Lạy Chúa, chúng tôi chúc tụng thánh danh vinh hiển của Chúa.","n":"(4 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"33_6":{"d":"Lạy Chúa, tôi mừng rỡ vì ơn Ngài cứu độ.","n":"(3 lần)","v":"Anh em hãy tích trữ lời ban sự sống, anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"34_1":{"d":"Chúa đáng ca ngợi và tôn vinh muôn đời.","n":"(5 lần)","v":"Các con hãy tỉnh thức và cầu nguyện luôn, để có thể xứng đáng đứng vững trước mặt Con Người."},"34_2":{"d":"Hãy ngợi khen và tán tạ Chúa đời đời.","n":"(5 lần)","v":"Các con hãy tỉnh thức và cầu nguyện luôn, để có thể xứng đáng đứng vững trước mặt Con Người."},"34_4":{"d":"Hãy ngợi khen và tán tạ Chúa muôn đời.","n":"(7 lần)","v":"Các con hãy đứng dậy và ngẩng đầu lên, vì giờ cứu rỗi các con đã gần đến."},"34_5":{"d":"Hãy ngợi khen và tán tạ Chúa muôn đời.","n":"(7 lần)","v":"Chúa phán : “Ngươi hãy giữ lòng trung thành cho đến chết, thì Ta sẽ ban cho ngươi triều thiên sự sống”."},"34_6":{"d":"Hãy ngợi khen và tán tạ Chúa tới muôn đời.","n":"(6 lần)","v":"Các con hãy tỉnh thức và cầu nguyện luôn, để có thể xứng đáng đứng vững trước mặt Con Người."},"3_1":{"d":"Hãy ca tụng Chúa một bài ca mới, vì Người đã làm nên những điều huyền diệu.","n":"(3 lần)","v":"Đấng Cứu Độ chúng ta là Đức Giêsu Kitô đã tiêu diệt sự chết, và dùng Tin Mừng mà chiếu soi sự sống."},"4_2":{"d":"Lạy Chúa, tôi sẽ ca ngợi Chúa trước mặt những người kính sợ Chúa.","n":"(3 lần)","v":"Chính Đức Kitô đã mang lấy các tật nguyền của chúng ta, và gánh lấy các bệnh hoạn của chúng ta."},"4_6":{"d":"Chúa chăn nuôi tôi, tôi chẳng thiếu thốn chi.","n":"(4 lần)","v":"Chúa phán: “Con chiên Ta thì nghe tiếng Ta, Ta biết chúng và chúng theo Ta”."},"5_1":{"d":"Nguyện cho Chúa hân hoan vì công cuộc của Chúa.","n":"(4 lần)","v":"Chúa Giêsu rao giảng Tin Mừng nước trời, và chữa lành mọi bệnh hoạn tật nguyền trong dân."},"5_3":{"d":"Linh hồn tôi ơi, hãy chúc tụng Chúa.","n":"(3 lần)","v":"Lạy Chúa, lời Chúa là chân lý, xin hãy thánh hóa chúng tôi trong sự thật."},"5_4":{"d":"Phúc thay những ai tôn sợ Chúa.","n":"(3 lần)","v":"Anh em hãy khiêm nhu nhận lãnh lời gieo trong lòng, lời đó có thể cứu thoát linh hồn anh em."},"5_5":{"d":"Phúc thay ai được tha thứ lỗi lầm.","n":"(3 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời của Con Chúa."},"5_6":{"d":"Lạy Chúa, từ đời này qua đời kia, Chúa là nơi nương ẩn của chúng tôi.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"6_1":{"d":"Hãy hiến dâng Thiên Chúa lời ca ngợi làm sinh lễ.","n":"(3 lần)","v":"Chúa phán: “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"6_2":{"d":"Chúa sẽ chúc lành cho dân Người trong bình an.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"6_3":{"d":"Lạy Chúa, tôi sẽ hiến dâng lời ca ngợi làm sinh lễ.","n":"(3 lần)","v":"Xin Chúa Cha của Đức Giêsu Kitô, Chúa chúng ta, cho mắt tâm hồn chúng ta được sáng suốt, để chúng ta biết thế nào là trông cậy vào ơn Người kêu gọi chúng ta."},"6_4":{"d":"Từ trời cao, Chúa nhìn xuống thế gian.","n":"(3 lần)","v":"Lạy Chúa, lời Chúa là thần khí và là sự sống; Chúa có những lời ban sự sống đời đời."},"6_5":{"d":"Phúc thay dân tộc mà Chúa chọn làm cơ nghiệp riêng mình.","n":"(3 lần)","v":"Chúa phán: “Thầy gọi các con là bạn hữu, vì tất cả những gì Thầy nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết”."},"6_6":{"d":"Lạy Chúa, tôi sẽ ca tụng danh Chúa tới muôn đời.","n":"(3 lần)","v":"Trời mở ra và có tiếng Chúa Cha phán rằng: “Này là Con Ta yêu dấu, các ngươi hãy nghe lời Người”."},"7_1":{"d":"Chúa làm vua, Ngài đã mặc thiên oai.","n":"(3 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa và xin hướng dẫn tôi trong chân lý của Ngài."},"9_1":{"d":"Linh hồn tôi ơi, hãy ngợi khen Chúa.","n":"(3 lần)","v":"Đức Giêsu Kitô là chứng nhân trung thành, là Trưởng Tử của những kẻ từ cõi chết sống lại; Người yêu thương ta và lấy máu mình rửa sạch tội lỗi ta."},"9_5":{"d":"Linh hồn tôi ơi, hãy ngợi khen Chúa.","n":"(3 lần)","v":"Lạy Chúa, lời Chúa là thần khí và là sự sống; Chúa có những lời ban sự sống đời đời."},"12_4":{"d":"Lạy Chúa, xin nhớ lại lời minh ước của Chúa.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"13_2":{"d":"Lạy Chúa, lòng từ bi của Chúa luôn ở trước mắt tôi.","n":"(3 lần)","v":"Thiên Chúa ở trong Đức Kitô đã giải hòa thế gian với Người, và đã đặt lời giải hòa trên môi miệng chúng tôi."},"13_6":{"d":"Chúa là Đấng từ bi và hay thương xót.","n":"(3 lần)","v":"Hôm nay các ngươi đừng cứng lòng, hãy nghe tiếng Chúa phán."},"16_4":{"d":"Lạy Chúa, xin cứu sống tôi theo lượng từ bi của Chúa.","n":"(3 lần)","v":"Hạt giống là lời Thiên Chúa, và người gieo giống là Đức Kitô; ai gặp được Người sẽ tồn tại đến muôn đời."},"18_5":{"d":"Tôi nhớ lại các kỳ công của Chúa.","n":"(3 lần)","v":"Phúc cho những ai bị bách hại vì sự công chính, vì Nước Trời là của họ."},"19_2":{"d":"Chúa ngự trên trời cao, uy nghi lẫm liệt.","n":"(3 lần)","v":"Chúa phán: “Các ngươi hãy mang lấy ách của Ta và hãy học cùng Ta, vì Ta hiền lành và khiêm nhượng trong lòng”."},"21_2":{"d":"Chúa là Đấng từ bi và hay thương xót.","n":"(3 lần)","v":"Lời Thiên Chúa là lời hằng sống, linh nghiệm, phơi bày tư tưởng và ý muốn của tâm hồn."},"23_3":{"d":"Hãy nghe đây, hỡi ái nữ, hãy nhìn xem và lắng tai nghe.","n":"(3 lần)","v":"Anh em hãy vui mừng hớn hở, vì phần thưởng của anh em sẽ lớn lao trên trời."},"24_2":{"d":"Các bạn hãy loan truyền sự chết của Chúa cho tới khi Người đến.","n":"(3 lần)","v":"Thiên Chúa đã yêu thế gian đến nỗi đã ban Con Một Người, để ai tin vào Người thì được sống muôn đời."},"25_2":{"d":"Chúa đã đối xử đại lượng với chúng tôi.","n":"(3 lần)","v":"Ánh sáng của anh em phải chiếu giãi trước mặt thiên hạ, để họ thấy những việc tốt lành anh em làm mà ngợi khen Cha anh em trên trời."},"26_3":{"d":"Lạy Chúa, xin cho lời cầu nguyện của tôi lên tới nhan Chúa.","n":"(3 lần)","v":"Con Người đến không phải để được phục vụ, nhưng để phục vụ và hiến dâng mạng sống làm giá chuộc muôn người."},"29_1":{"d":"Chúa đã dựng nên ta, ta thuộc về Chúa.","n":"(3 lần)","v":"Phúc cho những ai có tinh thần nghèo khó, vì Nước Trời là của họ."},"30_4":{"d":"Lạy Chúa, này tôi xin đến để thực thi ý Chúa.","n":"(3 lần)","v":"Chúc tụng Đức Vua, Đấng nhân danh Chúa mà đến; bình an trên trời và vinh quang trên các tầng trời."},"31_1":{"d":"Lạy Chúa, xin gìn giữ tâm hồn tôi trong bình an bên Chúa.","n":"(3 lần)","v":"Nếu anh em trung thành giữ lời Thầy, anh em sẽ thực sự là môn đệ Thầy, và anh em sẽ biết sự thật."},"31_2":{"d":"Lạy Chúa, này tôi xin đến để thực thi ý Chúa.","n":"(3 lần)","v":"Chúa phán: “Tất cả hãy đến với Ta, hỡi những ai khó nhọc và gánh nặng, Ta sẽ nâng đỡ bổ sức cho các ngươi”."},"32_2":{"d":"Người công chính, dù lâm cảnh gian truân, Chúa cũng giải thoát.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"34_3":{"d":"Lạy Chúa là Thiên Chúa toàn năng, công cuộc Chúa làm thật lớn lao kỳ diệu.","n":"(3 lần)","v":"Ngươi hãy giữ lòng trung thành cho đến chết, thì Ta sẽ ban cho ngươi triều thiên sự sống."}},"ot2":{"1_1":{"d":"Tôi sẽ dâng lên Chúa lễ tế tạ ơn.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"1_2":{"d":"Lòng tôi nhảy mừng trong Chúa, Đấng cứu độ tôi.","n":"(4 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa và xin hướng dẫn tôi trong chân lý của Ngài."},"1_3":{"d":"Lạy Chúa, này tôi xin đến để thực thi ý Chúa.","n":"(4 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa và đừng cứng lòng."},"1_4":{"d":"Lạy Chúa, xin giải thoát chúng tôi vì lòng nhân hậu của Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"1_5":{"d":"Lạy Chúa, tôi sẽ ca ngợi tình thương của Chúa tới muôn đời.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"1_6":{"d":"Lạy Chúa, do quyền năng Chúa mà vua vui mừng.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"2_1":{"d":"Ai đi đường ngay thẳng, Ta sẽ chỉ cho thấy ơn Thiên Chúa cứu độ.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"2_2":{"d":"Ta đã tìm được Đavít, tôi tớ của Ta.","n":"(3 lần)","v":"Chúa phán : Ta là sự sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống."},"2_3":{"d":"Chúc tụng Chúa là Đá Tảng của tôi.","n":"(3 lần)","v":"Lạy Chúa, Lời Chúa là Thần Khí và là sự sống; Chúa có những lời ban sự sống đời đời."},"2_4":{"d":"Tôi tin cậy vào Thiên Chúa, tôi không còn lo sợ.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"2_5":{"d":"Xin thương xót tôi, lạy Chúa, xin thương xót tôi.","n":"(3 lần)","v":"Chúa phán : “Con chiên Ta thì nghe tiếng Ta, Ta biết chúng và chúng theo Ta”."},"2_6":{"d":"Lạy Chúa, xin tỏ thiên nhan Chúa ra, hầu cho chúng tôi được ơn cứu sống.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"3_1":{"d":"Ta sẽ giữ trọn tình thương với người tới muôn đời.","n":"(3 lần)","v":"Đấng Cứu Độ chúng ta là Đức Giêsu Kitô đã tiêu diệt sự chết, và dùng Tin Mừng mà chiếu soi sự sống."},"3_2":{"d":"Vua hiển vinh là ai vậy? Chính là Chúa thiên binh.","n":"(4 lần)","v":"Chúa phán : “Thầy gọi các con là bạn hữu vì tất cả những gì, Thầy đã nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết.”"},"3_3":{"d":"Ta sẽ giữ trọn tình thương với người tới muôn đời.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa hằng lắng tai nghe, Chúa có lời ban sự sống đời đời."},"3_4":{"d":"Thiên Chúa sẽ ban cho Người ngai vàng Đavít, tổ phụ Người.","n":"(3 lần)","v":"Lạy Chúa xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"3_5":{"d":"Lạy Chúa, xin thương xót tôi theo lòng nhân hậu Chúa, vì tôi đã phạm tội.","n":"(4 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"3_6":{"d":"Ôi lạy Chúa, xin tạo cho tôi quả tim trong sạch.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"4_1":{"d":"Lạy Chúa, xin chỗi dậy, lạy Thiên Chúa tôi, xin cứu độ tôi.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"4_2":{"d":"Lạy Chúa, xin lắng tai nghe và nhậm lời tôi.","n":"(3 lần)","v":"Chính Đức Kitô đã mang lấy các tật nguyền của chúng ta, và gánh lấy các bệnh hoạn của chúng ta."},"4_3":{"d":"Lạy Chúa, xin thứ tha tội lỗi gian ác của tôi.","n":"(3 lần)","v":"Chúa phán : “Ta là ánh sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống”."},"4_4":{"d":"Lạy Chúa, Chúa thống trị muôn loài.","n":"(4 lần)","v":"Lạy Chúa, lời của Chúa là thần trí và là sự sống, Chúa có những lời ban sự sống đời đời."},"4_5":{"d":"Chúc tụng Thiên Chúa, Đấng cứu độ tôi.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"4_6":{"d":"Lạy Chúa, xin dạy bảo tôi những thánh chỉ của Ngài.","n":"(4 lần)","v":"Chúa phán: “Con chiên Ta thì nghe tiếng Ta, Ta biết chúng và chúng theo Ta”."},"5_1":{"d":"Lạy Chúa, xin đứng lên đi vào nơi an nghỉ của Chúa.","n":"(3 lần)","v":"Chúa Giêsu rao giảng Tin Mừng nước trời, và chữa lành mọi bệnh hoạn tật nguyền trong dân."},"5_2":{"d":"Ôi Chúa thiên binh, khả ái thay cung điện của Ngài.","n":"(4 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"5_3":{"d":"Miệng người công chính suy niệm sự khôn ngoan.","n":"(3 lần)","v":"Lạy Chúa, lời Chúa là chân lý, xin hãy thánh hóa chúng tôi trong sự thật."},"5_4":{"d":"Lạy Chúa, xin nhớ chúng tôi khi gia ân huệ cho dân Ngài.","n":"(4 lần)","v":"Anh em hãy khiêm nhu nhận lãnh lời gieo trong lòng, lời đó có thể cứu thoát linh hồn anh em."},"5_5":{"d":"Ta là Chúa, là Thiên Chúa của ngươi, hãy nghe Ta răn bảo.","n":"(3 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời của Con Chúa."},"5_6":{"d":"Lạy Chúa, xin nhớ chúng tôi khi gia ân huệ cho dân Ngài.","n":"(4 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"6_1":{"d":"Lạy Chúa, xin thương xót tôi, để tôi được sống.","n":"(3 lần)","v":"Chúa phán: “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"6_2":{"d":"Lạy Chúa, phúc thay kẻ được Chúa giáo huấn.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"6_3":{"d":"Lạy Chúa, ai sẽ được ở trên núi thánh Chúa?","n":"(3 lần)","v":"Xin Chúa Cha của Đức Giêsu Kitô, Chúa chúng ta, cho mắt tâm hồn chúng ta được sáng suốt, để chúng ta biết thế nào là trông cậy vào ơn Người kêu gọi chúng ta."},"6_4":{"d":"Chúa nghe lời người nghèo khó.","n":"(3 lần)","v":"Lạy Chúa, lời Chúa là thần khí và là sự sống; Chúa có những lời ban sự sống đời đời."},"6_5":{"d":"Phúc đức thay người tôn sợ Chúa.","n":"(3 lần)","v":"Chúa phán: “Thầy gọi các con là bạn hữu, vì tất cả những gì Thầy nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết”."},"6_6":{"d":"Lạy Chúa, xin Chúa bảo vệ chúng tôi tới muôn đời.","n":"(3 lần)","v":"Trời mở ra và có tiếng Chúa Cha phán rằng: “Này là Con Ta yêu dấu, các ngươi hãy nghe lời Người”."},"7_1":{"d":"Giới răn Chúa chính trực, làm hoan lạc tâm can.","n":"(4 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa và xin hướng dẫn tôi trong chân lý của Ngài."},"7_2":{"d":"Hãy trút gánh lo âu vào tay Chúa, chính Người sẽ nâng đỡ bạn.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa và đừng cứng lòng."},"7_3":{"d":"Phúc cho những ai có tinh thần nghèo khó, vì Nước Trời là của họ.","n":"(4 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"7_4":{"d":"Phúc cho những ai có tinh thần nghèo khó, vì Nước Trời là của họ.","n":"(4 lần)","v":"Chúa trung thành trong mọi lời Chúa phán và thánh thiện trong mọi việc Chúa làm."},"7_5":{"d":"Chúa là Đấng từ bi và hay thương xót.","n":"(4 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"7_6":{"d":"Lạy Chúa, ước chi lời cầu nguyện của tôi bay lên trước nhan Chúa như hương trầm.","n":"(3 lần)","v":"Chúa phán : “Thầy gọi các con là bạn hữu, vì tất cả những gì Thầy nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết”."},"8_1":{"d":"Chúa sẽ nhớ mãi lời giao ước của Người.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán vì tôi tớ Chúa đang nghe, Chúa có lời ban sự sống đời đời."},"8_2":{"d":"Chúa đã công bố ơn cứu độ của Người.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"8_3":{"d":"Giêrusalem, hãy ngợi khen Chúa.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Người."},"8_4":{"d":"Hãy vào trước thiên nhan với lòng hân hoan phấn khởi.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"8_5":{"d":"Chúa là Đấng từ bi và hay thương xót.","n":"(4 lần)","v":"Lời Thiên Chúa là lời hằng sống, linh nghiệm, phơi bày tư tưởng và ý muốn của tâm hồn."},"8_6":{"d":"Lạy Chúa là Thiên Chúa tôi, linh hồn tôi khao khát Chúa.","n":"(4 lần)","v":"Do ý định của Thiên Chúa, Người đã sinh chúng ta bằng lời sự thật, để chúng ta nên như của đầu mùa các tạo vật."},"9_1":{"d":"Lạy Chúa là Thiên Chúa tôi, tôi đặt niềm tin cậy vào Chúa.","n":"(3 lần)","v":"Đức Giêsu Kitô là chứng nhân trung thành, là Trưởng Tử của những kẻ từ cõi chết sống lại; Người yêu thương ta và lấy máu mình rửa sạch tội lỗi ta."},"9_2":{"d":"Lạy Chúa, từ đời này qua đời kia, Chúa là nơi nương ẩn của chúng tôi.","n":"(3 lần)","v":"Lời Chúa tồn tại muôn đời, đó là lời Tin mừng đã rao giảng cho anh em."},"9_3":{"d":"Lạy Chúa, tôi ngước mắt lên tới Chúa.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"9_4":{"d":"Lạy Chúa, xin dạy bảo tôi đường lối Chúa.","n":"(3 lần)","v":"Chúa phán : “Con chiên Ta thì nghe tiếng Ta. Ta biết chúng và chúng theo Ta”."},"9_5":{"d":"Lạy Chúa, Chúa là phần gia nghiệp của tôi.","n":"(3 lần)","v":"Lạy Chúa, lời Chúa là thần khí và là sự sống; Chúa có những lời ban sự sống đời đời."},"9_6":{"d":"Miệng tôi sẽ loan truyền ơn cứu độ của Chúa.","n":"(4 lần)","v":"Chúa phán : “Thầy gọi các con là bạn hữu, vì tất cả những gì Thầy đã nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết”."},"10_1":{"d":"Ơn phù trợ chúng tôi ở nơi danh Chúa, là Đấng dựng nên trời đất.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"10_2":{"d":"Lạy Chúa, xin chiếu ánh sáng tôn nhan Chúa trên chúng tôi.","n":"(3 lần)","v":"Chúa phán : “Ta là sự sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống”."},"10_3":{"d":"Xin bảo toàn tôi, lạy Chúa, vì tôi tìm nương tựa Chúa.","n":"(4 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"10_4":{"d":"Lạy Chúa, lời ca ngợi xứng đáng dâng lên Chúa tại Sion.","n":"(3 lần)","v":"Chúa phán : “Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy; và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy.”"},"10_5":{"d":"Lạy Chúa, tôi tìm kiếm tôn nhan Chúa.","n":"(3 lần)","v":"Ngôi lời đã làm người và ở giữa chúng ta, những ai tiếp đón Người, thì Người ban cho họ quyền làm con Thiên Chúa."},"10_6":{"d":"Lạy Chúa, Chúa là phần gia nghiệp của tôi.","n":"(3 lần)","v":"Chúc tụng đức vua, đấng nhân danh Chúa mà đến, bình an trên trời và vinh quang trên các tầng trời."},"11_1":{"d":"Lạy Chúa, xin lắng nghe tiếng tôi than thở.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"11_2":{"d":"Lạy Chúa, xin thương xót tôi, vì tôi đã phạm tội.","n":"(4 lần)","v":"Lạy Chúa, xin bảo vệ tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý Ngài."},"11_3":{"d":"Lòng chư vị hãy can trường mạnh bạo, hết thảy chư vị là người cậy trông ở Chúa.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"11_4":{"d":"Người hiền đức, hãy mừng vui trong Chúa.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"11_5":{"d":"Chúa đã chọn Sion làm nơi Người ngự trị.","n":"(3 lần)","v":"Chúa phán : “Ta là sự sáng thế gian, ai theo Ta, sẽ được ánh sáng ban sự sống”."},"11_6":{"d":"Ta sẽ giữ trọn tình thương với người tới muôn đời.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"12_1":{"d":"Lạy Chúa, xin cứu độ chúng tôi bằng cánh tay hữu của Chúa và nhậm lời chúng tôi.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"12_2":{"d":"Thiên Chúa sẽ củng cố thành đô Người đến muôn đời.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm điều lạ lùng của Chúa."},"12_3":{"d":"Lạy Chúa, xin dạy bảo tôi đường lối các thánh chỉ của Chúa.","n":"(4 lần)","v":"Chúa phán : “Nếu ai yêu mến Thầy thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và Chúng Ta sẽ đến và ở trong người ấy”."},"12_4":{"d":"Lạy Chúa, vì vinh quang danh Chúa, xin giải thoát chúng tôi.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"12_5":{"d":"Lưỡi tôi hãy dính liền vào vòm miệng, nếu tôi không nhớ đến ngươi.","n":"(3 lần)","v":"Chúa phán : “Ta là sự sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống”."},"12_6":{"d":"Lạy Chúa, xin đừng bỏ quên mạng sống những kẻ nghèo hèn của Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"13_1":{"d":"Hãy hiểu lấy điều này, hỡi những kẻ quên Thiên Chúa.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"13_2":{"d":"Lạy Chúa, xin dẫn đưa tôi trong đường công chính của Chúa.","n":"(3 lần)","v":"Thiên Chúa ở trong Đức Kitô đã giải hòa thế gian với Người, và đã đặt lời giải hòa trên môi miệng chúng tôi."},"13_3":{"d":"Tôi yêu thích các giới răn của Chúa.","n":"(4 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa và đừng cứng lòng."},"13_4":{"d":"Các quyết định của Chúa đều chân thật và công chính hết thảy.","n":"(4 lần)","v":"Chúa phán : “Ta là sự sáng thế gian, ai theo Ta sẽ được ánh sáng ban sự sống”."},"13_5":{"d":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa và đừng cứng lòng."},"13_6":{"d":"Chúa phán bảo về sự bình an cho dân tộc Người.","n":"(3 lần)","v":"Hôm nay các ngươi đừng cứng lòng, hãy nghe tiếng Chúa phán."},"14_1":{"d":"Chúa là Đấng nhân ái và từ bi.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"14_2":{"d":"Nhà Israel, hãy đặt niềm tin cậy vào Chúa.","n":"(3 lần)","v":"Chúa phán : “Con chiên Ta thì nghe tiếng Ta, Ta biết chúng và chúng biết Ta” ."},"14_3":{"d":"Các ngươi hãy luôn luôn tìm kiếm tôn nhan Chúa.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"14_4":{"d":"Lạy Chúa, xin tỏ thiên nhan Chúa ra, hầu cho chúng tôi được ơn cứu sống.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"14_5":{"d":"Miệng tôi sẽ loan truyền lời ca ngợi Chúa.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy vào Chúa."},"14_6":{"d":"Chúa làm vua, Ngài đã mặc thiên oai.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"15_1":{"d":"Ai đi đường ngay thẳng, Ta sẽ chỉ cho thấy ơn Thiên Chúa cứu độ.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, vì Chúa có lời ban sự sống đời đời."},"15_2":{"d":"Thiên Chúa sẽ củng cố thành đô Người đến muôn đời.","n":"(3 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"15_3":{"d":"Chúa không bỏ rơi dân tộc của Người.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"15_4":{"d":"Từ trời cao, Chúa nhìn xuống thế gian.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của Chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"15_5":{"d":"Lạy Chúa, Chúa đã cứu mạng tôi khỏi hố diệt vong.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"15_6":{"d":"Lạy Chúa, xin đừng quên những kẻ nghèo hèn.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"16_1":{"d":"Ai đi đường ngay thẳng, Ta sẽ chỉ cho thấy ơn Thiên Chúa cứu độ.","n":"(3 lần)","v":"Chúa phán : “Con chiên Ta thì nghe tiếng Ta, Ta biết chúng và chúng theo Ta”."},"16_2":{"d":"Lạy Chúa, xin tỏ lòng từ bi Chúa cho chúng tôi.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"16_3":{"d":"Miệng tôi sẽ loan truyền ơn cứu độ của Chúa.","n":"(4 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong Người ấy."},"16_4":{"d":"Lạy Chúa, nơi Chúa có nguồn suối sự sống.","n":"(3 lần)","v":"Hạt giống là lời Thiên Chúa, và người gieo giống là Đức Kitô; ai gặp được Người sẽ tồn tại đến muôn đời."},"16_5":{"d":"Chúa sẽ gìn giữ chúng ta như mục tử chăn dắt đoàn chiên.","n":"(3 lần)","v":"Do ý định của Thiên Chúa, Người đã sinh chúng ta bằng lời sự thật, để chúng ta nên như của đầu mùa các tạo vật."},"16_6":{"d":"Ôi Chúa thiên binh, khả ái thay cung điện của Ngài.","n":"(4 lần)","v":"Anh em hãy khiêm cung nhận lãnh lời gieo trong lòng, lời đó có thể cứu thoát linh hồn anh em."},"17_1":{"d":"Ngươi đã lãng quên Thiên Chúa, Đấng sinh thành ra ngươi.","n":"(3 lần)","v":"Lạy Chúa, lời của Chúa là chân lý, xin hãy thánh hóa chúng tôi trong sự thật."},"17_2":{"d":"Lạy Chúa, xin giải thoát chúng tôi vì vinh quang danh Chúa.","n":"(3 lần)","v":"Lời Thiên Chúa là lời hằng sống, linh nghiệm, phân rẽ tư tưởng và là ý muốn của tâm hồn."},"17_3":{"d":"Thiên Chúa là nơi tôi trú ẩn trong ngày gian truân.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"17_4":{"d":"Phúc thay ai được Chúa Giacóp phù trợ.","n":"(3 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"17_5":{"d":"Lạy Chúa, xin thương nhậm lời tôi theo lòng từ bi cao cả của Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa và xin hướng dẫn tôi trong chân lý của Ngài."},"17_6":{"d":"Lạy Chúa, xin thương nhậm lời tôi theo lòng từ bi cao cả của Chúa.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"18_1":{"d":"Lạy Chúa, xin dạy bảo tôi những thánh chỉ của Ngài.","n":"(4 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"18_2":{"d":"Chúa sẽ tái lập Sion và xuất hiện trong vinh quang.","n":"(3 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa và xin hướng dẫn tôi trong chân lý của Ngài."},"18_3":{"d":"Chúa sẽ gìn giữ chúng ta như mục tử chăn dắt đoàn chiên.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"18_4":{"d":"Ôi lạy Chúa, xin tạo cho tôi quả tim trong sạch.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"18_5":{"d":"Chính Ta làm cho chết và Ta làm cho sống.","n":"(3 lần)","v":"Phúc cho những ai bị bách hại vì sự công chính, vì Nước Trời là của họ."},"18_6":{"d":"Lạy Chúa, Chúa không bỏ rơi những ai tìm kiếm Chúa.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Ngài."},"19_1":{"d":"Trời đất đầy vinh quang Chúa.","n":"(4 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và Chúng ta sẽ đến và ở trong người ấy."},"19_2":{"d":"Lạy Chúa, lời hứa của Chúa ngọt ngào biết bao cho cổ họng tôi.","n":"(4 lần)","v":"Chúa phán: “Các ngươi hãy mang lấy ách của Ta và hãy học cùng Ta, vì Ta hiền lành và khiêm nhượng trong lòng”."},"19_3":{"d":"Trời đất đầy vinh quang Chúa.","n":"(4 lần)","v":"Anh em hãy khiêm nhu nhận lãnh lời gieo trong lòng, lời đó có thể cứu thoát linh hồn anh em."},"19_4":{"d":"Lạy Chúa, xin tạo cho tôi quả tim trong sạch.","n":"(3 lần)","v":"Lạy Chúa, mọi giới răn Chúa được lập ra cho tới muôn ngàn đời."},"19_5":{"d":"Cơn giận của Chúa đã nguôi, và Chúa đã an ủi tôi.","n":"(3 lần)","v":"Ai giữ lời Chúa Kitô, thì quả thật, tình yêu của Thiên Chúa đã tuyệt hảo nơi người ấy."},"19_6":{"d":"Ôi lạy Chúa, xin tạo cho tôi quả tim trong sạch.","n":"(3 lần)","v":"Lạy Chúa, xin mở rộng tầm con mắt tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"20_1":{"d":"Ngươi đã lãng quên Thiên Chúa, Đấng sinh thành ra ngươi.","n":"(3 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân cứ luật pháp Chúa và để tôi hết lòng vâng theo luật đó."},"20_2":{"d":"Chính Ta làm cho chết và Ta làm cho sống.","n":"(3 lần)","v":"Lạy Chúa, xin nghiêng lòng tôi theo lời Chúa răn bảo, và xin rộng tay ban luật pháp của Chúa cho tôi."},"20_3":{"d":"Chúa chăn nuôi tôi, tôi chẳng thiếu thốn chi.","n":"(4 lần)","v":"Xin Chúa tỏ cho tôi tớ Chúa thấy long nhan hiền hậu, và dạy bảo tôi những thánh chỉ của Chúa."},"20_4":{"d":"Ta sẽ rảy nước thanh sạch trên các ngươi, và các ngươi sẽ được thanh sạch.","n":"(3 lần)","v":"Giêrusalem, hãy ngợi khen Chúa, Đấng đã sai lời Người xuống cõi trần ai."},"20_5":{"d":"Hãy ca tụng Chúa vì Người nhân hậu, vì đức từ bi Người muôn thuở.","n":"(4 lần)","v":"Lạy Cha là Chúa trời đất, con xưng tụng Cha, vì Cha đã mạc khải những mầu nhiệm nước trời cho những kẻ bé mọn."},"20_6":{"d":"Vinh quang Thiên Chúa sẽ ngự trị trong đất nước chúng ta.","n":"(3 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời của Con Chúa."},"21_1":{"d":"Hãy tường thuật phép lạ Chúa giữa chư dân.","n":"(3 lần)","v":"Thiên Chúa ở trong Đức Kitô đã giải hòa thế gian với Người, và đã đặt lời giải hòa trên môi miệng chúng tôi."},"21_2":{"d":"Chúa ngự đến xét xử địa cầu.","n":"(3 lần)","v":"Lời Thiên Chúa là lời hằng sống, linh nghiệm, phơi bày tư tưởng và ý muốn của tâm hồn."},"21_3":{"d":"Phúc đức thay những ai tôn sợ Thiên Chúa.","n":"(3 lần)","v":"Anh em hãy tích trữ lời ban sự sống, anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"21_4":{"d":"Lạy Chúa, mỗi ngày tôi sẽ chúc tụng Chúa.","n":"(3 lần)","v":"Nguyện cho lời Chúa Kitô cư ngụ dồi dào trong anh em, anh em hãy nhờ Đức Kitô mà tạ ơn Thiên Chúa Cha."},"21_5":{"d":"Địa cầu đầy ân sủng Chúa.","n":"(3 lần)","v":"Anh em hãy đón nhận lời Chúa, không phải như lời của loài người, mà là như lời của Thiên Chúa, và đích thực là thế."},"21_6":{"d":"Phúc thay dân tộc mà Chúa chọn làm cơ nghiệp riêng mình.","n":"(3 lần)","v":"Thiên Chúa đã dùng Tin mừng mà kêu gọi chúng ta, để chúng ta được chiếm lấy vinh quang của Đức Giêsu Kitô, Chúa chúng ta."},"22_1":{"d":"Lạy Chúa, tôi yêu mến luật pháp của Chúa biết bao.","n":"(4 lần)","v":"Lạy Chúa, mọi giới răn Chúa được lập ra cho tới muôn đời."},"22_2":{"d":"Chúa công minh trong mọi đường lối của Người.","n":"(3 lần)","v":"Ai giữ lời Chúa Kitô, thì quả thật tình yêu của Thiên Chúa đã tuyệt hảo nơi người ấy."},"22_3":{"d":"Phúc thay dân tộc mà Chúa chọn làm cơ nghiệp riêng mình.","n":"(3 lần)","v":"Đấng cứu độ chúng ta là Đức Giêsu Kitô, đã dùng Tin mừng tiêu diệt sự chết, và chiếu soi sự sống."},"22_4":{"d":"Chúa đã công bố ơn cứu độ của Người.","n":"(3 lần)","v":"Thiên Chúa đã dùng Tin mừng mà kêu gọi chúng ta, để chúng ta được chiếm lấy vinh quang của Đức Giêsu Kitô, Chúa chúng ta."},"22_5":{"d":"Người hiền được Chúa ban ơn cứu độ.","n":"(4 lần)","v":"Nguyện cho lời Chúa Kitô cư ngụ dồi dào trong anh em. Anh em hãy nhờ Đức Kitô mà tạ ơn Thiên Chúa."},"22_6":{"d":"Chúa gần gũi tất cả những ai kêu cầu Người.","n":"(3 lần)","v":"Lạy Chúa, mọi giới răn Chúa được lập cho tới muôn ngàn đời."},"23_1":{"d":"Lạy Chúa, xin dẫn đưa tôi trong đường công chính của Chúa.","n":"(3 lần)","v":"Anh em hãy tích trữ lời ban sự sống, anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"23_2":{"d":"Chúa hảo tâm với hết mọi loài.","n":"(3 lần)","v":"Anh em hãy tích trữ lời ban sự sống, anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"23_3":{"d":"Hãy nghe đây, hỡi ái nữ, hãy nhìn xem và lắng tai nghe.","n":"(3 lần)","v":"Anh em hãy vui mừng hớn hở, vì phần thưởng của anh em sẽ lớn lao trên trời."},"23_4":{"d":"Lạy Chúa, xin hướng dẫn tôi trong đường lối đời đời.","n":"(4 lần)","v":"Thiên Chúa ở trong Đức Kitô đã giải hòa thế gian với Người, và đã đặt lời giải hòa trên môi miệng chúng tôi."},"23_5":{"d":"Ôi Chúa thiên binh, khả ái thay cung điện của Ngài.","n":"(4 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy ."},"23_6":{"d":"Tôi sẽ dâng lên Chúa lễ tế tạ ơn.","n":"(3 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời của Con Chúa."},"24_1":{"d":"Các bạn hãy loan truyền sự chết của Chúa cho tới khi Người đến.","n":"(3 lần)","v":"Do ý định của Thiên Chúa, Người đã sinh chúng ta bằng lời sự thật, để chúng ta nên như của đầu mùa các tạo vật."},"24_2":{"d":"Chúng ta là dân Chúa, là đoàn chiên Chúa chăn dắt.","n":"(3 lần)","v":"Thiên Chúa đã yêu thế gian đến nỗi đã ban Con Một Người, để ai tin vào Người thì được sống muôn đời."},"24_3":{"d":"Phúc thay dân tộc mà Chúa chọn làm cơ nghiệp riêng mình.","n":"(3 lần)","v":"Giêrusalem, hãy ngợi khen Chúa, Đấng đã sai lời người xuống cõi trần ai."},"24_4":{"d":"Hãy ca tụng Chúa bởi Người nhân hậu.","n":"(3 lần)","v":"Xin tỏ cho tôi tớ Chúa thấy long nhan hiền hậu, và dạy bảo tôi những thánh chỉ của Chúa."},"24_5":{"d":"Lạy Chúa, khi thức giấc, tôi sẽ no thỏa nhìn tôn nhan Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"24_6":{"d":"Tôi sẽ tiến bước trước thiên nhan Chúa trong cõi nhân sinh.","n":"(3 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"25_1":{"d":"Lạy Chúa, người chính trực sẽ được cư ngụ trên núi thánh Chúa.","n":"(3 lần)","v":"Anh em hãy khiêm nhu nhận lãnh lời gieo trong lòng, lời đó có thể cứu thoát linh hồn anh em."},"25_2":{"d":"Lạy Chúa, xin hướng dẫn tôi trong đường lối giới răn của Chúa.","n":"(4 lần)","v":"Ánh sáng của anh em phải chiếu giãi trước mặt thiên hạ, để họ thấy những việc tốt lành anh em làm mà ngợi khen Cha anh em trên trời."},"25_3":{"d":"Lạy Chúa, lời Chúa là ngọn đèn soi cho tôi bước.","n":"(4 lần)","v":"Ai giữ lời Chúa Kitô, thì quả thật tình yêu của Thiên Chúa đã tuyệt hảo nơi người ấy."},"25_4":{"d":"Lạy Chúa, từ đời này qua đời kia, Chúa là nơi nương ẩn của chúng tôi.","n":"(3 lần)","v":"Lạy Chúa, xin dạy bảo tôi về lối bước của Chúa, và xin hướng dẫn tôi trong chân lý của Ngài."},"25_5":{"d":"Chúc tụng Chúa là Đá Tảng của tôi.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, và đừng cứng lòng."},"25_6":{"d":"Lạy Chúa, từ đời này qua đời kia, Chúa là nơi nương ẩn của chúng tôi.","n":"(3 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"26_1":{"d":"Lạy Chúa, xin lắng tai nghe lời tôi cầu khẩn.","n":"(3 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở lời Chúa."},"26_2":{"d":"Lạy Chúa, xin cho lời cầu nguyện của tôi lên tới nhan Chúa.","n":"(3 lần)","v":"Lạy Chúa, giới răn Chúa làm hoan lạc tâm can, mệnh lệnh Chúa sáng soi con mắt."},"26_3":{"d":"Lạy Chúa, xin cho lời cầu nguyện của tôi lên tới nhan Chúa.","n":"(3 lần)","v":"Con Người đến không phải để được phục vụ, nhưng để phục vụ và hiến dâng mạng sống làm giá chuộc muôn người."},"26_4":{"d":"Tôi tin rằng tôi sẽ được nhìn xem những ơn lành của Chúa trong cõi nhân sinh.","n":"(3 lần)","v":"Lời Chúa tồn tại muôn đời, đó là lời Tin mừng đã rao giảng cho anh em."},"26_5":{"d":"Lạy Chúa, xin hướng dẫn tôi trong đường lối đời đời.","n":"(4 lần)","v":"Tôi hy vọng rất nhiều vào Chúa, linh hồn tôi trông cậy ở nơi Chúa."},"26_6":{"d":"Lạy Chúa, xin tỏ cho tôi tớ Chúa thấy tôn nhan hiền hậu của Chúa.","n":"(4 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân cứ luật pháp của Chúa và để tôi hết lòng vâng theo luật đó."},"27_1":{"d":"Tới muôn đời Chúa vẫn nhớ lời minh ước.","n":"(3 lần)","v":"Lạy Chúa, xin hãy phán, vì tôi tớ Chúa đang lắng tai nghe, Chúa có lời ban sự sống đời đời."},"27_2":{"d":"Lạy Chúa, xin hướng dẫn tôi trong đường lối đời đời.","n":"(4 lần)","v":"Chúa trung thành trong mọi lời Chúa phán, và thánh thiện trong mọi việc Chúa làm."},"27_3":{"d":"Hãy đi rao giảng Tin Mừng khắp thế gian.","n":"(2 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi lời do miệng Thiên Chúa phán ra."},"27_4":{"d":"Chúc tụng Chúa là Thiên Chúa Israel, vì Chúa đã viếng thăm và cứu chuộc dân Ngài.","n":"(3 lần)","v":"Chúa sai tôi đi rao giảng Tin Mừng cho người nghèo khó, loan truyền sự giải thoát cho kẻ bị giam cầm."},"27_5":{"d":"Tới muôn đời Chúa vẫn nhớ lời minh ước.","n":"(3 lần)","v":"Chúc tụng đức vua, Đấng nhân danh Chúa mà đến, bình an trên trời, và vinh quang trên các tầng trời."},"27_6":{"d":"Tới muôn đời Chúa vẫn nhớ lời minh ước.","n":"(3 lần)","v":"Ngôi Lời đã làm người và ở giữa chúng ta. Những ai tiếp rước Người, thì Người ban cho họ quyền làm con Thiên Chúa."},"28_1":{"d":"Nguyện danh Chúa được chúc tụng từ nay tới muôn đời.","n":"(3 lần)","v":"Xin Chúa cho tôi hiểu đường lối những huấn lệnh của chúa, và tôi suy gẫm các điều lạ lùng của Chúa."},"28_2":{"d":"Lạy Chúa, xin cho lòng từ bi của Chúa đến với tôi.","n":"(4 lần)","v":"Lạy Chúa, lời Chúa là thần khí và là sự sống, Chúa có những lời ban sự sống đời đời."},"28_3":{"d":"Lạy Chúa, ai theo Chúa sẽ được ánh sáng ban sự sống.","n":"(3 lần)","v":"Người ta sống không nguyên bởi bánh, nhưng bởi mọi lời do miệng Thiên Chúa phán ra."},"28_4":{"d":"Chúa đã công bố ơn cứu độ của Người.","n":"(3 lần)","v":"Chúa phán : “Thầy là đường, là sự thật và là sự sống, không ai đến được với Cha mà không qua Thầy”."},"28_5":{"d":"Phúc thay dân tộc mà Chúa chọn làm cơ nghiệp riêng mình.","n":"(3 lần)","v":"Lời Thiên Chúa là lời hằng sống, linh nghiệm, phân rẽ tư tưởng và ý muốn của tâm hồn."},"28_6":{"d":"Chúa ban cho con cái Chúa quyền hành trên công cuộc tay Ngài sáng tạo.","n":"(3 lần)","v":"Do ý định của Thiên Chúa, Người đã sinh chúng ta bằng lời sự thật, để chúng ta nên như của đầu mùa các tạo vật."},"29_1":{"d":"Chúa đã dựng nên ta, ta thuộc về Chúa.","n":"(3 lần)","v":"Phúc cho những ai có tinh thần nghèo khó, vì Nước Trời là của họ."},"29_2":{"d":"Chúa phán bảo về sự bình an cho dân tộc Người.","n":"(3 lần)","v":"Chúa phán : “Lời Cha là chân lý, xin hãy thánh hóa chúng trong sự thật”."},"29_3":{"d":"Các ngươi sẽ hân hoan múc nước nơi suối Đấng Cứu Độ.","n":"(3 lần)","v":"Lạy Chúa, xin mở rộng tầm con mắt của tôi, để quan chiêm những điều kỳ diệu trong luật Chúa."},"29_4":{"d":"Địa cầu đầy ân sủng Chúa.","n":"(3 lần)","v":"Chúc tụng đức vua, Đấng nhân danh Chúa mà đến, bình an trên trời và vinh quang trên các tầng trời."},"29_5":{"d":"Lạy Chúa, này là dòng dõi những kẻ tìm kiếm tôn nhan Chúa.","n":"(3 lần)","v":"Chúa phán : “Thầy gọi các con là bạn hữu, vì tất cả những gì Thầy nghe biết nơi Cha Thầy, thì Thầy đã cho các con biết”."},"29_6":{"d":"Ta vui mừng tiến bước vào nhà Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin mở rộng tầm con mắt của tôi, để quan chiêm những điều kỳ diệu trong luật Chúa."},"30_1":{"d":"Phúc thay những ai tiến bước theo đường lối Chúa.","n":"(3 lần)","v":"Ước chi hôm nay các bạn nghe tiếng Chúa, các bạn đừng cứng lòng."},"30_2":{"d":"Phúc đức thay người tôn sợ Chúa.","n":"(3 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"30_3":{"d":"Chúa trung thành trong mọi lời Chúa phán.","n":"(3 lần)","v":"Xin tỏ cho tôi tớ Chúa thấy long nhan hiền hậu, và dạy bảo tôi những thánh chỉ của Chúa."},"30_4":{"d":"Chúc tụng Chúa là Đá Tảng của tôi.","n":"(3 lần)","v":"Chúc tụng Đức Vua, Đấng nhân danh Chúa mà đến; bình an trên trời và vinh quang trên các tầng trời."},"30_5":{"d":"Vĩ đại thay công cuộc của Chúa.","n":"(3 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"30_6":{"d":"Linh hồn tôi khát Chúa Trời, Chúa Trời hằng sống.","n":"(3 lần)","v":"Giêrusalem, hãy ngợi khen Chúa, Đấng đã sai lời Người xuống cõi trần ai."},"31_1":{"d":"Lạy Chúa, xin gìn giữ tâm hồn tôi trong bình an bên Chúa.","n":"(3 lần)","v":"Nếu anh em trung thành giữ lời Thầy, anh em sẽ thực sự là môn đệ Thầy, và anh em sẽ biết sự thật."},"31_2":{"d":"Lạy Chúa, tôi sẽ ca tụng Chúa trước đại hội.","n":"(3 lần)","v":"Chúa phán: “Tất cả hãy đến với Ta, hỡi những ai khó nhọc và gánh nặng, Ta sẽ nâng đỡ bổ sức cho các ngươi”."},"31_3":{"d":"Chúa là sự sáng và là Đấng cứu độ tôi.","n":"(4 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời của con Chúa."},"31_4":{"d":"Lòng người tìm kiếm Chúa, hãy hân hoan vui mừng.","n":"(3 lần)","v":"Thiên Chúa ở trong Đức Kitô đã giải hòa thế gian, để chúng ta nghe lời của Con Chúa."},"31_5":{"d":"Ta vui mừng tiến bước vào nhà Chúa.","n":"(3 lần)","v":"Anh em hãy tích trữ lời ban sự sống. Anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"31_6":{"d":"Phúc đức thay người tôn sợ Chúa.","n":"(3 lần)","v":"Xin Chúa Cha của Đức Giêsu Kitô, Chúa chúng ta; cho mắt tâm hồn chúng ta được sáng suốt, để chúng ta biết thế nào là trông cậy vào ơn Người kêu gọi chúng ta."},"32_1":{"d":"Lạy Chúa, này là dòng dõi những kẻ tìm kiếm tôn nhan Chúa.","n":"(3 lần)","v":"Lạy Cha là Chúa trời đất, con xưng tụng Cha, vì Cha đã mạc khải những mầu nhiệm nước trời cho những người bé mọn."},"32_2":{"d":"Người hiền được Chúa ban ơn cứu độ.","n":"(4 lần)","v":"Nếu ai yêu mến Thầy, thì sẽ giữ lời Thầy, và Cha Thầy sẽ yêu mến người ấy, và chúng ta sẽ đến và ở trong người ấy."},"32_3":{"d":"Chúa chăn nuôi tôi, tôi chẳng thiếu thốn chi.","n":"(4 lần)","v":"Anh em hãy đón nhận lời Chúa, không phải như lời của loài người, mà là như lời của Thiên Chúa, và đích thực là thế."},"32_4":{"d":"Phúc thay ai được Chúa Giacóp phù trợ.","n":"(3 lần)","v":"Thiên Chúa đã dùng Tin Mừng mà kêu gọi chúng ta, để chúng ta được chiếm lấy vinh quang của Đức Giêsu Kitô, Chúa chúng ta."},"32_5":{"d":"Phúc thay ai tiến bước trong luật pháp của Chúa.","n":"(3 lần)","v":"Ai giữ lời Chúa Kitô, thì quả thật, tình yêu của Thiên Chúa đã tuyệt hảo nơi người ấy."},"32_6":{"d":"Phúc đức thay người tôn sợ Chúa.","n":"(3 lần)","v":"Đấng cứu chuộc chúng ta là Đức Giêsu Kitô đã dùng Tin Mừng mà tiêu diệt sự chết, và chiếu soi sự sống."},"33_1":{"d":"Ai chiến thắng, Ta sẽ cho ăn quả cây sự sống.","n":"(3 lần)","v":"Các con hãy tỉnh thức và cầu nguyện luôn, để có thể xứng đáng đứng vững trước mặt Con Người."},"33_2":{"d":"Ai chiến thắng, Ta sẽ cho ngồi cùng Ta trên ngai của Ta.","n":"(3 lần)","v":"Các con hãy đứng dậy và ngẩng đầu lên, vì giờ cứu rỗi các con đã gần đến."},"33_3":{"d":"Thánh, Thánh, Thánh! Chúa là Thiên Chúa toàn năng.","n":"(3 lần)","v":"Lạy Chúa, mọi giới răn Chúa được lập ra cho tới muôn đời."},"33_4":{"d":"Chúa đã làm cho chúng tôi nên một vương quốc và hàng tư tế phụng sự Thiên Chúa chúng tôi.","n":"(3 lần)","v":"Lạy Chúa, xin hãy mở lòng chúng tôi, để chúng tôi nghe lời con Chúa."},"33_5":{"d":"Lạy Chúa, lời hứa của Chúa ngọt ngào biết bao cho cổ họng tôi.","n":"(4 lần)","v":"Lạy Chúa, xin giáo huấn tôi, để tôi tuân giữ luật pháp của Chúa, và để tôi hết lòng vâng theo luật đó."},"33_6":{"d":"Chúc tụng Chúa là Đá Tảng của tôi.","n":"(3 lần)","v":"Anh em hãy tích trữ lời ban sự sống, anh em hãy chiếu sáng như những vì sao ở giữa thế gian."},"34_1":{"d":"Lạy Chúa, này là dòng dõi những kẻ tìm kiếm tôn nhan Chúa.","n":"(3 lần)","v":"Các con hãy tỉnh thức và cầu nguyện luôn, để có thể xứng đáng đứng vững trước mặt Con Người."},"34_2":{"d":"Chúa ngự đến cai quản địa cầu.","n":"(4 lần)","v":"Các con hãy tỉnh thức và cầu nguyện luôn, để có thể xứng đáng đứng vững trước mặt Con Người."},"34_3":{"d":"Lạy Chúa là Thiên Chúa toàn năng, công cuộc Chúa làm thật lớn lao kỳ diệu.","n":"(3 lần)","v":"Ngươi hãy giữ lòng trung thành cho đến chết, thì Ta sẽ ban cho ngươi triều thiên sự sống."},"34_4":{"d":"Phúc cho những ai được mời dự tiệc cưới Con Chiên.","n":"(3 lần)","v":"Các con hãy đứng dậy và ngẩng đầu lên, vì giờ cứu rỗi các con đã gần đến."},"34_5":{"d":"Đây là nhà tạm Thiên Chúa ở cùng nhân loại.","n":"(3 lần)","v":"Chúa phán : “Ngươi hãy giữ lòng trung thành cho đến chết, thì Ta sẽ ban cho ngươi triều thiên sự sống”."},"34_6":{"d":"Maranatha! Lạy Chúa Giêsu, xin hãy đến!","n":"(3 lần)","v":"Các con hãy tỉnh thức và cầu nguyện luôn, để có thể xứng đáng đứng vững trước mặt Con Người."}},"feasts":{"11-30":{"d":"Tiếng chúng đã vang cùng trái đất.","n":"(2 lần)","v":"Chúa phán : “Các ngươi hãy theo Ta, Ta sẽ làm cho các ngươi trở thành những ngư phủ lưới người.”","t":"Thánh Anrê, Tông Đồ","c":"red"},"12-03":{"d":"Hãy tường thuật phép lạ Chúa giữa muôn dân.","n":"(4 lần)","v":"Chúa phán : “Hãy đi dạy dỗ các dân tộc : Ta ở với các con mọi ngày cho đến tận thế”.","t":"Thánh Phanxicô Xaviê, Linh mục","c":"white"},"12-08":{"d":"Hãy ca tụng Chúa một bài ca mới, vì Người đã làm nên những điều huyền diệu.","n":"(3 lần)","v":"Kính chào Trinh nữ Maria đầy ơn phúc, Thiên Chúa ở cùng Trinh nữ, Trinh nữ có phúc hơn các người phụ nữ.","t":"Đức Maria Vô Nhiễm Nguyên Tội","c":"white"},"12-26":{"d":"Lạy Chúa, tôi phó thác tâm hồn trong tay Chúa.","n":"(4 lần)","v":"Chúc tụng Đấng nhân danh Chúa mà đến. Chúa là Thiên Chúa đã soi sáng chúng ta.","t":"Thánh Têphanô, Tử Đạo Tiên Khởi","c":"red"},"12-28":{"d":"Hồn chúng tôi như chim non, thoát khỏi lưới đò của người gài bẫy bắt chim.","n":"(3 lần)","v":"Chúng tôi ca ngợi Chúa là Thiên Chúa, tinh binh các đấng tử đạo ca ngợi Chúa.","t":"Các Thánh Anh Hài Tử Đạo","c":"red"},"01-01":{"d":"Xin Thiên Chúa xót thương và ban phúc lành cho chúng tôi.","n":"(3 lần)","v":"Thuở xưa, nhiều lần nhiều cách, Thiên Chúa đã dùng các tiên tri mà phán dạy cha ông; nhưng đến thời sau hết, tức là trong ngày này, Người đã phán dạy chúng ta nơi người Con.","t":"Đức Maria, Mẹ Thiên Chúa","c":"white"},"01-25":{"d":"Hãy đi rao giảng Tin Mừng khắp thế gian.","n":"(2 lần)","v":"Chúa phán : “Ta đã chọn các con giữa thế gian, hầu để các con đi và mang lại hoa trái, để hoa trái các con tồn tại”.","t":"Thánh Phaolô Tông Đồ Trở Lại","c":"white"},"02-02":{"d":"Vua hiển vinh là ai vậy ?","n":"(4 lần)","v":"Ánh sáng đã chiếu soi muôn dân, và là vinh quang của Israel dân Chúa.","t":"Đức Mẹ Dâng Chúa Giêsu Vào Đền Thánh","c":"white"},"TET_EVE1":{"d":"Muôn ngàn đời Chúa vẫn trọn tình thương.","n":"(3 lần)","v":"Chúa đã làm cho tôi những điều cao cả, thật danh Người chí thánh chí tôn.","t":"Lễ Tất Niên","c":"white"},"TET_EVE2":{"d":"Ơn phù hộ chúng ta ở nơi danh Chúa, là Đấng dựng nên cả đất trời.","n":"(4 lần)","v":"Lạy Chúa là Thiên Chúa Israel tổ phụ chúng con, Chúa đáng được chúc tụng; mọi tạo vật trên trời dưới đất đều là của Chúa.","t":"Lễ Giao Thừa – Đêm Xuân","c":"white"},"TET_1":{"d":"Hãy ký thác đường đời cho Chúa, chính Người sẽ ra tay.","n":"(4 lần)","v":"Ngày lại ngày, chúng con ca ngợi Chúa, mãi ngàn năm, xin chúc tụng danh Ngài.","t":"Mùng 1 Tết – Cầu Bình An Cho Năm Mới","c":"white"},"TET_3":{"d":"Lạy Chúa, địa cầu đầy dẫy loài thụ tạo của Ngài.","n":"(3 lần)","v":"Chúa nói : “Hãy ở lại trong Thầy như Thầy ở lại trong anh em. Ai ở lại trong Thầy, thì sinh nhiều hoa trái”.","t":"Mùng 3 Tết – Thánh Hóa Công Ăn Việc Làm","c":"white"},"02-22":{"d":"Chúa chăn nuôi tôi, tôi chẳng thiếu thốn chi.","n":"(4 lần)","v":"Con là Đá, trên đá này, Thầy sẽ xây Hội Thánh Thầy, và cửa hoả ngục sẽ không thắng được.","t":"Kính Tòa Thánh Phêrô Tông Đồ","c":"white"},"03-19":{"d":"Miêu duệ Người tồn tại đến muôn đời.","n":"(3 lần)","v":"Lạy Chúa, phúc cho những ai ngự nơi nhà Chúa, họ sẽ khen ngợi Chúa đến muôn đời.","t":"Thánh Giuse, Bạn Đức Trinh Nữ Maria","c":"white"},"03-25":{"d":"Lạy Chúa, này tôi xin đến để thực thi ý Chúa.","n":"(4 lần)","v":"Ngôi Lời đã hoá thành nhục thể, và Người đã cư ngụ giữa chúng ta, và chúng ta đã nhìn thấy vinh quang của Người.","t":"Lễ Truyền Tin","c":"white"},"05-03":{"d":"Tiếng chúng đã vang cùng trái đất.","n":"(2 lần)","v":"Chúa phán : “Thầy là Đường, là Sự Thật và là Sự Sống. Hỡi Philipphê, ai thấy Thầy là xem thấy Cha Thầy”.","t":"Thánh Philipphê và Giacôbê, Tông Đồ","c":"red"},"05-14":{"d":"Chúa cho người ngồi với những bậc quân vương của dân Người.","n":"(4 lần)","v":"Chúa phán : “Không phải các con đã chọn Thầy, nhưng chính Thầy đã chọn các con, để các con đi và mang lại hoa trái, và để hoa trái các con tồn tại”.","t":"Thánh Matthia, Tông Đồ","c":"red"},"MOTHER_CHURCH":{"d":"Hỡi thành đô của Thiên Chúa, mọi người truyền tụng những điều hiển hách về thành.","n":"(3 lần)","v":"Kính chào Đức Trinh Nữ diễm phúc, Mẹ đã hạ sinh Chúa Giêsu. Kính chào Mẹ Hội Thánh, Mẹ là Đấng giữ gìn trong chúng con Thần Khí của Thánh Tử Giêsu Kitô.","t":"Đức Trinh Nữ Maria, Mẹ Hội Thánh","c":"white"},"05-31":{"d":"Đấng thánh cao cả của Israel ở giữa ngươi.","n":"(3 lần)","v":"Hỡi trinh nữ Maria, phúc cho bà là kẻ đã tin rằng: lời Chúa phán cùng bà sẽ được thực hiện.","t":"Đức Mẹ Đi Viếng Bà Thánh Isave","c":"white"},"SACRED_HEART":{"d":"Các ngươi sẽ hân hoan múc nước nơi suối Đấng Cứu Độ.","n":"(3 lần)","v":"Các ngươi hãy mang lấy ách của Ta, và hãy học cùng Ta, vì Ta hiền lành và khiêm nhượng trong lòng.","t":"Thánh Tâm Chúa Giêsu","c":"white"},"06-24":{"d":"Tôi ca ngợi Chúa vì tôi được tạo thành cách lạ lùng.","n":"(3 lần)","v":"Hỡi con trẻ, con sẽ được gọi là tiên tri của đấng tối cao, con sẽ đi trước mặt Chúa để dọn đường cho Ngài.","t":"Sinh Nhật Thánh Gioan Tiền Hô","c":"white"},"06-29":{"d":"Thiên thần Chúa hạ trại đồn binh, chung quanh những người kính sợ Chúa.","n":"(4 lần)","v":"Con là Đá, trên đá này, Thầy sẽ xây Hội Thánh của Thầy, và cửa địa ngục sẽ không thắng được.","t":"Thánh Phêrô và Phaolô, Tông Đồ","c":"red"},"07-03":{"d":"Hãy đi rao giảng Tin Mừng khắp thế gian.","n":"(2 lần)","v":"Tôma, vì con đã xem thấy Thầy nên con đã tin. Phúc cho những ai không thấy mà tin.","t":"Thánh Tôma, Tông Đồ","c":"red"},"07-22":{"d":"Lạy Chúa là Thiên Chúa tôi, linh hồn tôi khao khát Chúa.","n":"(4 lần)","v":"Hỡi Maria, hãy nói cho chúng tôi biết bà đã thấy gì trên đường ? Tôi đã thấy mộ của Đức Kitô hằng sống và vinh quang của Đấng sống lại.","t":"Thánh Maria Mađalêna","c":"white"},"08-06":{"d":"Chúa hiển trị, Chúa là Đấng Tối Cao trên toàn cõi đất.","n":"(3 lần)","v":"Này là con Ta yêu dấu, rất đẹp lòng Ta, các ngươi hãy nghe lời Người.","t":"Chúa Giêsu Biến Hình","c":"white"},"08-10":{"d":"Phúc đức cho người biết xót thương và cho vay.","n":"(3 lần)","v":"Chúa phán : “Ai theo Ta sẽ không đi trong tối tăm, nhưng sẽ có ánh sáng ban sự sống”.","t":"Thánh Laurensô, Phó Tế Tử Đạo","c":"red"},"08-24":{"d":"Lạy Chúa, các bạn hữu Chúa nhận biết vinh quang nước Chúa.","n":"(3 lần)","v":"Lạy Thầy, Thầy là con Thiên Chúa, là Vua Israel.","t":"Thánh Bartôlômêô, Tông Đồ","c":"red"},"09-08":{"d":"Tôi sẽ hớn hở vui mừng trong Chúa.","n":"(2 lần)","v":"Lạy Đức Trinh nữ Maria, Mẹ là người có phúc và rất đáng mọi người ca tụng, vì Mẹ đã sinh ra Mặt Trời Công Chính là Đức Kitô, Chúa chúng tôi.","t":"Sinh Nhật Đức Trinh Nữ Maria","c":"white"},"09-14":{"d":"Chúng ta đừng quên lãng những kỳ công của Chúa.","n":"(4 lần)","v":"Lạy Chúa Kitô, chúng con thờ lạy Chúa, chúng con chúc tụng Chúa, vì Chúa đã dùng cây thập giá mà cứu chuộc thế gian.","t":"Suy Tôn Thánh Giá","c":"red"},"09-21":{"d":"Tiếng chúng đã vang cùng trái đất.","n":"(2 lần)","v":"Chúng tôi ca ngợi Chúa là Thiên Chúa, chúng tôi tuyên xưng Chúa là Chúa tể, lạy Chúa ca đoàn vinh quang của các tông đồ ca ngợi Chúa.","t":"Thánh Matthêô, Tông Đồ, Thánh Sử","c":"red"},"09-29":{"d":"Lạy Chúa trước mặt các Thiên Thần tôi đàn ca mừng Chúa.","n":"(3 lần)","v":"Hãy chúc tụng Chúa đi, chư binh toàn thể, chư vị thần hạ thừa hành ý muốn của Chúa.","t":"Các Tổng Lãnh Thiên Thần","c":"white"},"10-18":{"d":"Lạy Chúa, con cái Chúa làm cho loài người nhận biết vinh quang cao cả nước Chúa.","n":"(3 lần)","v":"Chúa phán : “Chính Thầy đã chọn các con, để các con đi và mang lại hoa trái, và để hoa trái các con tồn tại”.","t":"Thánh Luca, Thánh Sử","c":"red"},"10-28":{"d":"Tiếng chúng đã vang cùng trái đất.","n":"(2 lần)","v":"Chúng tôi ca ngợi Chúa là Thiên Chúa, chúng tôi tuyên xưng Chúa là Chúa tể, lạy Chúa ca đoàn vinh quang các tông đồ ca ngợi Chúa.","t":"Thánh Simon và Giuđa, Tông Đồ","c":"red"},"11-01":{"d":"Lạy Chúa, này là dòng dõi của những kẻ tìm Chúa.","n":"(3 lần)","v":"Chúa phán : “Tất cả hãy đến với Ta, hỡi những ai khó nhọc và gánh nặng, Ta sẽ nâng đỡ bổ sức cho các ngươi”.","t":"Các Thánh Nam Nữ","c":"white"},"11-02":{"d":"Chúa chăn nuôi tôi, tôi chẳng thiếu thốn chi.","n":"(3 lần)","v":"Chúa phán : “Hỡi những kẻ Cha Ta chúc phúc, hãy đến lãnh lấy phần gia nghiệp là Nước Trời, đã chuẩn bị cho các ngươi từ khi tạo dựng vũ trụ”.","t":"Cầu Cho Các Tín Hữu Đã Qua Đời","c":"purple"},"11-09":{"d":"Lạy Chúa, chúng tôi chúc tụng thánh danh vinh hiển Chúa.","n":"(4 lần)","v":"Chúa phán : “Ta đã chọn lựa và thánh hóa nơi này, để danh Ta được hiện diện khắp nơi cho tới muôn đời”.","t":"Cung Hiến Đền Thờ Latêranô","c":"white"},"11-24":{"d":"Chúa đã đối xử đại lượng với chúng tôi, nên chúng tôi mừng rỡ hân hoan.","n":"(4 lần)","v":"Phúc thay ai bị bách hại vì sống công chính, vì Nước Trời là của họ.","t":"Các Thánh Tử Đạo Việt Nam","c":"red"},"04-25":{"d":"Lạy Chúa, tôi sẽ ca ngợi tình thương của Chúa tới muôn đời.","n":"(3 lần)","v":"Chúng tôi rao giảng một Đức Kitô chịu đóng đinh, sức mạnh và sự khôn ngoan của Thiên Chúa.","t":"Thánh Máccô, Thánh Sử","c":"red"},"07-25":{"d":"Ai gieo trong lệ sầu, sẽ gặt trong vui sướng.","n":"(3 lần)","v":"Chúa phán: “Chính Thầy đã chọn các con giữa thế gian, để các con đi và mang lại hoa trái, và để hoa trái các con tồn tại”.","t":"Thánh Giacôbê, Tông Đồ","c":"red"},"08-15":{"d":"Hoàng hậu đứng bên hữu Ngài, mặc trang phục dát vàng.","n":"(3 lần)","v":"Đức Maria được rước về trời, đạo binh các thiên thần hoan hỷ.","t":"Đức Maria Hồn Xác Lên Trời","c":"white"},"12-27":{"d":"Người công chính, hãy mừng vui trong Chúa.","n":"(3 lần)","v":"Chúng tôi ca ngợi Chúa là Thiên Chúa, chúng tôi tuyên xưng Chúa là Chúa tể; lạy Chúa, ca đoàn vinh quang các tông đồ ca ngợi Chúa.","t":"Thánh Gioan, Tông Đồ, Thánh Sử","c":"white"},"TET_2":{"d":"Phúc đức thay người biết tôn sợ Chúa.","n":"(3 lần)","v":"Anh em hãy tạ ơn Chúa trong mọi hoàn cảnh; anh em hãy tôn kính cha mẹ theo ý Chúa định.","t":"Mùng 2 Tết – Kính Nhớ Tổ Tiên Và Ông Bà Cha Mẹ","c":"white"}}};
+
+const ROMAN = ['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV','XXV','XXVI','XXVII','XXVIII','XXIX','XXX','XXXI','XXXII','XXXIII','XXXIV'];
+const DOW_VN = ['Chúa Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const CAN = ['Canh','Tân','Nhâm','Quý','Giáp','Ất','Bính','Đinh','Mậu','Kỷ'];
+const CHI = ['Thân','Dậu','Tuất','Hợi','Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi'];
+const COLOR_LABEL = { purple:'Màu Tím', white:'Màu Trắng – Vàng', red:'Màu Đỏ', green:'Màu Xanh Lá' };
+
+// ==================== 2. VIETNAMESE LUNAR CALENDAR (UTC+7, HO NGOC DUC) ====================
+function jdFromDate(dd, mm, yy) {
+  const a = Math.floor((14 - mm) / 12);
+  const y = yy + 4800 - a;
+  const m = mm + 12 * a - 3;
+  return dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+}
+function newMoon(k) {
+  const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = Math.PI / 180;
+  let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+  Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+  const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+  const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+  const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+  let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+  C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr);
+  C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+  C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+  C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+  C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+  const deltat = (T < -11) ? (0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3)
+                           : (-0.000278 + 0.000265 * T + 0.000262 * T2);
+  return Jd1 + C1 - deltat;
+}
+function getNewMoonDay(k, tz) { return Math.floor(newMoon(k) + 0.5 + tz / 24); }
+function sunLongitude(jdn) {
+  const T = (jdn - 2451545.0) / 36525, T2 = T * T, dr = Math.PI / 180;
+  const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+  const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+  let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+  DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+  let L = (L0 + DL) * dr;
+  L -= Math.PI * 2 * Math.floor(L / (Math.PI * 2));
+  return L;
+}
+function getSunLongitude(dayNumber, tz) { return Math.floor(sunLongitude(dayNumber - 0.5 - tz / 24) / Math.PI * 6); }
+function getLunarMonth11(yy, tz) {
+  const off = jdFromDate(31, 12, yy) - 2415021;
+  const k = Math.floor(off / 29.530588853);
+  let nm = getNewMoonDay(k, tz);
+  if (getSunLongitude(nm, tz) >= 9) nm = getNewMoonDay(k - 1, tz);
+  return nm;
+}
+function getLeapMonthOffset(a11, tz) {
+  const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+  let last = 0, i = 1;
+  let arc = getSunLongitude(getNewMoonDay(k + i, tz), tz);
+  do { last = arc; i++; arc = getSunLongitude(getNewMoonDay(k + i, tz), tz); } while (arc !== last && i < 14);
+  return i - 1;
+}
+function solarToLunar(dd, mm, yy, tz = 7) {
+  const dayNumber = jdFromDate(dd, mm, yy);
+  const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+  let monthStart = getNewMoonDay(k + 1, tz);
+  if (monthStart > dayNumber) monthStart = getNewMoonDay(k, tz);
+  let a11 = getLunarMonth11(yy, tz), b11 = a11, lunarYear;
+  if (a11 >= monthStart) { lunarYear = yy; a11 = getLunarMonth11(yy - 1, tz); }
+  else { lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1, tz); }
+  const lunarDay = dayNumber - monthStart + 1;
+  const diff = Math.floor((monthStart - a11) / 29);
+  let lunarLeap = 0, lunarMonth = diff + 11;
+  if (b11 - a11 > 365) {
+    const leapMonthDiff = getLeapMonthOffset(a11, tz);
+    if (diff >= leapMonthDiff) {
+      lunarMonth = diff + 10;
+      if (diff === leapMonthDiff) lunarLeap = 1;
+    }
+  }
+  if (lunarMonth > 12) lunarMonth -= 12;
+  if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+  return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap };
+}
+function getCanChi(y) { return CAN[y % 10] + ' ' + CHI[y % 12]; }
+
+// ==================== 3. CATHOLIC LITURGICAL CALENDAR ENGINE (VIETNAM) ====================
+function makeDate(y, m, d) { return new Date(Date.UTC(y, m - 1, d)); }
+function addDays(dt, n) { return new Date(dt.getTime() + n * 86400000); }
+function diffDays(a, b) { return Math.round((a.getTime() - b.getTime()) / 86400000); }
+function sameDay(a, b) { return a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() === b.getUTCDate(); }
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+function isoDate(dt) { return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate()); }
+function fmtDDMMYYYY(dt) { return pad2(dt.getUTCDate()) + '/' + pad2(dt.getUTCMonth() + 1) + '/' + dt.getUTCFullYear(); }
+function fmtVN(dt) { return DOW_VN[dt.getUTCDay()] + ', ' + fmtDDMMYYYY(dt); }
+
+function getEaster(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return makeDate(y, month, day);
+}
+function getAdvent1(y) {
+  const xmas = makeDate(y, 12, 25);
+  const dow = xmas.getUTCDay();
+  const daysBackToSun = dow === 0 ? 7 : dow;
+  return addDays(xmas, -(daysBackToSun + 21));
+}
+function getEpiphanyVN(y) {
+  for (let d = 2; d <= 8; d++) {
+    const dt = makeDate(y, 1, d);
+    if (dt.getUTCDay() === 0) return dt;
+  }
+  return makeDate(y, 1, 6);
+}
+function getBaptismVN(y) {
+  const epi = getEpiphanyVN(y);
+  return epi.getUTCDate() >= 7 ? addDays(epi, 1) : addDays(epi, 7);
+}
+function findTetMung1(y) {
+  for (let i = 0; i <= 35; i++) {
+    const dt = addDays(makeDate(y, 1, 18), i);
+    const lun = solarToLunar(dt.getUTCDate(), dt.getUTCMonth() + 1, dt.getUTCFullYear());
+    if (lun.day === 1 && lun.month === 1 && lun.leap === 0) return dt;
+  }
+  return makeDate(y, 2, 1);
+}
+
+function getYearMarkers(y) {
+  const easter = getEaster(y);
+  const ashWed = addDays(easter, -46);
+  const palmSun = addDays(easter, -7);
+  const holySat = addDays(easter, -1);
+  const easterOctEnd = addDays(easter, 7);
+  const pentecost = addDays(easter, 49);
+  const motherChurch = addDays(easter, 50);
+  const sacredHeart = addDays(easter, 68);
+  const advent1 = getAdvent1(y);
+  const prevAdvent1 = getAdvent1(y - 1);
+  const epiphany = getEpiphanyVN(y);
+  const baptism = getBaptismVN(y);
+  const tet1 = findTetMung1(y);
+
+  let stJoseph = makeDate(y, 3, 19);
+  if (stJoseph >= palmSun && stJoseph <= holySat) stJoseph = addDays(palmSun, -1);
+  else if (stJoseph.getUTCDay() === 0) stJoseph = makeDate(y, 3, 20);
+
+  let annunciation = makeDate(y, 3, 25);
+  if (annunciation >= palmSun && annunciation <= easterOctEnd) annunciation = addDays(easterOctEnd, 1);
+  else if (annunciation.getUTCDay() === 0) annunciation = makeDate(y, 3, 26);
+
+  let immacConc = makeDate(y, 12, 8);
+  if (immacConc.getUTCDay() === 0) immacConc = makeDate(y, 12, 9);
+
+  let johnBaptist = makeDate(y, 6, 24);
+  if (sameDay(johnBaptist, sacredHeart)) johnBaptist = makeDate(y, 6, 23);
+
+  return {
+    y, easter, ashWed, palmSun, holySat, easterOctEnd, pentecost,
+    motherChurch, sacredHeart, advent1, prevAdvent1, epiphany, baptism, tet1,
+    stJoseph, annunciation, immacConc, johnBaptist
+  };
+}
+
+function cloneEntry(base, overrides) { return Object.assign({}, base, overrides || {}); }
+
+function resolveLiturgicalDay(dt) {
+  const y = dt.getUTCFullYear();
+  const m = dt.getUTCMonth() + 1;
+  const d = dt.getUTCDate();
+  const dow = dt.getUTCDay();
+  const mmdd = pad2(m) + '-' + pad2(d);
+  const mk = getYearMarkers(y);
+  const lunar = solarToLunar(d, m, y);
+  const isOddYear = (y % 2 === 1);
+  const cycleLabel = isOddYear ? 'Năm I (lẻ)' : 'Năm II (chẵn)';
+  const inLent = (dt >= mk.ashWed && dt <= mk.holySat);
+
+  const customKey = 'custom_' + isoDate(dt);
+  let customSaved = null;
+  try {
+    const raw = localStorage.getItem(customKey);
+    if (raw) customSaved = JSON.parse(raw);
+  } catch (e) {}
+
+  if (dow === 0) {
+    const masses = customSaved ? [customSaved] : [];
+    return { isSunday: true, lunar, cycleLabel, masses, hasCustom: !!customSaved };
+  }
+
+  function getFerialMass() {
+    if (m === 1 && dt <= mk.baptism) {
+      if (d === 1) return cloneEntry(DB.feasts['01-01'], { id:'01-01' });
+      if (sameDay(dt, mk.baptism)) return cloneEntry(DB.xmas.BAPTISM, { id:'BAPTISM' });
+      if (dt < mk.epiphany) {
+        const e = DB.xmas['JAN_' + pad2(d)] || DB.xmas['JAN_02'];
+        return cloneEntry(e, { id:'XMAS_PRE_' + d, t:'Trước Lễ Hiển Linh', c:'white' });
+      }
+      const e = DB.xmas['AFTER_' + dow];
+      return cloneEntry(e, { id:'XMAS_AFT_' + dow, t:'Tuần sau Lễ Hiển Linh', c:'white' });
+    }
+    if (dt > mk.baptism && dt < mk.ashWed) {
+      const bapDow = mk.baptism.getUTCDay();
+      const week1Mon = bapDow === 0 ? addDays(mk.baptism, 1) : mk.baptism;
+      const w = Math.floor(diffDays(dt, week1Mon) / 7) + 1;
+      const otTable = isOddYear ? DB.ot1 : DB.ot2;
+      const e = otTable[w + '_' + dow];
+      return cloneEntry(e, { id:'OT_' + w + '_' + dow, t:'Tuần ' + ROMAN[w] + ' Thường Niên (' + cycleLabel + ')', c:'green' });
+    }
+    if (dt >= mk.ashWed && dt <= mk.holySat) {
+      const dd = diffDays(dt, mk.ashWed);
+      if (dd === 0) return cloneEntry(DB.lent.ASH, { id:'LENT_ASH' });
+      if (dd >= 1 && dd <= 3) return cloneEntry(DB.lent['ASH_' + dow], { id:'LENT_ASH_' + dow, t:'Sau Lễ Tro', c:'purple' });
+      if (dt > mk.palmSun) {
+        if (dow <= 3) return cloneEntry(DB.lent['HW_' + dow], { id:'HW_' + dow, t:'Tuần Thánh', c:'purple' });
+        if (dow === 4) return cloneEntry(DB.lent.HW_4, { id:'HW_4' });
+        if (dow === 5) return cloneEntry(DB.lent.HW_5, { id:'HW_5' });
+        return cloneEntry(DB.lent.VIGIL, { id:'VIGIL' });
+      }
+      const w = Math.floor((dd - 4) / 7) + 1;
+      return cloneEntry(DB.lent[w + '_' + dow], { id:'LENT_' + w + '_' + dow, t:'Tuần ' + ROMAN[w] + ' Mùa Chay', c:'purple' });
+    }
+    if (dt > mk.easter && dt < mk.pentecost) {
+      const dd = diffDays(dt, mk.easter);
+      if (dd <= 6) return cloneEntry(DB.easter['OCT_' + dow], { id:'EOCT_' + dow, t:'Tuần Bát Nhật Phục Sinh', c:'white' });
+      const w = Math.floor(dd / 7) + 1;
+      return cloneEntry(DB.easter[w + '_' + dow], { id:'EASTER_' + w + '_' + dow, t:'Tuần ' + ROMAN[w] + ' Phục Sinh', c:'white' });
+    }
+    if (dt > mk.pentecost && dt < mk.advent1) {
+      const weeksLeft = Math.round(diffDays(mk.advent1, mk.pentecost) / 7);
+      const pentWeek = 34 - weeksLeft + 1;
+      const w = pentWeek + Math.floor(diffDays(dt, mk.pentecost) / 7);
+      const otTable = isOddYear ? DB.ot1 : DB.ot2;
+      const e = otTable[w + '_' + dow];
+      return cloneEntry(e, { id:'OT_' + w + '_' + dow, t:'Tuần ' + ROMAN[w] + ' Thường Niên (' + cycleLabel + ')', c:'green' });
+    }
+    if (dt >= mk.advent1 && dt < makeDate(y, 12, 25)) {
+      if (m === 12 && d >= 17) {
+        const wAdv = Math.floor(diffDays(dt, mk.advent1) / 7) + 1;
+        return cloneEntry(DB.adv_dec[String(d)], { id:'ADV_DEC_' + d, t:'Tuần ' + ROMAN[wAdv] + ' Mùa Vọng' + (d === 24 ? ' (Lễ sáng)' : ''), c:'purple' });
+      }
+      const w = Math.floor(diffDays(dt, mk.advent1) / 7) + 1;
+      return cloneEntry(DB.adv[w + '_' + dow], { id:'ADV_' + w + '_' + dow, t:'Tuần ' + ROMAN[w] + ' Mùa Vọng', c:'purple' });
+    }
+    if (m === 12 && d === 25) return cloneEntry(DB.xmas.DAY, { id:'XMAS_DAY' });
+    if (m === 12 && d === 26) return cloneEntry(DB.feasts['12-26'], { id:'12-26' });
+    if (m === 12 && d === 27) return cloneEntry(DB.feasts['12-27'], { id:'12-27' });
+    if (m === 12 && d === 28) return cloneEntry(DB.feasts['12-28'], { id:'12-28' });
+    if (m === 12 && d === 30 && makeDate(y, 12, 25).getUTCDay() === 0) return cloneEntry(DB.xmas.HOLY_FAMILY, { id:'HOLY_FAMILY' });
+    if (m === 12 && d >= 29 && d <= 31) return cloneEntry(DB.xmas['DEC_' + d], { id:'XMAS_OCT_' + d, t:'Trong Tuần Bát Nhật Giáng Sinh', c:'white' });
+    return cloneEntry(DB.ot1['1_1'], { id:'FALLBACK', t:'Ngày thường', c:'green' });
+  }
+
+  let masses = [];
+  const ferial = getFerialMass();
+
+  if (m === 12 && d === 24) {
+    masses = [ ferial, cloneEntry(DB.xmas.VIGIL, { id:'XMAS_VIGIL', t:'Thánh lễ Vọng Giáng Sinh – Chiều 24/12' }) ];
+  } else if (m === 12 && d === 25) {
+    masses = [ cloneEntry(DB.xmas.NIGHT, { id:'XMAS_NIGHT' }), cloneEntry(DB.xmas.DAWN, { id:'XMAS_DAWN' }), cloneEntry(DB.xmas.DAY, { id:'XMAS_DAY' }) ];
+  } else if ((dt > mk.palmSun && dt <= mk.holySat) || (dt > mk.easter && dt < mk.easterOctEnd)) {
+    masses = [ferial];
+  } else if (sameDay(dt, mk.ashWed)) {
+    masses = [ferial];
+    const tetEve = addDays(mk.tet1, -1), tetCanChi = getCanChi(y);
+    if (sameDay(dt, tetEve)) {
+      masses.push(cloneEntry(DB.feasts.TET_EVE1, { id:'TET_EVE1', t:'Lễ Tất Niên – Cuối năm ' + getCanChi(y - 1) }));
+      masses.push(cloneEntry(DB.feasts.TET_EVE2, { id:'TET_EVE2', t:'Lễ Giao Thừa – Đêm Xuân ' + tetCanChi }));
+    } else if (sameDay(dt, mk.tet1)) {
+      masses.unshift(cloneEntry(DB.feasts.TET_1, { id:'TET_1', t:'Mùng 1 Tết ' + tetCanChi + ' – Cầu Bình An Năm Mới' }));
+    } else if (sameDay(dt, addDays(mk.tet1, 1))) {
+      masses.unshift(cloneEntry(DB.feasts.TET_2, { id:'TET_2', t:'Mùng 2 Tết ' + tetCanChi + ' – Kính Nhớ Tổ Tiên' }));
+    } else if (sameDay(dt, addDays(mk.tet1, 2))) {
+      masses.unshift(cloneEntry(DB.feasts.TET_3, { id:'TET_3', t:'Mùng 3 Tết ' + tetCanChi + ' – Thánh Hóa Công Ăn Việc Làm' }));
+    }
+  } else {
+    const tetEve = addDays(mk.tet1, -1), tetCanChi = getCanChi(y);
+    if (sameDay(dt, tetEve)) {
+      const lunarDayLabel = lunar.day + ' Tết ' + getCanChi(y - 1);
+      masses = [
+        ferial,
+        cloneEntry(DB.feasts.TET_EVE1, { id:'TET_EVE1', t:'Lễ Tất Niên – Chiều ' + lunarDayLabel }),
+        cloneEntry(DB.feasts.TET_EVE2, { id:'TET_EVE2', t:'Lễ Giao Thừa – Đêm Xuân ' + tetCanChi })
+      ];
+    } else if (sameDay(dt, mk.tet1)) {
+      masses = [cloneEntry(DB.feasts.TET_1, { id:'TET_1', t:'Mùng 1 Tết ' + tetCanChi + ' – Cầu Bình An Năm Mới' })];
+      if (inLent) masses.push(ferial);
+    } else if (sameDay(dt, addDays(mk.tet1, 1))) {
+      masses = [cloneEntry(DB.feasts.TET_2, { id:'TET_2', t:'Mùng 2 Tết ' + tetCanChi + ' – Kính Nhớ Tổ Tiên' })];
+      if (inLent) masses.push(ferial);
+    } else if (sameDay(dt, addDays(mk.tet1, 2))) {
+      masses = [cloneEntry(DB.feasts.TET_3, { id:'TET_3', t:'Mùng 3 Tết ' + tetCanChi + ' – Thánh Hóa Công Ăn Việc Làm' })];
+      if (inLent) masses.push(ferial);
+    } else if (sameDay(dt, mk.motherChurch)) {
+      masses = [cloneEntry(DB.feasts.MOTHER_CHURCH, { id:'MOTHER_CHURCH' })];
+    } else if (sameDay(dt, mk.sacredHeart)) {
+      masses = [cloneEntry(DB.feasts.SACRED_HEART, { id:'SACRED_HEART' })];
+    } else if (sameDay(dt, mk.stJoseph)) {
+      masses = [cloneEntry(DB.feasts['03-19'], { id:'03-19', na: inLent ? 1 : 0 })];
+    } else if (sameDay(dt, mk.annunciation)) {
+      const moved = (m !== 3 || d !== 25);
+      masses = [cloneEntry(DB.feasts['03-25'], { id:'03-25', t: moved ? 'Lễ Truyền Tin (dời từ 25/03)' : 'Lễ Truyền Tin', na: inLent ? 1 : 0 })];
+    } else if (sameDay(dt, mk.immacConc)) {
+      masses = [cloneEntry(DB.feasts['12-08'], { id:'12-08' })];
+    } else if (sameDay(dt, mk.johnBaptist)) {
+      masses = [cloneEntry(DB.feasts['06-24'], { id:'06-24' })];
+    } else if (DB.feasts[mmdd] && !['03-19','03-25','12-08','06-24','01-01','12-26','12-27','12-28'].includes(mmdd)) {
+      const f = cloneEntry(DB.feasts[mmdd], { id: mmdd });
+      if (inLent) f.na = 1;
+      masses = [f];
+    } else {
+      masses = [ferial];
+    }
+  }
+
+  if (customSaved) masses = [customSaved, ...masses];
+  return { isSunday: false, lunar, cycleLabel, masses, hasCustom: !!customSaved };
+}
+
+// ==================== 4. APP STATE & UI LOGIC ====================
+let currentDate = null;
+let currentResolved = null;
+let selectedMassIdx = 0;
+let currentSlideIdx = 0;
+let forceDarkWhite = false;
+let useSansFont = false;
+let fontScale = 1.0;
+let idleTimer = null;
+
+try {
+  forceDarkWhite = localStorage.getItem('pref_dark_white') === '1';
+  useSansFont = localStorage.getItem('pref_sans_font') === '1';
+  const savedScale = parseFloat(localStorage.getItem('pref_font_scale'));
+  if (!isNaN(savedScale) && savedScale >= 0.65 && savedScale <= 1.2) fontScale = savedScale;
+} catch (e) {}
+
+function updateFontModeUI() {
+  document.body.classList.toggle('font-sans-mode', useSansFont);
+  const btn = document.getElementById('btnFontMode');
+  if (btn) {
+    btn.textContent = useSansFont ? '🔤 Chữ chiếu: Tahoma' : '🔤 Chữ chiếu: Times New Roman';
+    btn.classList.toggle('active', useSansFont);
+  }
+}
+function toggleFontMode() {
+  useSansFont = !useSansFont;
+  try { localStorage.setItem('pref_sans_font', useSansFont ? '1' : '0'); } catch (e) {}
+  updateFontModeUI();
+  refitCurrentSlide();
+}
+
+function updateDarkModeBtn() {
+  const btn = document.getElementById('btnThemeMode');
+  btn.textContent = forceDarkWhite ? '🌙 Nền lễ trắng: Tối (máy chiếu)' : '☀️ Nền lễ trắng: Sáng (chuẩn)';
+  btn.classList.toggle('active', forceDarkWhite);
+}
+function toggleDarkMode() {
+  forceDarkWhite = !forceDarkWhite;
+  try { localStorage.setItem('pref_dark_white', forceDarkWhite ? '1' : '0'); } catch (e) {}
+  updateDarkModeBtn();
+}
+function updateScaleUI() {
+  const el = document.getElementById('pScaleLabel');
+  if (el) el.textContent = Math.round(fontScale * 100) + '%';
+}
+function adjustScale(delta) {
+  fontScale = Math.max(0.68, Math.min(1.16, Math.round((fontScale + delta) * 100) / 100));
+  try { localStorage.setItem('pref_font_scale', String(fontScale)); } catch (e) {}
+  updateScaleUI();
+  refitCurrentSlide();
+}
+function resetScale() {
+  fontScale = 1.0;
+  try { localStorage.setItem('pref_font_scale', '1'); } catch (e) {}
+  updateScaleUI();
+  refitCurrentSlide();
+}
+
+function populateQuickJump(year) {
+  const sel = document.getElementById('quickJump');
+  const mk = getYearMarkers(year);
+  const tetEve = addDays(mk.tet1, -1);
+  const items = [
+    ['-- Chọn lễ lớn năm ' + year + ' --', ''],
+    ['Tất Niên / Giao Thừa (' + pad2(tetEve.getUTCDate()) + '/' + pad2(tetEve.getUTCMonth()+1) + ')', isoDate(tetEve)],
+    ['Mùng 1 Tết ' + getCanChi(year) + ' (' + pad2(mk.tet1.getUTCDate()) + '/' + pad2(mk.tet1.getUTCMonth()+1) + ')', isoDate(mk.tet1)],
+    ['Mùng 2 Tết (' + pad2(addDays(mk.tet1,1).getUTCDate()) + '/' + pad2(addDays(mk.tet1,1).getUTCMonth()+1) + ')', isoDate(addDays(mk.tet1,1))],
+    ['Mùng 3 Tết (' + pad2(addDays(mk.tet1,2).getUTCDate()) + '/' + pad2(addDays(mk.tet1,2).getUTCMonth()+1) + ')', isoDate(addDays(mk.tet1,2))],
+    ['Thứ Tư Lễ Tro (' + pad2(mk.ashWed.getUTCDate()) + '/' + pad2(mk.ashWed.getUTCMonth()+1) + ')', isoDate(mk.ashWed)],
+    ['Thánh Giuse (' + pad2(mk.stJoseph.getUTCDate()) + '/' + pad2(mk.stJoseph.getUTCMonth()+1) + ')', isoDate(mk.stJoseph)],
+    ['Thứ Năm Tuần Thánh (' + pad2(addDays(mk.easter,-3).getUTCDate()) + '/' + pad2(addDays(mk.easter,-3).getUTCMonth()+1) + ')', isoDate(addDays(mk.easter,-3))],
+    ['Thứ Sáu Tuần Thánh (' + pad2(addDays(mk.easter,-2).getUTCDate()) + '/' + pad2(addDays(mk.easter,-2).getUTCMonth()+1) + ')', isoDate(addDays(mk.easter,-2))],
+    ['Đêm Vọng Phục Sinh (' + pad2(mk.holySat.getUTCDate()) + '/' + pad2(mk.holySat.getUTCMonth()+1) + ')', isoDate(mk.holySat)],
+    ['Lễ Truyền Tin (' + pad2(mk.annunciation.getUTCDate()) + '/' + pad2(mk.annunciation.getUTCMonth()+1) + ')', isoDate(mk.annunciation)],
+    ['Đức Mẹ, Mẹ Hội Thánh (' + pad2(mk.motherChurch.getUTCDate()) + '/' + pad2(mk.motherChurch.getUTCMonth()+1) + ')', isoDate(mk.motherChurch)],
+    ['Thánh Tâm Chúa Giêsu (' + pad2(mk.sacredHeart.getUTCDate()) + '/' + pad2(mk.sacredHeart.getUTCMonth()+1) + ')', isoDate(mk.sacredHeart)],
+    ['Đức Mẹ Lên Trời (15/08)', year + '-08-15'],
+    ['Các Thánh Nam Nữ (01/11)', year + '-11-01'],
+    ['Cầu Cho Các Đẳng (02/11)', year + '-11-02'],
+    ['Các Thánh Tử Đạo VN (24/11)', year + '-11-24'],
+    ['Đức Mẹ Vô Nhiễm (' + pad2(mk.immacConc.getUTCDate()) + '/' + pad2(mk.immacConc.getUTCMonth()+1) + ')', isoDate(mk.immacConc)],
+    ['Vọng Giáng Sinh (24/12)', year + '-12-24'],
+    ['Đại Lễ Giáng Sinh (25/12)', year + '-12-25']
+  ];
+  sel.innerHTML = items.map(([label, val]) => `<option value="${val}">${label}</option>`).join('');
+}
+
+function handleQuickJump(val) {
+  if (!val) return;
+  const [y, m, d] = val.split('-').map(Number);
+  setDate(makeDate(y, m, d));
+  document.getElementById('quickJump').value = '';
+}
+function getLocalTodayUTC() {
+  const now = new Date();
+  return makeDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
+}
+function goToday() { setDate(getLocalTodayUTC()); }
+function shiftDay(delta) { setDate(addDays(currentDate, delta)); }
+
+function setDate(dt) {
+  const prevYear = currentDate ? currentDate.getUTCFullYear() : null;
+  currentDate = dt;
+  const inp = document.getElementById('dateInputVN');
+  if (inp) inp.value = fmtDDMMYYYY(dt);
+  calViewYear = dt.getUTCFullYear();
+  calViewMonth = dt.getUTCMonth() + 1;
+  if (prevYear !== dt.getUTCFullYear()) populateQuickJump(dt.getUTCFullYear());
+  currentResolved = resolveLiturgicalDay(dt);
+  selectedMassIdx = 0;
+  renderHome();
+  if (document.getElementById('calPopup').classList.contains('open')) renderCalPopup();
+}
+
+function renderHome() {
+  const r = currentResolved;
+  const isToday = sameDay(currentDate, getLocalTodayUTC());
+  document.getElementById('btnToday').classList.toggle('active', isToday);
+
+  document.getElementById('heroDate').textContent = (isToday ? 'Hôm nay · ' : '') + fmtVN(currentDate);
+  const lunStr = `${pad2(r.lunar.day)}/${pad2(r.lunar.month)}${r.lunar.leap ? ' nhuận' : ''} Âm lịch (${getCanChi(r.lunar.year)})`;
+  document.getElementById('heroSub').textContent = `${lunStr} · Phụng vụ ${r.cycleLabel}`;
+
+  const sunBox = document.getElementById('sundayNotice');
+  const prevGrid = document.getElementById('previewGrid');
+  const ctaRow = document.getElementById('ctaRow');
+  const optWrap = document.getElementById('massOptionsWrap');
+
+  if (r.masses.length === 0) {
+    sunBox.style.display = 'block';
+    prevGrid.style.display = 'none';
+    ctaRow.style.display = 'none';
+    optWrap.style.display = 'none';
+    document.getElementById('heroFeast').textContent = 'Chúa Nhật (không thuộc bộ chiếu ngày thường)';
+    setBadge('white', 'Chúa Nhật');
+    return;
+  }
+
+  sunBox.style.display = 'none';
+  prevGrid.style.display = 'grid';
+  ctaRow.style.display = 'flex';
+
+  if (r.masses.length > 1) {
+    optWrap.style.display = 'flex';
+    optWrap.innerHTML = r.masses.map((m, idx) => `
+      <button class="mass-opt-btn ${idx === selectedMassIdx ? 'selected' : ''}" onclick="selectMass(${idx})">
+        <div class="m-title">${idx + 1}. ${escapeHtml(m.t)}</div>
+        <div class="m-sub">${escapeHtml(m.d.slice(0, 56))}${m.d.length > 56 ? '…' : ''}</div>
+      </button>
+    `).join('');
+  } else {
+    optWrap.style.display = 'none';
+  }
+
+  const m = r.masses[selectedMassIdx];
+  document.getElementById('heroFeast').textContent = m.t + (m.isCustom ? ' (Đã chỉnh sửa)' : '');
+  setBadge(m.c || 'green', COLOR_LABEL[m.c || 'green']);
+
+  document.getElementById('prevCount').textContent = m.n || '';
+  document.getElementById('prevDc').textContent = m.d;
+  document.getElementById('prevAllTag').textContent = m.na ? 'Không Alleluia' : (m.ta ? 'Alleluia 3 lần' : 'Alleluia');
+  document.getElementById('prevTh').textContent = m.v;
+}
+
+function selectMass(idx) { selectedMassIdx = idx; renderHome(); }
+function setBadge(color, text) {
+  const b = document.getElementById('heroBadge');
+  b.className = 'color-badge badge-' + (color || 'green');
+  document.getElementById('heroColorText').textContent = text;
+}
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ==================== 5. PRESENTATION & TRUE MAX AUTO-FIT ENGINE ====================
+function startPresentation(slideIdx) {
+  if (!currentResolved || !currentResolved.masses.length) return;
+  currentSlideIdx = slideIdx || 0;
+  const pv = document.getElementById('presentView');
+  pv.classList.add('active');
+  updateScaleUI();
+  showSlide(currentSlideIdx);
+  requestFullscreenSafe(pv);
+  // Refit after layout & fullscreen transition settle
+  requestAnimationFrame(() => refitCurrentSlide());
+  setTimeout(refitCurrentSlide, 120);
+  setTimeout(refitCurrentSlide, 350);
+  resetIdleTimer();
+}
+
+function exitPresentation() {
+  document.getElementById('blackout').classList.remove('active');
+  document.getElementById('presentView').classList.remove('active');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
+function requestFullscreenSafe(el) {
+  try {
+    if (!document.fullscreenElement && el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {});
+    }
+  } catch (e) {}
+}
+
+function toggleFullscreen() {
+  const pv = document.getElementById('presentView');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else requestFullscreenSafe(pv);
+}
+
+function toggleBlackout() {
+  document.getElementById('blackout').classList.toggle('active');
+}
+
+function showSlide(slideIdx) {
+  currentSlideIdx = slideIdx;
+  const m = currentResolved.masses[selectedMassIdx];
+  const pv = document.getElementById('presentView');
+  let themeClass = 'theme-' + (m.c || 'green');
+  if (m.c === 'white' && forceDarkWhite) themeClass = 'theme-white-dark';
+  pv.className = 'active ' + themeClass;
+
+  document.getElementById('pDate').textContent = fmtVN(currentDate);
+  document.getElementById('pFeast').textContent = m.t;
+  document.getElementById('pKind').textContent = (slideIdx === 0) ? 'ĐÁP CA' : 'TUNG HÔ TIN MỪNG';
+  document.getElementById('pBtnDc').classList.toggle('p-btn-active', slideIdx === 0);
+  document.getElementById('pBtnTh').classList.toggle('p-btn-active', slideIdx === 1);
+
+  const box = document.getElementById('pContentBox');
+  const countEl = document.getElementById('pCount');
+
+  if (slideIdx === 0) {
+    const isVigil = m.d.includes('\n') || m.d.includes('Bài 1');
+    if (isVigil) {
+      const lines = m.d.split('\n').filter(Boolean);
+      box.innerHTML = `<div class="p-dc-vigil" id="fitTarget" data-mode="vigil">${lines.map(l => `<div>${escapeHtml(l)}</div>`).join('')}</div>`;
+      countEl.textContent = '';
+      countEl.style.display = 'none';
+    } else {
+      box.innerHTML = `<div class="p-dc-text" id="fitTarget" data-mode="dc">${escapeHtml(m.d)}</div>`;
+      countEl.textContent = m.n || '';
+      countEl.style.display = m.n ? 'block' : 'none';
+    }
+  } else {
+    countEl.textContent = '';
+    countEl.style.display = 'none';
+    if (m.na) {
+      box.innerHTML = `<div class="p-lent-verse" id="fitTarget" data-mode="lent">${escapeHtml(m.v)}</div>`;
+    } else {
+      const hdr = m.ta ? 'Alleluia, alleluia, alleluia.' : 'Alleluia, alleluia.';
+      const ftr = m.ta ? 'Alleluia, alleluia, alleluia.' : 'Alleluia.';
+      box.innerHTML = `
+        <div class="p-all-hdr" id="fitAllHdr">${hdr}</div>
+        <div class="p-all-verse" id="fitAllBody">${escapeHtml(m.v)}</div>
+        <div class="p-all-ftr" id="fitAllFtr">${ftr}</div>
+      `;
+    }
+  }
+  refitCurrentSlide();
+}
+
+function refitCurrentSlide() {
+  const pv = document.getElementById('presentView');
+  if (!pv.classList.contains('active')) return;
+  const box = document.getElementById('pContentBox');
+  const single = document.getElementById('fitTarget');
+  if (single) {
+    const mode = single.getAttribute('data-mode');
+    if (mode === 'vigil') autoFitSingle(single, box, 18, 90);
+    else if (mode === 'dc') autoFitSingle(single, box, 34, 240);
+    else autoFitSingle(single, box, 32, 220);
+  } else {
+    const hdr = document.getElementById('fitAllHdr');
+    const body = document.getElementById('fitAllBody');
+    const ftr = document.getElementById('fitAllFtr');
+    if (hdr && body && ftr) autoFitAlleluia(hdr, body, ftr, box);
+  }
+}
+
+// Binary-search auto-fit using exact rendered heights & true horizontal overflow check
+function autoFitSingle(el, container, minPx, maxPx) {
+  const rect = container.getBoundingClientRect();
+  const availH = Math.floor(rect.height);
+  const availW = Math.floor(rect.width);
+  if (availH < 40 || availW < 100) return;
+
+  const targetH = Math.floor(availH * 0.94);
+  const dynamicMax = Math.min(maxPx, Math.floor(availH * 0.44));
+  let lo = minPx, hi = Math.max(minPx, dynamicMax), best = minPx;
+
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    el.style.fontSize = mid + 'px';
+    const h = el.getBoundingClientRect().height;
+    const fitsW = (el.scrollWidth <= el.clientWidth + 2);
+    if (h <= targetH && fitsW) {
+      best = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  // Apply optional user fine-tune scale (default 1.0 = exact max fit)
+  let finalPx = Math.round(best * fontScale);
+  if (fontScale > 1.0) {
+    // Allow pushing slightly closer to 99% height without clipping
+    el.style.fontSize = finalPx + 'px';
+    while (finalPx > best && (el.getBoundingClientRect().height > availH - 4 || el.scrollWidth > el.clientWidth + 2)) {
+      finalPx -= 2;
+      el.style.fontSize = finalPx + 'px';
+    }
+  } else {
+    el.style.fontSize = Math.max(minPx, finalPx) + 'px';
+  }
+}
+
+// Binary-search auto-fit for 3-part Alleluia: maximizes middle verse while keeping headers on 1 line
+function autoFitAlleluia(hdrEl, bodyEl, ftrEl, container) {
+  const rect = container.getBoundingClientRect();
+  const availH = Math.floor(rect.height);
+  const availW = Math.floor(rect.width);
+  if (availH < 60 || availW < 100) return;
+
+  const targetH = Math.floor(availH * 0.94);
+  const maxHdrH = Math.floor(availH * 0.16);
+  let lo = 26, hi = Math.min(200, Math.floor(availH * 0.30));
+  let best = lo, bestHdr = lo, bestGap = 10;
+
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    let hSz = Math.min(Math.round(mid * 1.06), maxHdrH);
+    const gap = Math.max(8, Math.round(mid * 0.16));
+
+    hdrEl.style.fontSize = hSz + 'px';
+    ftrEl.style.fontSize = hSz + 'px';
+    while (hSz > 24 && (hdrEl.getBoundingClientRect().width > availW - 6 || ftrEl.getBoundingClientRect().width > availW - 6)) {
+      hSz -= 2;
+      hdrEl.style.fontSize = hSz + 'px';
+      ftrEl.style.fontSize = hSz + 'px';
+    }
+
+    bodyEl.style.fontSize = mid + 'px';
+    bodyEl.style.marginTop = gap + 'px';
+    bodyEl.style.marginBottom = gap + 'px';
+
+    const totalH = hdrEl.getBoundingClientRect().height
+                 + bodyEl.getBoundingClientRect().height
+                 + ftrEl.getBoundingClientRect().height
+                 + gap * 2;
+    const bodyFitsW = (bodyEl.scrollWidth <= bodyEl.clientWidth + 2);
+    const hdrFitsW = (hdrEl.getBoundingClientRect().width <= availW - 4 && ftrEl.getBoundingClientRect().width <= availW - 4);
+
+    if (totalH <= targetH && bodyFitsW && hdrFitsW) {
+      best = mid;
+      bestHdr = hSz;
+      bestGap = gap;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+
+  let finalBody = Math.max(24, Math.round(best * fontScale));
+  let finalHdr  = Math.max(24, Math.round(bestHdr * fontScale));
+  let finalGap  = Math.max(6,  Math.round(bestGap * fontScale));
+
+  hdrEl.style.fontSize = finalHdr + 'px';
+  ftrEl.style.fontSize = finalHdr + 'px';
+  bodyEl.style.fontSize = finalBody + 'px';
+  bodyEl.style.marginTop = finalGap + 'px';
+  bodyEl.style.marginBottom = finalGap + 'px';
+
+  // Safety guard if user increased scale > 100%
+  if (fontScale > 1.0) {
+    while (finalBody > best) {
+      const th = hdrEl.getBoundingClientRect().height + bodyEl.getBoundingClientRect().height + ftrEl.getBoundingClientRect().height + finalGap * 2;
+      if (th <= availH - 4 && bodyEl.scrollWidth <= bodyEl.clientWidth + 2 && hdrEl.getBoundingClientRect().width <= availW - 4) break;
+      finalBody -= 2;
+      finalHdr = Math.max(bestHdr, finalHdr - 2);
+      hdrEl.style.fontSize = finalHdr + 'px';
+      ftrEl.style.fontSize = finalHdr + 'px';
+      bodyEl.style.fontSize = finalBody + 'px';
+    }
+  }
+}
+
+function resetIdleTimer() {
+  const pv = document.getElementById('presentView');
+  pv.classList.remove('idle-cursor');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if (pv.classList.contains('active')) pv.classList.add('idle-cursor');
+  }, 2500);
+}
+
+// ==================== 6. EDIT / CUSTOM MASS MODAL ====================
+function openEditor() {
+  const m = (currentResolved && currentResolved.masses.length)
+    ? currentResolved.masses[selectedMassIdx]
+    : { t:'Thánh lễ Chúa Nhật / Lễ Riêng', c:'white', d:'', n:'(3 lần)', v:'', na:0, ta:0 };
+  document.getElementById('edTitle').value = m.t || '';
+  document.getElementById('edColor').value = m.c || 'green';
+  document.getElementById('edAllMode').value = m.na ? 'none' : (m.ta ? 'triple' : 'normal');
+  document.getElementById('edDc').value = m.d || '';
+  document.getElementById('edCount').value = m.n || '';
+  document.getElementById('edVerse').value = m.v || '';
+  document.getElementById('editModal').classList.add('open');
+}
+function closeEditor() { document.getElementById('editModal').classList.remove('open'); }
+function saveAndPresentCustom(andPresent) {
+  const mode = document.getElementById('edAllMode').value;
+  const obj = {
+    id: 'CUSTOM',
+    isCustom: true,
+    t: document.getElementById('edTitle').value.trim() || 'Thánh lễ riêng',
+    c: document.getElementById('edColor').value,
+    d: document.getElementById('edDc').value.trim(),
+    n: document.getElementById('edCount').value.trim(),
+    v: document.getElementById('edVerse').value.trim(),
+    na: mode === 'none' ? 1 : 0,
+    ta: mode === 'triple' ? 1 : 0
+  };
+  if (!obj.d || !obj.v) {
+    alert('Vui lòng nhập đầy đủ Câu Đáp ca và Câu Tung hô Tin Mừng.');
+    return;
+  }
+  try { localStorage.setItem('custom_' + isoDate(currentDate), JSON.stringify(obj)); } catch (e) {}
+  closeEditor();
+  currentResolved = resolveLiturgicalDay(currentDate);
+  selectedMassIdx = 0;
+  renderHome();
+  if (andPresent) startPresentation(0);
+}
+function resetCustomForDay() {
+  try { localStorage.removeItem('custom_' + isoDate(currentDate)); } catch (e) {}
+  closeEditor();
+  currentResolved = resolveLiturgicalDay(currentDate);
+  selectedMassIdx = 0;
+  renderHome();
+}
+
+// ==================== 7. EVENTS & KEYBOARD SHORTCUTS ====================
+// Custom dd/mm/yyyy Date Input & Vietnamese Calendar Popup
+let calViewYear = 2026;
+let calViewMonth = 12;
+
+function initCalSelectors() {
+  const mSel = document.getElementById('calMonthSel');
+  const ySel = document.getElementById('calYearSel');
+  if (!mSel.options.length) {
+    let mHtml = '';
+    for (let m = 1; m <= 12; m++) mHtml += `<option value="${m}">Tháng ${m}</option>`;
+    mSel.innerHTML = mHtml;
+  }
+  if (!ySel.options.length) {
+    let yHtml = '';
+    for (let y = 2020; y <= 2060; y++) yHtml += `<option value="${y}">${y}</option>`;
+    ySel.innerHTML = yHtml;
+  }
+}
+
+function toggleCalPopup(forceOpen) {
+  const pop = document.getElementById('calPopup');
+  const willOpen = (typeof forceOpen === 'boolean') ? forceOpen : !pop.classList.contains('open');
+  if (willOpen) {
+    initCalSelectors();
+    if (currentDate) {
+      calViewYear = currentDate.getUTCFullYear();
+      calViewMonth = currentDate.getUTCMonth() + 1;
+    }
+    renderCalPopup();
+    pop.classList.add('open');
+    pop.setAttribute('aria-hidden', 'false');
+  } else {
+    closeCalPopup();
+  }
+}
+
+function closeCalPopup() {
+  const pop = document.getElementById('calPopup');
+  pop.classList.remove('open');
+  pop.setAttribute('aria-hidden', 'true');
+}
+
+function shiftCalMonth(delta) {
+  calViewMonth += delta;
+  if (calViewMonth < 1) { calViewMonth = 12; calViewYear--; }
+  if (calViewMonth > 12) { calViewMonth = 1; calViewYear++; }
+  calViewYear = Math.max(2020, Math.min(2060, calViewYear));
+  renderCalPopup();
+}
+
+function onCalSelectChange() {
+  calViewMonth = Number(document.getElementById('calMonthSel').value);
+  calViewYear = Number(document.getElementById('calYearSel').value);
+  renderCalPopup();
+}
+
+function renderCalPopup() {
+  initCalSelectors();
+  document.getElementById('calMonthSel').value = String(calViewMonth);
+  document.getElementById('calYearSel').value = String(calViewYear);
+
+  const first = makeDate(calViewYear, calViewMonth, 1);
+  const startOffset = (first.getUTCDay() + 6) % 7; // Mon=0 .. Sun=6
+  const daysInMonth = new Date(Date.UTC(calViewYear, calViewMonth, 0)).getUTCDate();
+  const today = getLocalTodayUTC();
+
+  let htmlCells = '';
+  for (let i = 0; i < startOffset; i++) {
+    htmlCells += '<span class="cal-cell cal-empty"></span>';
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = makeDate(calViewYear, calViewMonth, d);
+    const cls = ['cal-cell'];
+    if (dt.getUTCDay() === 0) cls.push('cal-sun');
+    if (sameDay(dt, today)) cls.push('cal-today');
+    if (currentDate && sameDay(dt, currentDate)) cls.push('cal-selected');
+    htmlCells += `<button type="button" class="${cls.join(' ')}" onclick="pickCalDate(${calViewYear},${calViewMonth},${d})">${d}</button>`;
+  }
+  document.getElementById('calGrid').innerHTML = htmlCells;
+}
+
+function pickCalDate(y, m, d) {
+  setDate(makeDate(y, m, d));
+  closeCalPopup();
+}
+
+function pickCalToday() {
+  goToday();
+  closeCalPopup();
+}
+
+function parseVNDateInput(str) {
+  const cleaned = String(str || '').trim().replace(/[-.\s]+/g, '/');
+  const m = cleaned.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+  if (!m) return null;
+  const d = parseInt(m[1], 10);
+  const mo = parseInt(m[2], 10);
+  let y = parseInt(m[3], 10);
+  if (y < 100) y += 2000;
+  if (y < 2020 || y > 2060 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = makeDate(y, mo, d);
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== mo || dt.getUTCDate() !== d) return null;
+  return dt;
+}
+
+function commitDateInputVN() {
+  const inp = document.getElementById('dateInputVN');
+  const parsed = parseVNDateInput(inp.value);
+  if (parsed) {
+    setDate(parsed);
+    closeCalPopup();
+  } else if (currentDate) {
+    inp.value = fmtDDMMYYYY(currentDate);
+  }
+}
+
+document.getElementById('dateInputVN').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    commitDateInputVN();
+    e.target.blur();
+  } else if (e.key === 'Escape') {
+    if (currentDate) e.target.value = fmtDDMMYYYY(currentDate);
+    closeCalPopup();
+    e.target.blur();
+  }
+});
+document.getElementById('dateInputVN').addEventListener('blur', () => {
+  commitDateInputVN();
+});
+document.addEventListener('click', (e) => {
+  const wrap = document.getElementById('datePickerWrap');
+  if (wrap && !wrap.contains(e.target)) closeCalPopup();
+});
+
+window.addEventListener('resize', () => {
+  requestAnimationFrame(refitCurrentSlide);
+});
+document.addEventListener('fullscreenchange', () => {
+  requestAnimationFrame(refitCurrentSlide);
+  setTimeout(refitCurrentSlide, 100);
+});
+if (typeof ResizeObserver !== 'undefined') {
+  const ro = new ResizeObserver(() => refitCurrentSlide());
+  ro.observe(document.getElementById('pContentBox'));
+}
+
+document.getElementById('presentView').addEventListener('mousemove', resetIdleTimer);
+
+document.addEventListener('keydown', (e) => {
+  const pv = document.getElementById('presentView');
+  const bo = document.getElementById('blackout');
+  const isPresent = pv.classList.contains('active');
+  const isModal = document.getElementById('editModal').classList.contains('open');
+
+  if (isModal) {
+    if (e.key === 'Escape') closeEditor();
+    return;
+  }
+  if (!isPresent) {
+    if (e.key === 'Escape') { closeCalPopup(); return; }
+    if (e.key === 'F5') { e.preventDefault(); closeCalPopup(); startPresentation(0); }
+    return;
+  }
+  if (e.key === 'b' || e.key === 'B' || e.key === '.') {
+    e.preventDefault(); toggleBlackout(); return;
+  }
+  if (bo.classList.contains('active')) {
+    if (e.key === 'Escape') { e.preventDefault(); exitPresentation(); }
+    else if ([' ', 'ArrowRight', 'Enter', 'PageDown', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+      e.preventDefault(); toggleBlackout();
+    }
+    return;
+  }
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) {
+    e.preventDefault(); if (currentSlideIdx === 0) showSlide(1);
+  } else if (['ArrowLeft', 'PageUp'].includes(e.key)) {
+    e.preventDefault(); if (currentSlideIdx === 1) showSlide(0);
+  } else if (e.key === 'f' || e.key === 'F') {
+    e.preventDefault(); toggleFullscreen();
+  } else if (e.key === '+' || e.key === '=') {
+    e.preventDefault(); adjustScale(0.08);
+  } else if (e.key === '-' || e.key === '_') {
+    e.preventDefault(); adjustScale(-0.08);
+  } else if (e.key === '0') {
+    e.preventDefault(); resetScale();
+  } else if (e.key === 'Escape') {
+    e.preventDefault(); exitPresentation();
+  }
+});
+
+document.getElementById('pStage').addEventListener('click', (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const relX = (e.clientX - rect.left) / rect.width;
+  if (relX < 0.25) { if (currentSlideIdx === 1) showSlide(0); }
+  else { if (currentSlideIdx === 0) showSlide(1); }
+});
+
+// Init
+updateFontModeUI();
+updateDarkModeBtn();
+updateScaleUI();
+goToday();
+
+// ==================== 8. PWA OFFLINE SERVICE WORKER & INSTALL ====================
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('btnPwaInstall');
+  if (btn) btn.style.display = 'inline-flex';
+});
+function installPwaApp() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(() => {
+    deferredInstallPrompt = null;
+    const btn = document.getElementById('btnPwaInstall');
+    if (btn) btn.style.display = 'none';
+  });
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(() => {
+      const fn = document.querySelector('.footer-note');
+      if (fn && !fn.textContent.includes('PWA')) {
+        fn.textContent = '✅ Đã lưu sẵn trên máy (PWA ngoại tuyến) · ' + fn.textContent;
+      }
+    }).catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
