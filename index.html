@@ -442,6 +442,157 @@
     padding: 8px 16px 18px;
   }
 
+
+  /* ==================== DUAL-SCREEN EXTEND PRESENTER MODE ==================== */
+  .extend-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #b8f0cf;
+    background: rgba(20, 77, 51, 0.45);
+    border: 1px solid rgba(54, 194, 120, 0.45);
+    border-radius: 9px;
+    padding: 6px 12px;
+    margin-bottom: 14px;
+  }
+  .extend-status-pill.single-screen {
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .presenter-bar {
+    display: none;
+    background: linear-gradient(135deg, #1b2838 0%, #16202e 100%);
+    border: 2px solid #48b87a;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+  .presenter-bar.active { display: block; }
+  .pb-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .pb-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #7ef2af;
+  }
+  .pb-dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: #36d67a;
+    box-shadow: 0 0 8px #36d67a;
+    display: inline-block;
+  }
+  .pb-win-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pb-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .pb-slide-btn {
+    flex: 1 1 200px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 16.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    text-align: center;
+  }
+  .pb-slide-btn:hover { border-color: var(--gold); background: rgba(242,207,120,0.16); }
+  .pb-slide-btn.active {
+    background: linear-gradient(135deg, #f5d27a 0%, #d49e2a 100%);
+    color: #1c1202;
+    border-color: #f5d27a;
+    box-shadow: 0 4px 16px rgba(212, 158, 42, 0.4);
+  }
+  .pb-black-btn {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.24);
+    background: #100e18;
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pb-black-btn:hover { border-color: #f07878; }
+  .pb-black-btn.active {
+    background: #b81d2c;
+    border-color: #ff9aa4;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(184, 29, 44, 0.5);
+  }
+  .pb-scale-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,0,0,0.28);
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+
+  /* Projector Window Specific Styles */
+  body.projector-mode #homeView { display: none !important; }
+  body.projector-mode #presentView { display: flex !important; }
+  body.projector-mode .p-controls { opacity: 0; pointer-events: none; }
+  body.projector-mode #presentView:not(.idle-cursor) .p-controls { opacity: 0.92; pointer-events: auto; }
+
+  .proj-setup-banner {
+    display: none;
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10002;
+    background: rgba(14, 12, 26, 0.92);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 12px 18px;
+    box-shadow: 0 10px 32px rgba(0,0,0,0.65);
+    align-items: center;
+    gap: 12px;
+    max-width: 94vw;
+  }
+  body.projector-mode .proj-setup-banner.visible { display: flex; flex-wrap: wrap; justify-content: center; }
+  .proj-setup-text {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fffdf5;
+    line-height: 1.35;
+  }
+  .proj-fs-btn {
+    background: linear-gradient(135deg, #f5d27a 0%, #d49e2a 100%);
+    color: #1c1202;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .proj-fs-btn:hover { filter: brightness(1.06); }
+
   /* ==================== PRESENTATION OVERLAY ==================== */
   #presentView {
     display: none;
@@ -804,6 +955,43 @@
       </div>
     </section>
 
+    <!-- LIVE PRESENTER CONTROL BAR (ACTIVE WHEN PROJECTOR WINDOW IS OPEN) -->
+    <section class="presenter-bar" id="presenterBar">
+      <div class="pb-top">
+        <div class="pb-status">
+          <span class="pb-dot"></span>
+          <span id="pbStatusText">ĐANG CHIẾU TRÊN MÀN HÌNH PHỤ (EXTEND)</span>
+        </div>
+        <div class="pb-win-actions">
+          <button type="button" class="btn-pill" onclick="moveProjectorToExtended()" title="Tự động đẩy cửa sổ chiếu sang màn hình phụ">
+            🖥️ Đẩy sang màn hình phụ
+          </button>
+          <button type="button" class="btn-pill" onclick="focusProjectorFullscreen()" title="Đưa cửa sổ chiếu lên trên / Toàn màn hình">
+            ⛶ Bật Toàn màn hình chiếu
+          </button>
+          <button type="button" class="btn-pill" onclick="closeProjectorWindow()" title="Đóng cửa sổ máy chiếu">
+            ✖ Đóng màn hình chiếu
+          </button>
+        </div>
+      </div>
+      <div class="pb-controls">
+        <button type="button" class="pb-slide-btn active" id="ctrlBtnDc" onclick="controlSetSlide(0)">
+          1. Chiếu ĐÁP CA
+        </button>
+        <button type="button" class="pb-slide-btn" id="ctrlBtnTh" onclick="controlSetSlide(1)">
+          2. Chiếu TUNG HÔ TIN MỪNG
+        </button>
+        <button type="button" class="pb-black-btn" id="ctrlBtnBlackout" onclick="controlToggleBlackout()">
+          ⬛ Tắt đen màn hình chiếu (B)
+        </button>
+        <div class="pb-scale-group">
+          <button type="button" class="p-btn" onclick="adjustScale(-0.08)" title="Thu nhỏ bớt chữ trên máy chiếu">A−</button>
+          <button type="button" class="p-btn" id="ctrlScaleLabel" onclick="resetScale()" title="Cỡ chữ tối đa tự động">100%</button>
+          <button type="button" class="p-btn" onclick="adjustScale(0.08)" title="Tăng thêm cỡ chữ trên máy chiếu">A+</button>
+        </div>
+      </div>
+    </section>
+
     <section class="hero-card" id="heroCard">
       <div class="hero-header">
         <div>
@@ -834,12 +1022,19 @@
         </div>
       </div>
 
+      <div class="extend-status-pill single-screen" id="extendStatusPill">
+        💡 Chế độ 2 màn hình (Extend): bấm nút vàng bên dưới để mở cửa sổ chiếu riêng kéo sang máy chiếu
+      </div>
+
       <div class="cta-row" id="ctaRow">
-        <button class="btn-present" onclick="startPresentation(0)">
-          ▶ BẮT ĐẦU CHIẾU (ĐÁP CA → TUNG HÔ)
+        <button class="btn-present" id="btnOpenExtend" onclick="openProjectorWindow(0)">
+          🖥️ MỞ MÀN HÌNH CHIẾU (2 MÀN HÌNH EXTEND)
         </button>
-        <button class="btn-secondary" onclick="startPresentation(1)">
-          Chiếu thẳng Tung hô →
+        <button class="btn-secondary" onclick="startPresentation(0)" title="Chiếu toàn màn hình ngay trên màn hình hiện tại">
+          ▶ Chiếu tại máy này
+        </button>
+        <button class="btn-secondary" onclick="startOrProjectSlide(1)">
+          Tung hô →
         </button>
       </div>
     </section>
@@ -859,6 +1054,11 @@
 
 <!-- ==================== PRESENTATION VIEW ==================== -->
 <div id="presentView" class="theme-green">
+  <div class="proj-setup-banner visible" id="projSetupBanner">
+    <span class="proj-setup-text">🖥️ <b>CỬA SỔ MÁY CHIẾU:</b> Kéo cửa sổ này sang màn hình máy chiếu (nếu chưa tự sang) rồi bấm nút bên cạnh hoặc nhấn phím <b>F</b></span>
+    <button type="button" class="proj-fs-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình (F)</button>
+    <button type="button" class="p-btn" onclick="document.getElementById('projSetupBanner').style.display='none'">✕ Ẩn</button>
+  </div>
   <div class="p-header">
     <div class="p-header-top">
       <div class="p-date" id="pDate">--</div>
@@ -1272,6 +1472,21 @@ let useSansFont = false;
 let fontScale = 1.0;
 let idleTimer = null;
 
+// Dual-Screen Extend State
+const urlParams = new URLSearchParams(window.location.search);
+const isProjectorMode = (urlParams.get('mode') === 'projector' || window.name === 'DapCaProjectorWindow');
+let projectorWin = null;
+let projSlideIdx = 0;
+let projBlackout = false;
+let syncSeq = 0;
+let lastAppliedSeq = 0;
+let syncChannel = null;
+try {
+  if (typeof BroadcastChannel !== 'undefined') {
+    syncChannel = new BroadcastChannel('dap_ca_vn_dual_sync');
+  }
+} catch (e) {}
+
 try {
   forceDarkWhite = localStorage.getItem('pref_dark_white') === '1';
   useSansFont = localStorage.getItem('pref_sans_font') === '1';
@@ -1292,6 +1507,7 @@ function toggleFontMode() {
   try { localStorage.setItem('pref_sans_font', useSansFont ? '1' : '0'); } catch (e) {}
   updateFontModeUI();
   refitCurrentSlide();
+  broadcastSyncState();
 }
 
 function updateDarkModeBtn() {
@@ -1303,22 +1519,28 @@ function toggleDarkMode() {
   forceDarkWhite = !forceDarkWhite;
   try { localStorage.setItem('pref_dark_white', forceDarkWhite ? '1' : '0'); } catch (e) {}
   updateDarkModeBtn();
+  broadcastSyncState();
 }
 function updateScaleUI() {
+  const pct = Math.round(fontScale * 100) + '%';
   const el = document.getElementById('pScaleLabel');
-  if (el) el.textContent = Math.round(fontScale * 100) + '%';
+  if (el) el.textContent = pct;
+  const el2 = document.getElementById('ctrlScaleLabel');
+  if (el2) el2.textContent = pct;
 }
 function adjustScale(delta) {
   fontScale = Math.max(0.68, Math.min(1.16, Math.round((fontScale + delta) * 100) / 100));
   try { localStorage.setItem('pref_font_scale', String(fontScale)); } catch (e) {}
   updateScaleUI();
   refitCurrentSlide();
+  broadcastSyncState();
 }
 function resetScale() {
   fontScale = 1.0;
   try { localStorage.setItem('pref_font_scale', '1'); } catch (e) {}
   updateScaleUI();
   refitCurrentSlide();
+  broadcastSyncState();
 }
 
 function populateQuickJump(year) {
@@ -1375,6 +1597,7 @@ function setDate(dt) {
   selectedMassIdx = 0;
   renderHome();
   if (document.getElementById('calPopup').classList.contains('open')) renderCalPopup();
+  broadcastSyncState();
 }
 
 function renderHome() {
@@ -1427,7 +1650,7 @@ function renderHome() {
   document.getElementById('prevTh').textContent = m.v;
 }
 
-function selectMass(idx) { selectedMassIdx = idx; renderHome(); }
+function selectMass(idx) { selectedMassIdx = idx; renderHome(); broadcastSyncState(); }
 function setBadge(color, text) {
   const b = document.getElementById('heroBadge');
   b.className = 'color-badge badge-' + (color || 'green');
@@ -1479,7 +1702,18 @@ function toggleBlackout() {
 
 function showSlide(slideIdx) {
   currentSlideIdx = slideIdx;
-  const m = currentResolved.masses[selectedMassIdx];
+  if (!currentResolved || !currentResolved.masses || !currentResolved.masses.length) {
+    const pv = document.getElementById('presentView');
+    pv.className = 'active theme-purple';
+    document.getElementById('pDate').textContent = currentDate ? fmtVN(currentDate) : '';
+    document.getElementById('pFeast').textContent = 'Chúa Nhật (chưa chọn bài chiếu)';
+    document.getElementById('pKind').textContent = 'MÀN HÌNH CHỜ';
+    document.getElementById('pCount').style.display = 'none';
+    document.getElementById('pContentBox').innerHTML = '<div class="p-dc-text" id="fitTarget" data-mode="dc">Hôm nay là Chúa Nhật.<br>Vui lòng chọn ngày lễ hoặc soạn bài trên màn hình điều khiển.</div>';
+    refitCurrentSlide();
+    return;
+  }
+  const m = currentResolved.masses[Math.min(selectedMassIdx, currentResolved.masses.length - 1)];
   const pv = document.getElementById('presentView');
   let themeClass = 'theme-' + (m.c || 'green');
   if (m.c === 'white' && forceDarkWhite) themeClass = 'theme-white-dark';
@@ -1694,7 +1928,11 @@ function saveAndPresentCustom(andPresent) {
   currentResolved = resolveLiturgicalDay(currentDate);
   selectedMassIdx = 0;
   renderHome();
-  if (andPresent) startPresentation(0);
+  broadcastSyncState();
+  if (andPresent) {
+    if (isProjectorConnected()) { controlSetSlide(0); }
+    else { startPresentation(0); }
+  }
 }
 function resetCustomForDay() {
   try { localStorage.removeItem('custom_' + isoDate(currentDate)); } catch (e) {}
@@ -1702,6 +1940,7 @@ function resetCustomForDay() {
   currentResolved = resolveLiturgicalDay(currentDate);
   selectedMassIdx = 0;
   renderHome();
+  broadcastSyncState();
 }
 
 // ==================== 7. EVENTS & KEYBOARD SHORTCUTS ====================
@@ -1844,6 +2083,11 @@ window.addEventListener('resize', () => {
   requestAnimationFrame(refitCurrentSlide);
 });
 document.addEventListener('fullscreenchange', () => {
+  const banner = document.getElementById('projSetupBanner');
+  if (banner) {
+    if (document.fullscreenElement) banner.classList.remove('visible');
+    else if (isProjectorMode) banner.classList.add('visible');
+  }
   requestAnimationFrame(refitCurrentSlide);
   setTimeout(refitCurrentSlide, 100);
 });
@@ -1866,7 +2110,23 @@ document.addEventListener('keydown', (e) => {
   }
   if (!isPresent) {
     if (e.key === 'Escape') { closeCalPopup(); return; }
-    if (e.key === 'F5') { e.preventDefault(); closeCalPopup(); startPresentation(0); }
+    if (isProjectorConnected()) {
+      if (['ArrowRight', ' ', 'PageDown'].includes(e.key) && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault(); controlSetSlide(1); return;
+      }
+      if (['ArrowLeft', 'PageUp'].includes(e.key) && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault(); controlSetSlide(0); return;
+      }
+      if ((e.key === 'b' || e.key === 'B') && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault(); controlToggleBlackout(); return;
+      }
+    }
+    if (e.key === 'F5') {
+      e.preventDefault();
+      closeCalPopup();
+      if (isProjectorConnected()) controlSetSlide(0);
+      else openProjectorWindow(0);
+    }
     return;
   }
   if (e.key === 'b' || e.key === 'B' || e.key === '.') {
@@ -1897,19 +2157,340 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.getElementById('pStage').addEventListener('click', (e) => {
+  if (isProjectorMode) {
+    if (!document.fullscreenElement) toggleFullscreen();
+    return;
+  }
   const rect = e.currentTarget.getBoundingClientRect();
   const relX = (e.clientX - rect.left) / rect.width;
   if (relX < 0.25) { if (currentSlideIdx === 1) showSlide(0); }
   else { if (currentSlideIdx === 0) showSlide(1); }
 });
+document.getElementById('pStage').addEventListener('dblclick', () => {
+  toggleFullscreen();
+});
+
+
+// ==================== 8. DUAL-SCREEN EXTEND CONTROLLER & RECEIVER ====================
+function updateExtendBadge() {
+  const pill = document.getElementById('extendStatusPill');
+  if (!pill) return;
+  const isExt = !!(window.screen && window.screen.isExtended);
+  if (isExt) {
+    pill.classList.remove('single-screen');
+    pill.textContent = '🖥️ Đã phát hiện 2 màn hình (Extend) — Bấm nút vàng bên dưới để mở cửa sổ chiếu sang máy chiếu';
+  } else {
+    pill.classList.add('single-screen');
+    pill.textContent = '💡 Khi cắm máy chiếu ở chế độ Extend (Windows + P → Extend), bấm nút vàng bên dưới để mở cửa sổ chiếu riêng';
+  }
+}
+
+function isProjectorConnected() {
+  return !!(projectorWin && !projectorWin.closed);
+}
+
+function updatePresenterBarUI() {
+  const bar = document.getElementById('presenterBar');
+  const btnOpen = document.getElementById('btnOpenExtend');
+  if (!bar) return;
+  const connected = isProjectorConnected();
+  bar.classList.toggle('active', connected);
+  if (btnOpen) {
+    btnOpen.textContent = connected
+      ? '🖥️ MÀN HÌNH CHIẾU ĐANG MỞ (BẤM ĐỂ ĐƯA LÊN TRƯỚC)'
+      : '🖥️ MỞ MÀN HÌNH CHIẾU (2 MÀN HÌNH EXTEND)';
+  }
+  const bDc = document.getElementById('ctrlBtnDc');
+  const bTh = document.getElementById('ctrlBtnTh');
+  const bBk = document.getElementById('ctrlBtnBlackout');
+  if (bDc) bDc.classList.toggle('active', connected && projSlideIdx === 0 && !projBlackout);
+  if (bTh) bTh.classList.toggle('active', connected && projSlideIdx === 1 && !projBlackout);
+  if (bBk) {
+    bBk.classList.toggle('active', connected && projBlackout);
+    bBk.textContent = projBlackout ? '⬛ ĐANG TẮT ĐEN MÁY CHIẾU (Bấm để mở lại)' : '⬛ Tắt đen màn hình chiếu (B)';
+  }
+}
+
+function buildSyncPayload() {
+  const dIso = currentDate ? isoDate(currentDate) : isoDate(getLocalTodayUTC());
+  let customRaw = null;
+  try { customRaw = localStorage.getItem('custom_' + dIso); } catch (e) {}
+  return {
+    type: 'DAP_CA_SYNC',
+    seq: ++syncSeq,
+    dateIso: dIso,
+    massIdx: selectedMassIdx,
+    slideIdx: projSlideIdx,
+    blackout: projBlackout,
+    fontScale: fontScale,
+    useSansFont: useSansFont,
+    forceDarkWhite: forceDarkWhite,
+    customRaw: customRaw
+  };
+}
+
+function broadcastSyncState() {
+  if (isProjectorMode) return;
+  const payload = buildSyncPayload();
+  try { localStorage.setItem('dap_ca_live_state', JSON.stringify(payload)); } catch (e) {}
+  if (syncChannel) {
+    try { syncChannel.postMessage(payload); } catch (e) {}
+  }
+  if (isProjectorConnected()) {
+    try {
+      if (typeof projectorWin.applySyncState === 'function') {
+        projectorWin.applySyncState(payload);
+      }
+    } catch (e) {}
+    try { projectorWin.postMessage(payload, '*'); } catch (e) {}
+  }
+  updatePresenterBarUI();
+}
+
+function getExtendedTargetCoords() {
+  const sw = window.screen.availWidth || 1280;
+  const sh = window.screen.availHeight || 720;
+  const al = window.screen.availLeft || 0;
+  const at = window.screen.availTop || 0;
+  // If controller window is already on secondary display, open projector on primary (0,0); else open to the right (sw, 0)
+  if (al !== 0 || at !== 0) {
+    return { left: 0, top: 0, width: Math.min(1280, sw), height: Math.min(720, sh) };
+  }
+  return { left: sw, top: 0, width: Math.min(1280, sw), height: Math.min(720, sh) };
+}
+
+function openProjectorWindow(initialSlide) {
+  if (typeof initialSlide === 'number') {
+    projSlideIdx = initialSlide;
+    projBlackout = false;
+  }
+  const payload = buildSyncPayload();
+  try { localStorage.setItem('dap_ca_live_state', JSON.stringify(payload)); } catch (e) {}
+
+  if (isProjectorConnected()) {
+    broadcastSyncState();
+    try { projectorWin.focus(); } catch (e) {}
+    return;
+  }
+
+  const pos = getExtendedTargetCoords();
+  const baseUrl = window.location.href.split('#')[0].split('?')[0];
+  const projUrl = baseUrl + '?mode=projector';
+  const features = `popup=yes,menubar=no,toolbar=no,location=no,status=no,scrollbars=no,resizable=yes,left=${pos.left},top=${pos.top},width=${pos.width},height=${pos.height}`;
+
+  projectorWin = window.open(projUrl, 'DapCaProjectorWindow', features);
+  if (!projectorWin || projectorWin.closed) {
+    alert(
+      'Trình duyệt đang chặn mở cửa sổ chiếu thứ 2.\n\n' +
+      'Cách mở chỉ mất 2 giây:\n' +
+      '1. Nhìn lên góc phải thanh địa chỉ trình duyệt, bấm vào biểu tượng "Cửa sổ bật lên bị chặn" (Pop-up blocked).\n' +
+      '2. Chọn "Luôn cho phép" (Always allow) rồi bấm lại nút MỞ MÀN HÌNH CHIẾU.'
+    );
+    return;
+  }
+
+  updatePresenterBarUI();
+  // Send state multiple times during initial load to guarantee instant sync
+  setTimeout(broadcastSyncState, 150);
+  setTimeout(broadcastSyncState, 450);
+  setTimeout(broadcastSyncState, 1000);
+
+  // Try Window Management API if available to snap directly to secondary monitor
+  tryMoveToExtendedScreenAPI();
+}
+
+async function tryMoveToExtendedScreenAPI() {
+  if (!isProjectorConnected() || !('getScreenDetails' in window)) return;
+  try {
+    const details = await window.getScreenDetails();
+    if (details && details.screens && details.screens.length > 1) {
+      const ext = details.screens.find(s => !s.isPrimary) || details.screens[1];
+      if (ext && isProjectorConnected()) {
+        projectorWin.moveTo(ext.availLeft, ext.availTop);
+        projectorWin.resizeTo(ext.availWidth, ext.availHeight);
+      }
+    }
+  } catch (e) {}
+}
+
+function moveProjectorToExtended() {
+  if (!isProjectorConnected()) { openProjectorWindow(projSlideIdx); return; }
+  const pos = getExtendedTargetCoords();
+  try {
+    projectorWin.moveTo(pos.left, pos.top);
+    projectorWin.resizeTo(pos.width, pos.height);
+    projectorWin.focus();
+  } catch (e) {}
+  tryMoveToExtendedScreenAPI();
+}
+
+function focusProjectorFullscreen() {
+  if (!isProjectorConnected()) { openProjectorWindow(projSlideIdx); return; }
+  try {
+    projectorWin.focus();
+    if (typeof projectorWin.triggerRemoteFullscreen === 'function') {
+      projectorWin.triggerRemoteFullscreen();
+    }
+    projectorWin.postMessage({ type: 'DAP_CA_CMD', cmd: 'fullscreen' }, '*');
+  } catch (e) {}
+}
+
+function closeProjectorWindow() {
+  if (isProjectorConnected()) {
+    try { projectorWin.close(); } catch (e) {}
+  }
+  projectorWin = null;
+  projBlackout = false;
+  updatePresenterBarUI();
+}
+
+function controlSetSlide(sIdx) {
+  projSlideIdx = sIdx;
+  projBlackout = false;
+  if (!isProjectorConnected()) {
+    openProjectorWindow(sIdx);
+    return;
+  }
+  broadcastSyncState();
+}
+
+function controlToggleBlackout() {
+  if (!isProjectorConnected()) return;
+  projBlackout = !projBlackout;
+  broadcastSyncState();
+}
+
+function startOrProjectSlide(sIdx) {
+  if (isProjectorConnected()) {
+    controlSetSlide(sIdx);
+  } else {
+    startPresentation(sIdx);
+  }
+}
+
+// Monitor projector window lifecycle from controller
+setInterval(() => {
+  if (!isProjectorMode && projectorWin && projectorWin.closed) {
+    projectorWin = null;
+    projBlackout = false;
+    updatePresenterBarUI();
+  }
+}, 600);
+
+// Receiver logic for Projector Window (?mode=projector)
+window.applySyncState = function(payload) {
+  if (!payload || payload.type !== 'DAP_CA_SYNC') return;
+  if (payload.seq && payload.seq <= lastAppliedSeq) return;
+  if (payload.seq) lastAppliedSeq = payload.seq;
+
+  if (typeof payload.useSansFont === 'boolean' && payload.useSansFont !== useSansFont) {
+    useSansFont = payload.useSansFont;
+    updateFontModeUI();
+  }
+  if (typeof payload.forceDarkWhite === 'boolean' && payload.forceDarkWhite !== forceDarkWhite) {
+    forceDarkWhite = payload.forceDarkWhite;
+    updateDarkModeBtn();
+  }
+  if (typeof payload.fontScale === 'number' && payload.fontScale !== fontScale) {
+    fontScale = payload.fontScale;
+    updateScaleUI();
+  }
+  if (payload.dateIso) {
+    const customKey = 'custom_' + payload.dateIso;
+    try {
+      if (payload.customRaw) localStorage.setItem(customKey, payload.customRaw);
+      else localStorage.removeItem(customKey);
+    } catch (e) {}
+
+    const [y, m, d] = payload.dateIso.split('-').map(Number);
+    const targetDt = makeDate(y, m, d);
+    if (!currentDate || !sameDay(currentDate, targetDt)) {
+      currentDate = targetDt;
+    }
+    currentResolved = resolveLiturgicalDay(currentDate);
+  }
+  if (typeof payload.massIdx === 'number') {
+    selectedMassIdx = payload.massIdx;
+  }
+  const bo = document.getElementById('blackout');
+  if (bo) {
+    bo.classList.toggle('active', !!payload.blackout);
+  }
+  showSlide(typeof payload.slideIdx === 'number' ? payload.slideIdx : 0);
+};
+
+window.triggerRemoteFullscreen = function() {
+  const pv = document.getElementById('presentView');
+  if (pv && !document.fullscreenElement) {
+    requestFullscreenSafe(pv);
+  }
+};
+
+window.addEventListener('message', (e) => {
+  const data = e.data;
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'DAP_CA_SYNC') {
+    window.applySyncState(data);
+  } else if (data.type === 'DAP_CA_CMD' && data.cmd === 'fullscreen') {
+    window.triggerRemoteFullscreen();
+  }
+});
+
+if (syncChannel) {
+  syncChannel.onmessage = (e) => {
+    if (e.data && e.data.type === 'DAP_CA_SYNC') {
+      window.applySyncState(e.data);
+    }
+  };
+}
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'dap_ca_live_state' && e.newValue && isProjectorMode) {
+    try { window.applySyncState(JSON.parse(e.newValue)); } catch (err) {}
+  }
+});
+
+function initProjectorMode() {
+  document.body.classList.add('projector-mode');
+  document.title = 'Màn Hình Chiếu – Đáp Ca & Tung Hô Tin Mừng';
+  const exitBtn = document.querySelector('#pControls .p-btn');
+  if (exitBtn) {
+    exitBtn.textContent = '✖ Đóng cửa sổ chiếu';
+    exitBtn.onclick = () => window.close();
+  }
+  // Hydrate initial state from localStorage
+  try {
+    const raw = localStorage.getItem('dap_ca_live_state');
+    if (raw) {
+      window.applySyncState(JSON.parse(raw));
+    } else {
+      showSlide(0);
+    }
+  } catch (e) {
+    showSlide(0);
+  }
+  // Lightweight poll fallback for strict file:// environments where postMessage/storage may be isolated
+  setInterval(() => {
+    try {
+      const raw = localStorage.getItem('dap_ca_live_state');
+      if (raw) window.applySyncState(JSON.parse(raw));
+    } catch (e) {}
+  }, 350);
+  requestAnimationFrame(() => refitCurrentSlide());
+  setTimeout(refitCurrentSlide, 150);
+}
 
 // Init
 updateFontModeUI();
 updateDarkModeBtn();
 updateScaleUI();
 goToday();
+updateExtendBadge();
+if (isProjectorMode) {
+  initProjectorMode();
+}
 
-// ==================== 8. PWA OFFLINE SERVICE WORKER & INSTALL ====================
+// ==================== 9. PWA OFFLINE SERVICE WORKER & INSTALL ====================
 let deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
